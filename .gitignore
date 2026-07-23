@@ -1,0 +1,10 @@
+_handoff/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+logs/
+runtime/
+weather-cache/
+.weather-cache/
