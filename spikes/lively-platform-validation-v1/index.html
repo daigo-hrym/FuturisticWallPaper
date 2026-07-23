@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LHO Lively Platform Validation v1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="scene" class="scene mode-1200" aria-label="Validation scene">
+      <div id="icon-safe-zone" class="safe-zone icon-zone">
+        <span>DESKTOP ICON SAFE ZONE</span>
+      </div>
+      <div id="taskbar-safe-zone" class="safe-zone taskbar-zone">
+        <span>TASKBAR SAFE ZONE</span>
+      </div>
+
+      <header class="top-band">
+        <span>LHO PLATFORM VALIDATION</span>
+        <time id="clock">--:--:--</time>
+      </header>
+
+      <section id="hero" class="hero" aria-label="Simplified Weather Globe validation object">
+        <div id="sweep" class="sweep" aria-hidden="true"></div>
+        <svg class="globe" viewBox="0 0 400 400" role="img" aria-label="Simplified SVG globe">
+          <defs>
+            <clipPath id="globe-clip">
+              <circle cx="200" cy="200" r="178"></circle>
+            </clipPath>
+          </defs>
+          <circle class="globe-shell" cx="200" cy="200" r="178"></circle>
+          <g clip-path="url(#globe-clip)">
+            <path class="grid" d="M22 200H378M200 22V378M46 120H354M46 280H354"></path>
+            <ellipse class="grid" cx="200" cy="200" rx="95" ry="178"></ellipse>
+            <ellipse class="grid" cx="200" cy="200" rx="150" ry="178"></ellipse>
+            <path class="land" d="M70 127l44-32 54 11 24 34-32 19-26 48-55-17-29-36zm156-29 60 9 54 47-20 40-42-5-21 33-38-23 9-49-22-21zm30 160 51-19 31 28-29 54-50-15-22-27z"></path>
+          </g>
+          <g id="pins">
+            <circle data-city="tokyo-jp" cx="306" cy="163" r="7"></circle>
+            <circle data-city="london-gb" cx="191" cy="126" r="7"></circle>
+            <circle data-city="new-york-us" cx="120" cy="158" r="7"></circle>
+          </g>
+        </svg>
+        <div class="hero-label">
+          <strong id="city-name">Loading...</strong>
+          <span id="weather-value">--</span>
+        </div>
+      </section>
+
+      <aside id="support-rail" class="support-rail">
+        <h2>CITY INDEX</h2>
+        <ol id="city-index"></ol>
+        <div class="trace" aria-hidden="true"></div>
+        <p id="loader-badge">LOADER: pending</p>
+      </aside>
+
+      <section class="controls" aria-label="Validation controls">
+        <label>Fixture test
+          <select id="fixture-mode">
+            <option value="valid">valid relative JSON</option>
+            <option value="invalid">invalid JSON schema</option>
+            <option value="missing">missing JSON</option>
+          </select>
+        </label>
+        <button id="reload-fixture" type="button">Run loader test</button>
+        <label>Motion
+          <select id="motion-mode">
+            <option value="host-default">host-default</option>
+            <option value="full">full</option>
+            <option value="reduced">reduced</option>
+          </select>
+        </label>
+        <label><input id="test-mode" type="checkbox" checked> 10-second test mode</label>
+        <label><input id="overlay-mode" type="checkbox" checked> Safe-zone overlay</label>
+        <label>Viewport
+          <select id="viewport-mode">
+            <option value="1200">1920x1200</option>
+            <option value="1080">1920x1080</option>
+          </select>
+        </label>
+        <button id="reconcile-now" type="button">Reconcile now</button>
+      </section>
+    </section>
+
+    <aside class="diagnostics" aria-label="Diagnostic panel">
+      <h1>Diagnostic Panel</h1>
+      <dl>
+        <dt>Loader</dt><dd id="diag-loader">pending</dd>
+        <dt>Loader reason</dt><dd id="diag-loader-reason">pending</dd>
+        <dt>Visibility</dt><dd id="diag-visibility">unknown</dd>
+          <dt>Host playback callback</dt><dd id="diag-host-playback">not observed</dd>
+        <dt>Timer delay</dt><dd id="diag-timer">not sampled</dd>
+        <dt>Animation</dt><dd id="diag-animation">idle</dd>
+        <dt>Slot</dt><dd id="diag-slot">pending</dd>
+        <dt>OS reduced motion</dt><dd id="diag-os-motion">unknown</dd>
+        <dt>Configured motion</dt><dd id="diag-config-motion">host-default</dd>
+        <dt>Effective motion</dt><dd id="diag-effective-motion">unknown</dd>
+        <dt>Viewport test</dt><dd id="diag-viewport">1920x1200</dd>
+      </dl>
+      <h2>Event log</h2>
+      <ol id="event-log"></ol>
+    </aside>
+  </main>
+
+  <script src="fixture-fallback.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

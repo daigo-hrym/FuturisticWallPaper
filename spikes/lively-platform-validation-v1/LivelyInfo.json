@@ -1,0 +1,14 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "LHO Lively Platform Validation v1",
+  "Thumbnail": "",
+  "Preview": "",
+  "Desc": "Validation-only WebView2 wallpaper for fixture, lifecycle, reduced-motion, performance, and safe-zone evidence.",
+  "Author": "Living Holographic Observatory",
+  "License": "Internal validation artifact",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--pause-event true",
+  "IsAbsolutePath": false
+}
