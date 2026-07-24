@@ -1,6 +1,6 @@
-# Living Holographic Observatory — MVP Phase 1
+# Living Holographic Observatory — MVP Phase 2
 
-Local, offline-complete Lively Wallpaper package for the approved Phase 1 Weather Globe scene.
+Lively Wallpaper package for the approved Weather Globe scene with safe live-weather snapshots and an offline-complete fallback.
 
 ## Import
 
@@ -10,15 +10,19 @@ Local, offline-complete Lively Wallpaper package for the approved Phase 1 Weathe
 
 ## Runtime behavior
 
-- Loads `assets/weather.snapshot.v1.json` and validates the canonical three-city sample.
-- Falls back to an equivalent validated in-memory sample if the packaged JSON is missing or invalid.
+- Uses Open-Meteo for the fixed Tokyo, London, and New York coordinates without an API key, geolocation, or user data.
+- Normalizes and validates provider responses before replacing the canonical Weather Snapshot v1.
+- Uses a valid local cache first; snapshots younger than 30 minutes suppress network refresh.
+- Attempts at most one refresh when stale and visible/running, then falls back through valid cache to the bundled fixture.
+- Stops refresh timers and aborts an active request while hidden or paused; recovery never replays missed updates.
 - Derives Tokyo → London → New York from the current Tokyo local-day slot every 25 minutes.
 - Gives each city a deterministic static Signal Trace and one 2-second trace accent during city changes.
 - Runs independent Signal Accents only on future 12-minute boundaries, without overlapping another scene event.
 - Runs deterministic Holo Messages only on future 7-minute boundaries: 1.2-second materialize, 45-second dwell, and 1.2-second dissolve.
 - Discards hidden or paused event boundaries and schedules only future events after resume.
 - Uses only finite CSS motion and reconciles directly after pause, sleep, or visibility recovery.
-- Makes no network request and displays no real system metrics.
+- Sends only the three fixed coordinates and requested weather fields to Open-Meteo and displays no real system metrics.
+- Weather data is provided by Open-Meteo.
 
 ## Remaining acceptance work
 
