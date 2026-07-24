@@ -1,0 +1,53 @@
+﻿{
+    "title":  "Living Holographic Observatory Weather Snapshot v1",
+    "type":  "object",
+    "required":  [
+                     "schemaVersion",
+                     "snapshotId",
+                     "generatedAt",
+                     "snapshotOrigin",
+                     "availability",
+                     "freshness",
+                     "cities"
+                 ],
+    "properties":  {
+                       "schemaVersion":  {
+                                             "const":  "1.0"
+                                         },
+                       "snapshotId":  {
+                                          "type":  "string",
+                                          "minLength":  1
+                                      },
+                       "generatedAt":  {
+                                           "type":  "string",
+                                           "format":  "date-time"
+                                       },
+                       "snapshotOrigin":  {
+                                              "enum":  [
+                                                           "sample",
+                                                           "provider"
+                                                       ]
+                                          },
+                       "availability":  {
+                                            "enum":  [
+                                                         "available",
+                                                         "stale",
+                                                         "unavailable"
+                                                     ]
+                                        },
+                       "freshness":  {
+                                         "type":  "object",
+                                         "required":  [
+                                                          "status",
+                                                          "lastSuccessfulUpdate",
+                                                          "failureCount"
+                                                      ]
+                                     },
+                       "cities":  {
+                                      "type":  "array",
+                                      "minItems":  3,
+                                      "maxItems":  3
+                                  }
+                   },
+    "additionalProperties":  true
+}
