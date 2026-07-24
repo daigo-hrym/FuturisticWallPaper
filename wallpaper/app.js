@@ -28,6 +28,15 @@
   const MESSAGE_MATERIALIZE_MS = 1200;
   const MESSAGE_DWELL_MS = 45000;
   const MESSAGE_DISSOLVE_MS = 1200;
+  const WEATHER_CACHE_KEY = "lho.weather.snapshot.v1";
+  const WEATHER_REFRESH_MS = 30 * 60 * 1000;
+  const WEATHER_REQUEST_TIMEOUT_MS = 12000;
+  const OPEN_METEO_ENDPOINT = "https://api.open-meteo.com/v1/forecast";
+  const WEATHER_CITIES = [
+    { id: "tokyo-jp", displayName: "Tokyo", countryCode: "JP", timeZone: "Asia/Tokyo", latitude: 35.6762, longitude: 139.6503 },
+    { id: "london-gb", displayName: "London", countryCode: "GB", timeZone: "Europe/London", latitude: 51.5072, longitude: -0.1276 },
+    { id: "new-york-us", displayName: "New York", countryCode: "US", timeZone: "America/New_York", latitude: 40.7128, longitude: -74.006 }
+  ];
 
   const SIGNAL_PATTERNS = {
     "tokyo-jp": { label: "ORBITAL PATTERN 01", path: "M4 62h35l15-21 20 39 24-51 28 36 22-12 18 8 28-38 25 43 22-18 20 14h35" },
@@ -117,6 +126,10 @@
     transitionTimerIds: [],
     signalTimerId: null,
     messageTimerId: null,
+    weatherRefreshTimerId: null,
+    weatherRequestController: null,
+    weatherRefreshInFlight: false,
+    nextWeatherAttemptAt: 0,
     eventActive: false,
     eventKind: null
   };
@@ -212,11 +225,20 @@
     return errors;
   }
 
-  async function loadSnapshot() {
+  function isConfiguredSnapshot(snapshot) {
+    if (validateSnapshot(snapshot).length > 0) {
+      return false;
+    }
+    return WEATHER_CITIES.every((configured, index) => {
+      const city = snapshot.cities[index];
+      return city.id === configured.id && city.timeZone === configured.timeZone &&
+        city.coordinates.latitude === configured.latitude &&
+        city.coordinates.longitude === configured.longitude;
+    });
+  }
+  async function loadBundledSnapshot() {
     try {
-      const response = await fetch("./assets/weather.snapshot.v1.json", {
-        cache: "no-store"
-      });
+      const response = await fetch("./assets/weather.snapshot.v1.json", { cache: "no-store" });
       if (!response.ok) {
         throw new Error(`fixture response ${response.status}`);
       }
@@ -226,7 +248,7 @@
         throw new Error(errors.join("; "));
       }
       state.snapshot = candidate;
-      state.snapshotSource = "packaged-json";
+      state.snapshotSource = "fixture";
     } catch (error) {
       const fallback = deepClone(FALLBACK_SNAPSHOT);
       const errors = validateSnapshot(fallback);
@@ -234,11 +256,160 @@
         throw new Error(`validated fallback unavailable: ${errors.join("; ")}`);
       }
       state.snapshot = fallback;
-      state.snapshotSource = "in-memory-fallback";
+      state.snapshotSource = "fixture";
       console.warn("[LHO] Packaged fixture unavailable; validated fallback selected.", error.message);
     }
   }
 
+  function weatherCodeDisplay(rawCode) {
+    const code = Number(rawCode);
+    if (code === 0) return { conditionCode: "clear", conditionLabel: "CLEAR" };
+    if (code === 1 || code === 2) return { conditionCode: "partly-cloudy", conditionLabel: "PARTLY CLOUDY" };
+    if (code === 3) return { conditionCode: "cloudy", conditionLabel: "CLOUDY" };
+    if (code === 45 || code === 48) return { conditionCode: "fog", conditionLabel: "FOG" };
+    if ([51, 53, 56, 61, 63, 66, 80, 81].includes(code)) return { conditionCode: "light-rain", conditionLabel: "LIGHT RAIN" };
+    if ([55, 57, 65, 67, 82].includes(code)) return { conditionCode: "rain", conditionLabel: "RAIN" };
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return { conditionCode: "snow", conditionLabel: "SNOW" };
+    if ([95, 96, 99].includes(code)) return { conditionCode: "storm", conditionLabel: "STORM" };
+    return { conditionCode: "unknown", conditionLabel: "WEATHER UNKNOWN" };
+  }
+
+  function providerTimeToIso(localTime, utcOffsetSeconds) {
+    if (typeof localTime !== "string" || !Number.isFinite(utcOffsetSeconds)) {
+      throw new Error("provider time metadata is invalid");
+    }
+    const assumedUtcMs = Date.parse(`${localTime}:00Z`);
+    if (!Number.isFinite(assumedUtcMs)) {
+      throw new Error("provider observation time is invalid");
+    }
+    return new Date(assumedUtcMs - (utcOffsetSeconds * 1000)).toISOString();
+  }
+
+  function buildOpenMeteoUrl() {
+    const parameters = new URLSearchParams({
+      latitude: WEATHER_CITIES.map((city) => city.latitude).join(","),
+      longitude: WEATHER_CITIES.map((city) => city.longitude).join(","),
+      current: "temperature_2m,weather_code,is_day",
+      timezone: WEATHER_CITIES.map((city) => city.timeZone).join(","),
+      forecast_days: "1"
+    });
+    return `${OPEN_METEO_ENDPOINT}?${parameters.toString()}`;
+  }
+
+  function normalizeOpenMeteo(payload, requestedAt) {
+    if (!Array.isArray(payload) || payload.length !== WEATHER_CITIES.length) {
+      throw new Error("provider must return exactly three locations");
+    }
+    const cities = WEATHER_CITIES.map((configuredCity, index) => {
+      const raw = payload[index];
+      if (!raw || raw.timezone !== configuredCity.timeZone || !raw.current ||
+          !Number.isFinite(raw.current.temperature_2m) ||
+          raw.current.temperature_2m < -100 || raw.current.temperature_2m > 70 ||
+          !Number.isInteger(raw.current.weather_code) ||
+          (raw.current.is_day !== 0 && raw.current.is_day !== 1)) {
+        throw new Error(`provider location ${index} is invalid`);
+      }
+      const condition = weatherCodeDisplay(raw.current.weather_code);
+      return {
+        id: configuredCity.id,
+        displayName: configuredCity.displayName,
+        countryCode: configuredCity.countryCode,
+        timeZone: configuredCity.timeZone,
+        coordinates: { latitude: configuredCity.latitude, longitude: configuredCity.longitude },
+        observedAt: providerTimeToIso(raw.current.time, raw.utc_offset_seconds),
+        weather: {
+          conditionCode: condition.conditionCode,
+          conditionLabel: condition.conditionLabel,
+          temperatureC: raw.current.temperature_2m,
+          feelsLikeC: null,
+          precipitationProbabilityPct: null,
+          isDaylight: raw.current.is_day === 1
+        }
+      };
+    });
+    const expiresAt = new Date(Date.parse(requestedAt) + WEATHER_REFRESH_MS).toISOString();
+    return {
+      $schema: "./schemas/weather.snapshot.v1.schema.json",
+      schemaVersion: "1.0",
+      snapshotId: `open-meteo-${requestedAt}`,
+      generatedAt: requestedAt,
+      snapshotOrigin: "provider",
+      availability: "available",
+      freshness: { status: "fresh", lastSuccessfulUpdate: requestedAt, expiresAt, failureCount: 0 },
+      cities
+    };
+  }
+
+  const openMeteoProvider = {
+    id: "open-meteo",
+    async getSnapshot(signal) {
+      const requestedAt = new Date().toISOString();
+      const response = await fetch(buildOpenMeteoUrl(), {
+        method: "GET",
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal
+      });
+      if (!response.ok) {
+        throw new Error(`provider response ${response.status}`);
+      }
+      const normalized = normalizeOpenMeteo(await response.json(), requestedAt);
+      const errors = validateSnapshot(normalized);
+      if (errors.length > 0) {
+        throw new Error(`normalized provider snapshot invalid: ${errors.join("; ")}`);
+      }
+      return normalized;
+    }
+  };
+
+  function cacheAgeMs(snapshot, nowMs) {
+    return Math.max(0, nowMs - Date.parse(snapshot.freshness.lastSuccessfulUpdate));
+  }
+
+  function readValidCache() {
+    try {
+      const serialized = localStorage.getItem(WEATHER_CACHE_KEY);
+      const cached = serialized ? JSON.parse(serialized) : null;
+      if (!cached || cached.snapshotOrigin !== "provider" || !isConfiguredSnapshot(cached)) {
+        return null;
+      }
+      return cached;
+    } catch (error) {
+      console.warn("[LHO] Weather cache unavailable.", error.message);
+      return null;
+    }
+  }
+
+  function writeValidCache(snapshot) {
+    if (snapshot.snapshotOrigin !== "provider" || !isConfiguredSnapshot(snapshot)) {
+      return;
+    }
+    try {
+      localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(snapshot));
+    } catch (error) {
+      console.warn("[LHO] Weather cache write unavailable.", error.message);
+    }
+  }
+
+  function useCachedSnapshot(cached, nowMs) {
+    const resolved = deepClone(cached);
+    if (cacheAgeMs(resolved, nowMs) >= WEATHER_REFRESH_MS) {
+      resolved.availability = "stale";
+      resolved.freshness.status = "stale";
+    }
+    state.snapshot = resolved;
+    state.snapshotSource = "cache";
+  }
+
+  async function loadInitialSnapshot() {
+    const cached = readValidCache();
+    if (cached) {
+      useCachedSnapshot(cached, Date.now());
+      return;
+    }
+    await loadBundledSnapshot();
+  }
   function tokyoDayStartMs(now) {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Tokyo",
@@ -324,14 +495,18 @@
   }
 
   function renderSnapshotState() {
-    const loadedText = state.snapshot.availability === "stale"
-      ? "CACHED SNAPSHOT"
-      : "WEATHER SNAPSHOT LOADED";
+    let loadedText = "WEATHER SNAPSHOT FALLBACK";
+    let originText = "BUNDLED FIXTURE";
+    if (state.snapshotSource === "live") {
+      loadedText = "LIVE WEATHER LOADED";
+      originText = "OPEN-METEO LIVE";
+    } else if (state.snapshotSource === "cache") {
+      loadedText = "CACHED SNAPSHOT LOADED";
+      originText = "LOCAL CACHE";
+    }
     const updatedText = formatLastUpdated(state.snapshot.freshness.lastSuccessfulUpdate);
-    const originText = state.snapshotSource === "packaged-json"
-      ? "BUNDLED SAMPLE"
-      : "VALIDATED FALLBACK";
 
+    elements.systemState.textContent = loadedText;
     elements.snapshotState.textContent = loadedText;
     elements.snapshotUpdated.textContent = updatedText;
     elements.snapshotOrigin.textContent = originText;
@@ -339,6 +514,86 @@
     elements.snapshotInlineUpdated.textContent = updatedText;
   }
 
+  function clearWeatherRefreshTimer() {
+    clearTimeout(state.weatherRefreshTimerId);
+    state.weatherRefreshTimerId = null;
+  }
+
+  function abortWeatherRequest() {
+    if (state.weatherRequestController) {
+      state.weatherRequestController.abort();
+      state.weatherRequestController = null;
+    }
+  }
+
+  function scheduleWeatherRefresh() {
+    clearWeatherRefreshTimer();
+    if (document.hidden || state.hostPaused || !state.snapshot || state.weatherRefreshInFlight) {
+      return;
+    }
+    const nowMs = Date.now();
+    let dueAt = Math.max(nowMs, state.nextWeatherAttemptAt);
+    if (state.snapshot.snapshotOrigin === "provider") {
+      dueAt = Math.max(dueAt, Date.parse(state.snapshot.freshness.lastSuccessfulUpdate) + WEATHER_REFRESH_MS);
+    }
+    state.weatherRefreshTimerId = window.setTimeout(() => {
+      attemptWeatherRefresh("scheduled");
+    }, Math.min(2147483647, Math.max(50, dueAt - nowMs)));
+  }
+
+  async function attemptWeatherRefresh(reason) {
+    clearWeatherRefreshTimer();
+    if (document.hidden || state.hostPaused || state.weatherRefreshInFlight || !state.snapshot) {
+      return;
+    }
+    const nowMs = Date.now();
+    if (state.snapshot.snapshotOrigin === "provider" && cacheAgeMs(state.snapshot, nowMs) < WEATHER_REFRESH_MS) {
+      scheduleWeatherRefresh();
+      return;
+    }
+    if (state.nextWeatherAttemptAt > nowMs) {
+      scheduleWeatherRefresh();
+      return;
+    }
+
+    state.weatherRefreshInFlight = true;
+    const controller = new AbortController();
+    state.weatherRequestController = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), WEATHER_REQUEST_TIMEOUT_MS);
+    try {
+      const snapshot = await openMeteoProvider.getSnapshot(controller.signal);
+      if (document.hidden || state.hostPaused) {
+        return;
+      }
+      writeValidCache(snapshot);
+      state.snapshot = snapshot;
+      state.snapshotSource = "live";
+      state.nextWeatherAttemptAt = 0;
+      renderSnapshotState();
+      directReconcile(`weather-${reason}`);
+      console.info(`[LHO] Live weather refreshed by ${openMeteoProvider.id}.`);
+    } catch (error) {
+      if (error.name !== "AbortError" || (!document.hidden && !state.hostPaused)) {
+        const cached = readValidCache();
+        if (cached) {
+          useCachedSnapshot(cached, Date.now());
+        } else if (state.snapshot.snapshotOrigin !== "sample") {
+          await loadBundledSnapshot();
+        }
+        state.nextWeatherAttemptAt = Date.now() + WEATHER_REFRESH_MS;
+        renderSnapshotState();
+        directReconcile(`weather-fallback-${reason}`);
+        console.warn("[LHO] Live weather refresh failed; retained safe fallback.", error.message);
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      state.weatherRefreshInFlight = false;
+      if (state.weatherRequestController === controller) {
+        state.weatherRequestController = null;
+      }
+      scheduleWeatherRefresh();
+    }
+  }
   function renderCity(cityId) {
     const city = findCity(cityId);
     if (!city) {
@@ -527,6 +782,8 @@
     clearTimeout(state.rotationTimerId);
     clearTimeout(state.clockTimerId);
     clearAmbientTimers();
+    clearWeatherRefreshTimer();
+    abortWeatherRequest();
     state.rotationTimerId = null;
     state.clockTimerId = null;
     settleEvent();
@@ -542,6 +799,7 @@
     }
     directReconcile(reason);
     scheduleClock();
+    scheduleWeatherRefresh();
   }
   function toBoolean(value) {
     if (typeof value === "string") {
@@ -579,6 +837,7 @@
   function cacheElements() {
     elements.observatory = byId("observatory");
     elements.clock = byId("tokyo-clock");
+    elements.systemState = byId("system-state");
     elements.observationLabel = byId("observation-label");
     elements.cityName = byId("city-name");
     elements.temperature = byId("temperature");
@@ -621,7 +880,7 @@
     wireLifecycle();
     resolveMotionPreference();
     updateClock();
-    await loadSnapshot();
+    await loadInitialSnapshot();
     renderSnapshotState();
 
     const slot = calculateSlot(Date.now());
@@ -631,6 +890,7 @@
     scheduleRotation(slot.nextAt);
     scheduleClock();
     runInitialMaterialize();
+    scheduleWeatherRefresh();
   }
 
   initialize().catch((error) => {
