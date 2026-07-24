@@ -540,6 +540,7 @@ body {
   margin: 0;
   color: rgb(133 201 213 / 44%);
   white-space: nowrap;
+  opacity: 0;
 }
 
 .flow-trace {
@@ -587,9 +588,14 @@ body {
 }
 
 .observatory.is-transitioning .signal-trace__accent,
-.observatory.is-transitioning .flow-trace__accent {
+.observatory.is-signal-accent .signal-trace__accent {
   animation: trace-sweep 2000ms ease-out 1 both;
 }
+
+.observatory.is-message-materializing .information-flow p { animation: message-materialize 1200ms ease-out 1 both; }
+.observatory.is-message-materializing .flow-trace__accent { animation: trace-sweep 1600ms ease-out 1 both; }
+.observatory.is-message-present .information-flow p { opacity: 1; }
+.observatory.is-message-dissolving .information-flow p { animation: message-dissolve 1200ms ease-out 1 both; }
 
 @keyframes materialize-globe {
   0% { opacity: 0; transform: scale(.94) rotate(-2deg); }
@@ -676,6 +682,16 @@ body {
   .active-city {
     bottom: 7%;
   }
+}
+
+@keyframes message-materialize {
+  from { opacity: 0; filter: blur(3px); transform: translateY(3px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes message-dissolve {
+  from { opacity: 1; filter: blur(0); }
+  to { opacity: 0; filter: blur(2px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

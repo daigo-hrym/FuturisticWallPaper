@@ -22,7 +22,23 @@
   const ROTATION_MS = 25 * 60 * 1000;
   const TRANSITION_RENDER_DELAY_MS = 720;
   const TRANSITION_SETTLE_MS = 3700;
+  const SIGNAL_INTERVAL_MS = 12 * 60 * 1000;
+  const SIGNAL_DURATION_MS = 2000;
+  const MESSAGE_INTERVAL_MS = 7 * 60 * 1000;
+  const MESSAGE_MATERIALIZE_MS = 1200;
+  const MESSAGE_DWELL_MS = 45000;
+  const MESSAGE_DISSOLVE_MS = 1200;
 
+  const SIGNAL_PATTERNS = {
+    "tokyo-jp": { label: "ORBITAL PATTERN 01", path: "M4 62h35l15-21 20 39 24-51 28 36 22-12 18 8 28-38 25 43 22-18 20 14h35" },
+    "london-gb": { label: "ATLANTIC PATTERN 02", path: "M4 58h30l18-12 24 20 26-38 30 49 27-21 24 8 31-30 27 37 22-13h37" },
+    "new-york-us": { label: "CONTINENTAL PATTERN 03", path: "M4 64h31l22-31 24 46 31-18 22 11 29-44 31 39 24-9 25 20 23-22h18" }
+  };
+  const HOLO_MESSAGES = {
+    "tokyo-jp": ["PACIFIC WEATHER FIELD // OBSERVATION LOCKED", "TOKYO VECTOR // SNAPSHOT ALIGNED"],
+    "london-gb": ["ATLANTIC WEATHER FIELD // SIGNAL RESOLVED", "LONDON VECTOR // SNAPSHOT ALIGNED"],
+    "new-york-us": ["NORTH AMERICAN FIELD // OBSERVATION LOCKED", "NEW YORK VECTOR // SNAPSHOT ALIGNED"]
+  };
   const FALLBACK_SNAPSHOT = {
     $schema: "./schemas/weather.snapshot.v1.schema.json",
     schemaVersion: "1.0",
@@ -99,7 +115,10 @@
     rotationTimerId: null,
     clockTimerId: null,
     transitionTimerIds: [],
-    eventActive: false
+    signalTimerId: null,
+    messageTimerId: null,
+    eventActive: false,
+    eventKind: null
   };
 
   const elements = {};
@@ -336,6 +355,10 @@
     elements.cityRows.forEach((row) => {
       row.classList.toggle("is-active", row.dataset.cityId === city.id);
     });
+    const pattern = SIGNAL_PATTERNS[city.id];
+    elements.signalBase.setAttribute("d", pattern.path);
+    elements.signalAccent.setAttribute("d", pattern.path);
+    elements.signalPatternLabel.textContent = pattern.label;
   }
 
   function clearTransitionTimers() {
@@ -343,10 +366,100 @@
     state.transitionTimerIds = [];
   }
 
+  function clearAmbientTimers() {
+    clearTimeout(state.signalTimerId);
+    clearTimeout(state.messageTimerId);
+    state.signalTimerId = null;
+    state.messageTimerId = null;
+  }
+
+  function hideHoloMessage() {
+    elements.holoMessage.textContent = "";
+    elements.holoMessage.setAttribute("aria-hidden", "true");
+  }
+
   function settleEvent() {
     clearTransitionTimers();
     state.eventActive = false;
-    elements.observatory.classList.remove("is-transitioning", "is-materializing");
+    state.eventKind = null;
+    elements.observatory.classList.remove("is-transitioning", "is-materializing", "is-signal-accent", "is-message-materializing", "is-message-present", "is-message-dissolving");
+    hideHoloMessage();
+  }
+
+  function nextCadenceAt(intervalMs, nowMs) {
+    const epochMs = tokyoDayStartMs(new Date(nowMs));
+    return epochMs + ((Math.floor(Math.max(0, nowMs - epochMs) / intervalMs) + 1) * intervalMs);
+  }
+
+  function canRunSceneEvent() {
+    return !state.eventActive && !document.hidden && !state.hostPaused && Boolean(state.snapshot);
+  }
+
+  function finishSceneEvent() {
+    settleEvent();
+    scheduleAmbientEvents();
+  }
+
+  function runSignalAccent() {
+    if (!canRunSceneEvent() || state.effectiveReduced) {
+      scheduleAmbientEvents();
+      return;
+    }
+    clearAmbientTimers();
+    state.eventActive = true;
+    state.eventKind = "signal";
+    elements.observatory.classList.add("is-signal-accent");
+    state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, SIGNAL_DURATION_MS));
+  }
+
+  function selectedHoloMessage() {
+    if (state.snapshot.availability === "stale") {
+      return "RETAINED WEATHER FIELD // OBSERVATION CONTINUES";
+    }
+    if (state.snapshotSource === "in-memory-fallback") {
+      return "BUNDLED WEATHER FIELD // LOCAL STATE READY";
+    }
+    const messages = HOLO_MESSAGES[state.activeCityId];
+    return messages[Math.abs(state.slot) % messages.length];
+  }
+
+  function runHoloMessage() {
+    if (!canRunSceneEvent()) {
+      scheduleAmbientEvents();
+      return;
+    }
+    clearAmbientTimers();
+    state.eventActive = true;
+    state.eventKind = "message";
+    elements.holoMessage.textContent = selectedHoloMessage();
+    elements.holoMessage.setAttribute("aria-hidden", "false");
+
+    if (state.effectiveReduced) {
+      elements.observatory.classList.add("is-message-present");
+      state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, MESSAGE_DWELL_MS));
+      return;
+    }
+
+    elements.observatory.classList.add("is-message-materializing");
+    state.transitionTimerIds.push(window.setTimeout(() => {
+      elements.observatory.classList.remove("is-message-materializing");
+      elements.observatory.classList.add("is-message-present");
+    }, MESSAGE_MATERIALIZE_MS));
+    state.transitionTimerIds.push(window.setTimeout(() => {
+      elements.observatory.classList.remove("is-message-present");
+      elements.observatory.classList.add("is-message-dissolving");
+    }, MESSAGE_MATERIALIZE_MS + MESSAGE_DWELL_MS));
+    state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, MESSAGE_MATERIALIZE_MS + MESSAGE_DWELL_MS + MESSAGE_DISSOLVE_MS));
+  }
+
+  function scheduleAmbientEvents() {
+    clearAmbientTimers();
+    if (document.hidden || state.hostPaused || !state.snapshot || state.eventActive) {
+      return;
+    }
+    const nowMs = Date.now();
+    state.signalTimerId = window.setTimeout(runSignalAccent, Math.max(50, nextCadenceAt(SIGNAL_INTERVAL_MS, nowMs) - nowMs));
+    state.messageTimerId = window.setTimeout(runHoloMessage, Math.max(50, nextCadenceAt(MESSAGE_INTERVAL_MS, nowMs) - nowMs));
   }
 
   function directReconcile(reason) {
@@ -356,14 +469,15 @@
     state.activeCityId = slot.cityId;
     renderCity(slot.cityId);
     scheduleRotation(slot.nextAt);
+    scheduleAmbientEvents();
     console.info(`[LHO] reconciled ${reason}: ${slot.cityId}`);
   }
 
   function runCityTransition(targetSlot) {
-    if (state.eventActive) {
-      settleEvent();
-    }
+    settleEvent();
+    clearAmbientTimers();
     state.eventActive = true;
+    state.eventKind = "city";
     elements.observatory.classList.add("is-transitioning");
 
     state.transitionTimerIds.push(window.setTimeout(() => {
@@ -375,6 +489,7 @@
     state.transitionTimerIds.push(window.setTimeout(() => {
       settleEvent();
       scheduleRotation(targetSlot.nextAt);
+      scheduleAmbientEvents();
     }, TRANSITION_SETTLE_MS));
   }
 
@@ -398,16 +513,20 @@
 
   function runInitialMaterialize() {
     if (state.effectiveReduced || document.hidden || state.hostPaused) {
+      scheduleAmbientEvents();
       return;
     }
+    clearAmbientTimers();
     state.eventActive = true;
+    state.eventKind = "materialize";
     elements.observatory.classList.add("is-materializing");
-    state.transitionTimerIds.push(window.setTimeout(settleEvent, 2500));
+    state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, 2500));
   }
 
   function suspend(reason) {
     clearTimeout(state.rotationTimerId);
     clearTimeout(state.clockTimerId);
+    clearAmbientTimers();
     state.rotationTimerId = null;
     state.clockTimerId = null;
     settleEvent();
@@ -424,7 +543,6 @@
     directReconcile(reason);
     scheduleClock();
   }
-
   function toBoolean(value) {
     if (typeof value === "string") {
       return value.toLowerCase() === "true";
@@ -470,6 +588,10 @@
     elements.snapshotOrigin = byId("snapshot-origin");
     elements.snapshotInlineState = byId("snapshot-inline-state");
     elements.snapshotInlineUpdated = byId("snapshot-inline-updated");
+    elements.signalBase = byId("signal-base");
+    elements.signalAccent = byId("signal-accent");
+    elements.signalPatternLabel = byId("signal-pattern-label");
+    elements.holoMessage = byId("holo-message");
     elements.pins = Array.from(document.querySelectorAll(".city-pin"));
     elements.cityRows = Array.from(document.querySelectorAll(".city-index li"));
   }

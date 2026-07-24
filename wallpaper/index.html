@@ -140,10 +140,10 @@
           <h2>SIGNAL TRACE</h2>
         </header>
         <svg class="signal-trace" viewBox="0 0 280 100" aria-hidden="true">
-          <path class="signal-trace__base" d="M4 62h35l15-21 20 39 24-51 28 36 22-12 18 8 28-38 25 43 22-18 20 14h35"></path>
+          <path id="signal-base" class="signal-trace__base" d="M4 62h35l15-21 20 39 24-51 28 36 22-12 18 8 28-38 25 43 22-18 20 14h35"></path>
           <path id="signal-accent" class="signal-trace__accent" d="M4 62h35l15-21 20 39 24-51 28 36 22-12 18 8 28-38 25 43 22-18 20 14h35"></path>
         </svg>
-        <p>ORBITAL PATTERN 01</p>
+        <p id="signal-pattern-label">ORBITAL PATTERN 01</p>
       </section>
 
       <section class="rail-module snapshot-module">
@@ -159,7 +159,7 @@
 
     <footer class="information-flow" aria-label="Observation flow">
       <span class="information-flow__code">LHO // WEATHER FIELD</span>
-      <p id="holo-message">GLOBAL WEATHER FIELD // SYNCHRONIZED</p>
+      <p id="holo-message" aria-hidden="true"></p>
       <svg class="flow-trace" viewBox="0 0 420 60" aria-hidden="true">
         <path d="M2 38h82l19-16 25 25 28-36 34 27h52l22-18 31 29 25-11h98"></path>
         <path id="flow-accent" class="flow-trace__accent" d="M2 38h82l19-16 25 25 28-36 34 27h52l22-18 31 29 25-11h98"></path>
