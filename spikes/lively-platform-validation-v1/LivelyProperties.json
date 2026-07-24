@@ -1,0 +1,31 @@
+{
+  "motionPreference": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Motion preference",
+    "items": [
+      "host-default",
+      "full",
+      "reduced"
+    ]
+  },
+  "testMode": {
+    "type": "checkbox",
+    "value": true,
+    "text": "10-second test mode"
+  },
+  "safeZoneOverlay": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show safe-zone overlay"
+  },
+  "viewportMode": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Viewport evidence mode",
+    "items": [
+      "1920x1200",
+      "1920x1080"
+    ]
+  }
+}

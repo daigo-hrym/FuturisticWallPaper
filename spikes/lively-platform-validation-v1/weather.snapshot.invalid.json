@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "intentionally-invalid-for-spike",
+  "snapshotOrigin": "sample",
+  "availability": "available",
+  "cities": [
+    {
+      "id": "tokyo-jp",
+      "displayName": "Tokyo"
+    }
+  ]
+}
