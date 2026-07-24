@@ -152,9 +152,9 @@ No final performance threshold is frozen by this spike.
    - `#sweep`
 5. Assert no intersection between either safe-zone rectangle and Hero, Support Rail, or Sweep rectangles.
 6. Apply coordinate masks to screenshots:
-   - 1920x1200 Desktop Icon Safe Zone: x=0-536, y=112-1040
+   - 1920x1200 Desktop Icon Safe Zone: x=0-336, y=112-1040
    - 1920x1200 Taskbar Safe Zone: y=1100-1200
-   - 1920x1080 Desktop Icon Safe Zone: x=0-520, y=96-930
+   - 1920x1080 Desktop Icon Safe Zone: x=0-320, y=96-930
    - 1920x1080 Taskbar Safe Zone: y=990-1080
 7. Store screenshots, rectangle output, Lively/Windows configuration, and PASS/FAIL decision together.
 

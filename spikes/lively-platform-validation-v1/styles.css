@@ -30,7 +30,7 @@ select {
 }
 
 .scene {
-  --icon-right: 27.92%;
+  --icon-right: 17.5%;
   --icon-top: 9.33%;
   --icon-bottom: 13.33%;
   --hero-left: 31.25%;
@@ -54,7 +54,7 @@ select {
 }
 
 .scene.mode-1080 {
-  --icon-right: 27.08%;
+  --icon-right: 16.6667%;
   --icon-top: 8.89%;
   --icon-bottom: 13.89%;
   --hero-left: 29.17%;
