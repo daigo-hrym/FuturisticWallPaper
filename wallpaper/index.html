@@ -27,10 +27,11 @@
       <span id="system-state" class="top-status__state">WEATHER SNAPSHOT FALLBACK</span>
     </header>
 
-    <section id="hero" class="hero" aria-label="Weather Globe">
+    <section id="hero" class="hero" aria-label="Observation Hero">
       <div class="hero-bracket hero-bracket--top" aria-hidden="true"></div>
       <div class="hero-bracket hero-bracket--bottom" aria-hidden="true"></div>
 
+      <div id="weather-panel" class="hero-panel hero-panel--weather is-active" data-hero-id="weather" aria-hidden="false">
       <div id="globe-stage" class="globe-stage">
         <svg id="weather-globe" class="weather-globe" viewBox="0 0 640 640" role="img" aria-labelledby="globe-title globe-description">
           <title id="globe-title">Global weather observation</title>
@@ -114,6 +115,44 @@
           <b id="temperature">30°C</b>
           <span id="condition">PARTLY CLOUDY</span>
         </span>
+      </div>
+      </div>
+
+      <div id="astro-panel" class="hero-panel hero-panel--astro" data-hero-id="astro" aria-hidden="true">
+        <div class="astro-stage">
+          <svg class="astro-dial" viewBox="0 0 520 520" role="img" aria-labelledby="astro-title astro-description">
+            <title id="astro-title">Tokyo astronomical clock</title>
+            <desc id="astro-description">A presentation-oriented local clock with an approximate lunar phase.</desc>
+            <defs>
+              <radialGradient id="astro-disc-fill" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#bceefe" stop-opacity=".22"></stop>
+                <stop offset="100%" stop-color="#071525" stop-opacity=".78"></stop>
+              </radialGradient>
+            </defs>
+            <circle class="astro-dial__outer" cx="260" cy="260" r="220"></circle>
+            <circle class="astro-dial__middle" cx="260" cy="260" r="174"></circle>
+            <circle class="astro-dial__inner" cx="260" cy="260" r="108"></circle>
+            <ellipse class="astro-orbit astro-orbit--a" cx="260" cy="260" rx="232" ry="92" transform="rotate(-18 260 260)"></ellipse>
+            <ellipse class="astro-orbit astro-orbit--b" cx="260" cy="260" rx="190" ry="70" transform="rotate(32 260 260)"></ellipse>
+            <path class="astro-axis" d="M260 30v460M30 260h460"></path>
+            <circle class="astro-tick" cx="260" cy="40" r="3"></circle>
+            <circle class="astro-tick" cx="480" cy="260" r="3"></circle>
+            <circle class="astro-tick" cx="260" cy="480" r="3"></circle>
+            <circle class="astro-tick" cx="40" cy="260" r="3"></circle>
+            <circle class="astro-moon__halo" cx="260" cy="260" r="74"></circle>
+            <circle class="astro-moon__disc" cx="260" cy="260" r="58"></circle>
+            <path class="astro-moon__meridian" d="M260 202c34 19 34 97 0 116"></path>
+            <circle class="astro-orbit-node" cx="423" cy="126" r="6"></circle>
+          </svg>
+          <div id="astro-readout" class="astro-readout">
+            <span class="astro-readout__eyebrow">ASTRO OBSERVATION</span>
+            <time id="astro-time" datetime="">--:-- JST</time>
+            <span id="astro-date">TOKYO DATE UNAVAILABLE</span>
+            <strong id="astro-phase">MOON PHASE UNAVAILABLE</strong>
+            <span id="astro-illumination">ILLUMINATION —</span>
+            <small>LOCAL CALCULATION // PRESENTATION ESTIMATE</small>
+          </div>
+        </div>
       </div>
     </section>
 

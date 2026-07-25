@@ -199,6 +199,34 @@ body {
   width: var(--hero-width);
   height: var(--hero-height);
   overflow: hidden;
+  perspective: 1100px;
+}
+
+.hero-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
+.hero-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-panel.is-hero-entering,
+.hero-panel.is-hero-exiting {
+  visibility: visible;
+}
+
+.hero-panel.is-hero-exiting {
+  animation: hero-panel-exit 4000ms cubic-bezier(.32, .02, .18, 1) 1 both;
+}
+
+.hero-panel.is-hero-entering {
+  animation: hero-panel-enter 4000ms cubic-bezier(.2, .72, .18, 1) 1 both;
 }
 
 .hero-bracket {
@@ -375,6 +403,123 @@ body {
   color: var(--amber);
   font-size: clamp(16px, 1.35vw, 26px);
   font-weight: 400;
+}
+
+.astro-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transform: translateX(-3%);
+}
+
+.astro-dial {
+  width: min(29vw, 48vh);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgb(55 189 223 / 18%));
+}
+
+.astro-dial__outer,
+.astro-dial__middle,
+.astro-dial__inner,
+.astro-orbit,
+.astro-axis {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.astro-dial__outer {
+  stroke: rgb(94 224 248 / 54%);
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+}
+
+.astro-dial__middle {
+  stroke: rgb(92 207 233 / 24%);
+  stroke-width: 1.2;
+}
+
+.astro-dial__inner {
+  fill: url("#astro-disc-fill");
+  stroke: rgb(126 120 216 / 40%);
+  stroke-width: 1.4;
+}
+
+.astro-orbit {
+  stroke: rgb(92 207 233 / 20%);
+  stroke-width: 1;
+  stroke-dasharray: 5 10;
+}
+
+.astro-axis {
+  stroke: rgb(76 191 219 / 12%);
+  stroke-width: 1;
+}
+
+.astro-tick,
+.astro-orbit-node {
+  fill: var(--amber);
+  opacity: .72;
+}
+
+.astro-moon__halo {
+  fill: rgb(87 215 243 / 6%);
+  stroke: rgb(87 215 243 / 18%);
+}
+
+.astro-moon__disc {
+  fill: rgb(203 241 249 / var(--moon-light, .5));
+  stroke: rgb(216 248 255 / 66%);
+  stroke-width: 1.5;
+}
+
+.astro-moon__meridian {
+  fill: none;
+  stroke: rgb(4 18 32 / 72%);
+  stroke-width: 34;
+  stroke-linecap: round;
+  opacity: var(--moon-shadow, .5);
+}
+
+.astro-readout {
+  position: absolute;
+  z-index: 2;
+  left: 55%;
+  bottom: 9%;
+  width: 42%;
+  display: grid;
+  gap: 7px;
+  padding: 5px 0 7px 18px;
+  border-left: 2px solid rgb(126 120 216 / 68%);
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgb(51 181 214 / 20%);
+}
+
+.astro-readout__eyebrow,
+.astro-readout span,
+.astro-readout small {
+  color: rgb(137 207 221 / 62%);
+  font: 10px/1.2 Consolas, monospace;
+  letter-spacing: .12em;
+}
+
+.astro-readout time {
+  color: #d8f8ff;
+  font: 300 clamp(27px, 2.5vw, 48px)/1 "Segoe UI", sans-serif;
+  letter-spacing: .1em;
+}
+
+.astro-readout strong {
+  color: var(--amber);
+  font: 400 clamp(13px, 1vw, 20px)/1.2 Consolas, monospace;
+  letter-spacing: .1em;
+}
+
+.astro-readout small {
+  color: rgb(119 182 195 / 42%);
+  font-size: 8px;
 }
 
 .support-rail {
@@ -608,6 +753,18 @@ body {
   100% { opacity: 1; transform: scale(1) rotate(0); }
 }
 
+@keyframes hero-panel-exit {
+  0% { opacity: 1; transform: translateX(0) scale(1) rotateY(0); }
+  55% { opacity: .22; transform: translateX(-3%) scale(.96) rotateY(7deg); }
+  100% { opacity: 0; transform: translateX(-5%) scale(.94) rotateY(10deg); }
+}
+
+@keyframes hero-panel-enter {
+  0% { opacity: 0; transform: translateX(5%) scale(.94) rotateY(-10deg); }
+  45% { opacity: .24; transform: translateX(3%) scale(.96) rotateY(-7deg); }
+  100% { opacity: 1; transform: translateX(0) scale(1) rotateY(0); }
+}
+
 @keyframes materialize-ui {
   0% { opacity: 0; transform: translateY(6px); }
   48% { opacity: 0; }
@@ -666,6 +823,10 @@ body {
 
   .weather-globe {
     width: min(27.0833vw, 48.1481vh);
+  }
+
+  .astro-dial {
+    width: min(25vw, 46vh);
   }
 
   .support-rail {
