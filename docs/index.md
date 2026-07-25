@@ -12,6 +12,7 @@
 8. [Codex Handoff v2](codex-handoff-v2.md) — Project-owner, Chat, Codex, and GitHub operating model. **Status:** Project-owner approved / 2026-07-25
 9. [MVP Scope Reassessment Decision](decisions/mvp-scope-reassessment-v1.md) — Approval and v1 supersession record. **Status:** Project-owner approved / 2026-07-25
 10. [Decision Log](decision-log.md) — Decision index. **Status:** Current
+11. [System Pulse Phase 5 Decision](decisions/mvp-extended-system-pulse-v1.md) — Fixture source, three-Hero schedule, test override, and Phase 5 boundary. **Status:** Project-owner approved / 2026-07-25
 
 ## Historical v1 baseline
 

@@ -22,7 +22,18 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 - Handoff is finite and no longer than 4.5 seconds.
 - Astro failure preserves its shell, shows unavailable without fabricated values, and permits direct Weather recovery.
 
+## Phase 5
+
+- Hero schedule is `weather → astro → weather → system → weather → astro` in 10-minute slots from Tokyo midnight.
+- System shows exactly CPU, memory, and battery integer percentages from a validated fixture profile.
+- `SYSTEM SNAPSHOT // SIMULATED` is readable and values are never represented as live telemetry.
+- Invalid fixture data preserves the shell, displays unavailable, and shows no fabricated values.
+- `nominal`, `focus`, and `reserve` selection is deterministic; query overrides are non-persistent and invalid values fall back to normal resolution.
+- System has no timer or continuous animation. Its optional entry treatment is no longer than 2 seconds and is suppressed by Reduced Motion.
+- Weather state remains available and visually secondary during System display.
+- Weather city rotation, Astro calculation, Hero handoff, lifecycle, and no-replay contracts remain unchanged.
+- Weather, Astro, System, three profiles, unavailable state, and Reduced Motion have headless evidence at the required resolutions.
+
 ## Final Acceptance
 
 Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, comparative idle/event CPU/GPU/memory, 60-minute memory observation, 12-hour soak, and resolution screenshots. Unexecuted environment-specific tests are `NOT RUN`, never inferred PASS.
-

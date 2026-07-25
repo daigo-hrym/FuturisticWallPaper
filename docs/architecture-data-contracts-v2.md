@@ -29,3 +29,27 @@ Astro is deterministic local presentation data, is not stored in Weather Snapsho
 
 System Snapshot Source and App Snapshot Source begin as validated fixture providers. Before Freeze, Phase 8.5 evaluates a small PowerShell or Python writer producing `system.json` and `apps.json`. Provider processes, cadence, security, task scheduling, performance, and replaceability by a future Windows Host are evaluated before the owner selects fixture-only or local-data MVP.
 
+## System Snapshot v1
+
+System data is independent from Weather Snapshot and Astro:
+
+```json
+{
+  "schemaVersion": "1.0",
+  "source": "fixture",
+  "generatedAt": "2026-07-25T00:00:00Z",
+  "profileInterval": "tokyo-local-hour",
+  "profiles": [
+    {
+      "profileKey": "nominal",
+      "metrics": {
+        "cpuPct": 34,
+        "memoryPct": 58,
+        "batteryPct": 78
+      }
+    }
+  ]
+}
+```
+
+The packaged contract contains exactly the approved `nominal`, `focus`, and `reserve` profiles. Metric values are integers from 0 through 100. `FixtureSystemSnapshotSource` validates the complete payload before selection. Missing or invalid data yields unavailable state; it does not synthesize values. Normal profile selection uses the Tokyo local hour modulo the approved profile order. Query override is test-only, non-persistent, and ignored when invalid.

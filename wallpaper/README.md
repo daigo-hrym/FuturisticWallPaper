@@ -2,6 +2,8 @@
 
 Lively Wallpaper package for the Weather Observatory foundation, lightweight Astro Clock, and two-panel Hero Resolver.
 
+Phase 5 extends the package with a fixture-only System Pulse Hero. CPU, memory, and battery samples are always labelled `SYSTEM SNAPSHOT // SIMULATED`; they are not device telemetry. Real local providers remain a Phase 8.5 feasibility decision.
+
 The Environmental Atmosphere uses separate approved static background PNGs for 16:10 and 16:9 display. The static images contain no UI or Weather Globe artwork.
 
 ## Import

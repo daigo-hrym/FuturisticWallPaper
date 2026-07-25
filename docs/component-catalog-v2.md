@@ -21,3 +21,15 @@ Environmental Atmosphere remains the approved static background layer and is not
 
 Phase 4 implements C06 and only the two-panel resolver foundation needed for C08. It does not implement System Pulse, App Constellation, Neural Stream, or the complete Carousel.
 
+## Phase 5 System Pulse contract
+
+Phase 5 implements C02 as a fixture-only System Core Observation Instrument:
+
+- one static core and three sparse value arcs;
+- CPU, memory, and battery integer percentages only;
+- visible `SYSTEM SNAPSHOT // SIMULATED` disclosure;
+- deterministic hourly selection from `nominal`, `focus`, and `reserve`;
+- no System timer, live telemetry, warning state, or continuous animation;
+- a replaceable System Snapshot Source boundary for the Phase 8.5 provider evaluation.
+
+The Phase 5 resolver contains Weather, Astro, and System. This remains a bounded foundation for C08 rather than the complete Panel Carousel.
