@@ -50,15 +50,20 @@ body {
   --flow-top: 82.3333%;
   --flow-height: 8.1667%;
   --taskbar-height: 8.3333%;
+  --observatory-background: url("./assets/backgrounds/observatory-background-16x10.png");
   position: relative;
   width: 100vw;
   height: 100vh;
   isolation: isolate;
   overflow: hidden;
-  background:
+  background-image:
     radial-gradient(ellipse at 58% 47%, rgb(16 90 121 / 24%) 0%, transparent 31%),
     radial-gradient(ellipse at 88% 22%, rgb(83 61 126 / 13%) 0%, transparent 30%),
+    var(--observatory-background),
     linear-gradient(145deg, #01040b 0%, #04101d 48%, #020711 100%);
+  background-position: center, center, center, center;
+  background-repeat: no-repeat;
+  background-size: auto, auto, cover, auto;
 }
 
 .observatory::before {
@@ -641,6 +646,7 @@ body {
 
 @media (min-aspect-ratio: 17/10) {
   .observatory {
+    --observatory-background: url("./assets/backgrounds/observatory-background-16x9.png");
     --icon-right: 16.6667%;
     --icon-top: 8.8889%;
     --icon-bottom: 13.8889%;

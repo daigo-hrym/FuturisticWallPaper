@@ -2,6 +2,8 @@
 
 Lively Wallpaper package for the approved Weather Globe scene with safe live-weather snapshots and an offline-complete fallback.
 
+The Environmental Atmosphere uses separate approved static background PNGs for 16:10 and 16:9 display. The images contain no UI or Weather Globe artwork.
+
 ## Import
 
 1. Create a ZIP whose root contains `LivelyInfo.json`, `index.html`, `styles.css`, `app.js`, `LivelyProperties.json`, and `assets/`.
