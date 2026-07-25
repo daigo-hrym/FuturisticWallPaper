@@ -1,18 +1,24 @@
-# Living Holographic Observatory — Wave 1 Design Documents
+# Living Holographic Observatory — Design Documents
 
-## Recommended reading order
+## Current v2 source of truth
 
-1. [Concept Document v1](concept-document-v1.md) — Project concept, design intent, and MVP scope.  
-   **Status:** Approved Wave 1 design baseline / 2026-07-23
-2. [Screen Layout v1](screen-layout-v1.md) — Spatial layout, safe zones, responsive behavior, and layer rules.  
-   **Status:** Approved Wave 1 design baseline / 2026-07-23
-3. [Component Catalog v1](component-catalog-v1.md) — MVP component contracts and acceptance criteria.  
-   **Status:** Approved Wave 1 integrated design / 2026-07-23
-4. [Motion Language, Scene & Rotation Rules, and Performance Guidelines v1](motion-scene-performance-v1.md) — Motion language, scene rotation, and performance rules.  
-   **Status:** Approved Wave 1 integrated design / 2026-07-23
-5. [Architecture v1 and Data Contracts v1](architecture-data-contracts-v1.md) — Architecture boundaries, lifecycle contract, and normalized data schemas.  
-   **Status:** Approved Wave 1 integrated design / 2026-07-23
-6. [Work–Codex Governance v1](work-codex-governance-v1.md) — Work, Subagent, Codex, and GitHub operating model.  
-   **Status:** Approved operating model / 2026-07-23
-7. [Wave 1 Integration and Codex Handoff v1](wave1-codex-handoff.md) — Approved publishing and review instruction.  
-   **Status:** Work-approved publishing and review instruction / 2026-07-23
+1. [MVP Scope v2](mvp-scope-v2.md) — Core and Personal Observatory completion boundary. **Status:** Project-owner approved / 2026-07-25
+2. [Component Catalog v2](component-catalog-v2.md) — Lightweight contracts for the original eight components. **Status:** Project-owner approved / 2026-07-25
+3. [Screen Layout v2](screen-layout-v2.md) — Shared Hero envelope while preserving v1 Safe Zones. **Status:** Project-owner approved / 2026-07-25
+4. [Motion, Scene, and Performance v2](motion-scene-performance-v2.md) — Multi-Hero schedule, arbitration, lifecycle, and performance. **Status:** Project-owner approved / 2026-07-25
+5. [Architecture and Data Contracts v2](architecture-data-contracts-v2.md) — Hero resolver, Astro model, and future provider seams. **Status:** Project-owner approved / 2026-07-25
+6. [Implementation Roadmap v2](implementation-roadmap-v2.md) — Extended phases through Freeze. **Status:** Project-owner approved / 2026-07-25
+7. [Acceptance Criteria v2](acceptance-criteria-v2.md) — Phase and final acceptance evidence. **Status:** Project-owner approved / 2026-07-25
+8. [Codex Handoff v2](codex-handoff-v2.md) — Project-owner, Chat, Codex, and GitHub operating model. **Status:** Project-owner approved / 2026-07-25
+9. [MVP Scope Reassessment Decision](decisions/mvp-scope-reassessment-v1.md) — Approval and v1 supersession record. **Status:** Project-owner approved / 2026-07-25
+10. [Decision Log](decision-log.md) — Decision index. **Status:** Current
+
+## Historical v1 baseline
+
+1. [Concept Document v1](concept-document-v1.md) — Project concept, design intent, and former narrow MVP scope. **Status:** Historical approved Wave 1 baseline; MVP boundary partially superseded by v2
+2. [Screen Layout v1](screen-layout-v1.md) — Spatial layout, Safe Zones, responsive behavior, and layer rules. **Status:** Approved baseline; coordinates retained by v2
+3. [Component Catalog v1](component-catalog-v1.md) — Original MVP component contracts. **Status:** Historical approved baseline; inclusion and Hero-count decisions superseded by v2
+4. [Motion, Scene, and Performance v1](motion-scene-performance-v1.md) — Original motion, rotation, and performance rules. **Status:** Approved baseline; single-Hero schedule superseded by v2
+5. [Architecture and Data Contracts v1](architecture-data-contracts-v1.md) — Architecture, lifecycle, and Weather Snapshot contracts. **Status:** Approved baseline; extended without breaking changes by v2
+6. [Work–Codex Governance v1](work-codex-governance-v1.md) — Historical operating model. **Status:** Historical; active governance superseded by Codex Handoff v2
+7. [Wave 1 Integration and Codex Handoff v1](wave1-codex-handoff.md) — Historical publishing and review instruction. **Status:** Historical; active handoff superseded by Codex Handoff v2

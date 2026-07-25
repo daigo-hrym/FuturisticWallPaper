@@ -1,0 +1,18 @@
+# Codex Handoff v2
+
+**Status:** Project-owner approved / 2026-07-25
+
+This handoff supersedes the active-governance and implementation-order portions of `wave1-codex-handoff.md` and `work-codex-governance-v1.md`. Those files remain historical.
+
+## Operating model
+
+The project owner decides. Chat structures discussion and reviews. Codex formalizes approved decisions, implements, validates, packages, and publishes Draft PRs. GitHub is the source of truth.
+
+Codex may organize approved text, maintain links, and record v1/v2 supersession without further approval. It must stop and ask the project owner when an unapproved material scope, design, Safe Zone, Data Contract, provider, cache, dependency, or architectural decision is required.
+
+## Current execution order
+
+Implement Extended Phases 4–8, conduct Provider feasibility, perform one Integration Finish, complete Acceptance, then request owner approval for MVP Baseline Freeze. Do not Ready, Approve, Merge, or Freeze autonomously.
+
+Repository-wide implementation rules are in `/AGENTS.md`.
+

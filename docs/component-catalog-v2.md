@@ -1,0 +1,23 @@
+# Component Catalog v2
+
+**Status:** Project-owner approved / 2026-07-25
+
+This document supersedes the MVP inclusion and Hero-count decisions in `component-catalog-v1.md`. Existing v1 component details remain applicable where not contradicted here.
+
+| ID | Component | Lightweight MVP contract | Post-MVP boundary |
+| --- | --- | --- | --- |
+| C01 | Weather Globe | Primary/default Hero; existing SVG/CSS implementation and Weather Snapshot v1 | WebGL/precision 3D |
+| C02 | System Pulse | Fixture CPU/memory/battery, three rings, max three values, explicit simulated label, finite entry only | Host-backed continuous system integration |
+| C03 | App Constellation | Fixture field, max 7 nodes/12 edges, fixed layout, one active node, finite entry/exit | Host-backed app discovery and richer graphs |
+| C04 | Neural Stream | 3 predefined SVG routes, max 16 nodes/20 edges, one finite light pass under 2 s, 10+ minute cadence | Dynamic network generation |
+| C05 | Signal Waves | Existing city-deterministic static trace and bounded accents | Real sensor binding |
+| C06 | Astro Clock | Tokyo minute time/date, 8-phase moon, approximate illumination, static dial/orbits, local calculation | Sunrise/sunset, planets, precision ephemeris, detailed star map |
+| C07 | Holo Message | Max 52 characters, recent-four dedupe, bounded Hero/time/weather/source messages | Notification or long-form system |
+| C08 | Panel Carousel | CSS perspective/transform/opacity, deterministic schedule, one readable Hero, finite handoff | Interactive or full 3D revolver |
+
+Environmental Atmosphere remains the approved static background layer and is not a ninth MVP concept component.
+
+## Current Phase 4 subset
+
+Phase 4 implements C06 and only the two-panel resolver foundation needed for C08. It does not implement System Pulse, App Constellation, Neural Stream, or the complete Carousel.
+
