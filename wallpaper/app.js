@@ -521,12 +521,26 @@
       elements.astroPanel.style.setProperty("--moon-light", String(.18 + (model.illuminationPct / 100) * .72));
       elements.astroPanel.style.setProperty("--moon-shadow", String(1 - (model.illuminationPct / 100) * .72));
       elements.astroPanel.dataset.phase = model.moonPhaseKey;
+      const activePhaseIndex = [
+        "new",
+        "waxing-crescent",
+        "first-quarter",
+        "waxing-gibbous",
+        "full",
+        "waning-gibbous",
+        "last-quarter",
+        "waning-crescent"
+      ].indexOf(model.moonPhaseKey);
+      elements.astroPhaseMarkers.forEach((marker, index) => {
+        marker.classList.toggle("is-active", index === activePhaseIndex);
+      });
     } catch (error) {
       elements.astroTime.textContent = "ASTRO OBSERVATION UNAVAILABLE";
       elements.astroTime.removeAttribute("datetime");
       elements.astroDate.textContent = "";
       elements.astroPhase.textContent = "";
       elements.astroIllumination.textContent = "";
+      elements.astroPhaseMarkers.forEach((marker) => marker.classList.remove("is-active"));
       console.warn("[LHO] Astro local calculation unavailable.", error.message);
     }
   }
@@ -831,6 +845,8 @@
   function applyHeroState(heroId) {
     const selectedId = heroId === "astro" ? "astro" : "weather";
     state.activeHeroId = selectedId;
+    elements.observatory.classList.toggle("is-astro-active", selectedId === "astro");
+    elements.fieldLabel.textContent = selectedId === "astro" ? "LHO // ASTRO FIELD" : "LHO // WEATHER FIELD";
     elements.heroPanels.forEach((panel) => {
       const active = panel.dataset.heroId === selectedId;
       panel.classList.toggle("is-active", active);
@@ -883,6 +899,8 @@
       incoming.classList.add("is-active");
       incoming.setAttribute("aria-hidden", "false");
       state.activeHeroId = targetSlot.heroId;
+      elements.observatory.classList.toggle("is-astro-active", targetSlot.heroId === "astro");
+      elements.fieldLabel.textContent = targetSlot.heroId === "astro" ? "LHO // ASTRO FIELD" : "LHO // WEATHER FIELD";
       if (targetSlot.heroId === "astro") {
         renderAstro(new Date());
       }
@@ -1049,12 +1067,14 @@
     elements.signalAccent = byId("signal-accent");
     elements.signalPatternLabel = byId("signal-pattern-label");
     elements.holoMessage = byId("holo-message");
+    elements.fieldLabel = byId("field-label");
     elements.weatherPanel = byId("weather-panel");
     elements.astroPanel = byId("astro-panel");
     elements.astroTime = byId("astro-time");
     elements.astroDate = byId("astro-date");
     elements.astroPhase = byId("astro-phase");
     elements.astroIllumination = byId("astro-illumination");
+    elements.astroPhaseMarkers = Array.from(document.querySelectorAll("#astro-phase-markers circle"));
     elements.heroPanels = Array.from(document.querySelectorAll(".hero-panel"));
     elements.pins = Array.from(document.querySelectorAll(".city-pin"));
     elements.cityRows = Array.from(document.querySelectorAll(".city-index li"));

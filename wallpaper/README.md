@@ -22,6 +22,9 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
 - Keeps Weather as the primary/default Hero and exactly one readable Hero after each finite handoff.
 - Calculates the Astro Clock locally from Asia/Tokyo time and an average synodic month. Values are presentation estimates, not scientific observations.
 - Shows Tokyo time without seconds, Tokyo date, one of eight moon phases, and approximate illumination.
+- Presents Astro as a lunar phase instrument with an eight-marker phase track rather than a planetary orbit model.
+- Switches the lower field label directly between `LHO // WEATHER FIELD` and `LHO // ASTRO FIELD`.
+- Retains Weather semantic state during Astro display while lowering the visual emphasis of City Index and Weather load-state text.
 - Updates Astro time only on minute boundaries while Astro is active. Hidden Astro has no dedicated timer.
 - Uses a 4-second finite CSS Depth Shift for full motion and directly settles the current Hero for Reduced Motion.
 - Retains deterministic city Signal Traces, bounded accents, and bounded Weather Holo Messages; Weather messages are suppressed while Astro is active.
