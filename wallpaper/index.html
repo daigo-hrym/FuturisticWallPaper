@@ -27,10 +27,11 @@
       <span id="system-state" class="top-status__state">WEATHER SNAPSHOT FALLBACK</span>
     </header>
 
-    <section id="hero" class="hero" aria-label="Weather Globe">
+    <section id="hero" class="hero" aria-label="Observation Hero">
       <div class="hero-bracket hero-bracket--top" aria-hidden="true"></div>
       <div class="hero-bracket hero-bracket--bottom" aria-hidden="true"></div>
 
+      <div id="weather-panel" class="hero-panel hero-panel--weather is-active" data-hero-id="weather" aria-hidden="false">
       <div id="globe-stage" class="globe-stage">
         <svg id="weather-globe" class="weather-globe" viewBox="0 0 640 640" role="img" aria-labelledby="globe-title globe-description">
           <title id="globe-title">Global weather observation</title>
@@ -115,6 +116,47 @@
           <span id="condition">PARTLY CLOUDY</span>
         </span>
       </div>
+      </div>
+
+      <div id="astro-panel" class="hero-panel hero-panel--astro" data-hero-id="astro" aria-hidden="true">
+        <div class="astro-stage">
+          <svg class="astro-dial" viewBox="0 0 520 520" role="img" aria-labelledby="astro-title astro-description">
+            <title id="astro-title">Tokyo astronomical clock</title>
+            <desc id="astro-description">A presentation-oriented local clock with an approximate lunar phase.</desc>
+            <defs>
+              <radialGradient id="astro-disc-fill" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#bceefe" stop-opacity=".22"></stop>
+                <stop offset="100%" stop-color="#071525" stop-opacity=".78"></stop>
+              </radialGradient>
+            </defs>
+            <circle class="astro-dial__outer" cx="260" cy="260" r="220"></circle>
+            <circle class="astro-dial__phase-track" cx="260" cy="260" r="174"></circle>
+            <circle class="astro-dial__inner" cx="260" cy="260" r="112"></circle>
+            <g id="astro-phase-markers" class="astro-phase-markers" aria-hidden="true">
+              <circle data-phase-index="0" cx="260" cy="86" r="3"></circle>
+              <circle data-phase-index="1" cx="383" cy="137" r="3"></circle>
+              <circle data-phase-index="2" cx="434" cy="260" r="3"></circle>
+              <circle data-phase-index="3" cx="383" cy="383" r="3"></circle>
+              <circle data-phase-index="4" cx="260" cy="434" r="3"></circle>
+              <circle data-phase-index="5" cx="137" cy="383" r="3"></circle>
+              <circle data-phase-index="6" cx="86" cy="260" r="3"></circle>
+              <circle data-phase-index="7" cx="137" cy="137" r="3"></circle>
+            </g>
+            <path class="astro-dial__index" d="M260 31v22M489 260h-22M260 489v-22M31 260h22"></path>
+            <circle class="astro-moon__halo" cx="260" cy="260" r="90"></circle>
+            <circle class="astro-moon__disc" cx="260" cy="260" r="68"></circle>
+            <path class="astro-moon__meridian" d="M260 192c40 22 40 114 0 136"></path>
+          </svg>
+          <div id="astro-readout" class="astro-readout">
+            <span class="astro-readout__eyebrow">ASTRO OBSERVATION</span>
+            <time id="astro-time" datetime="">--:-- JST</time>
+            <span id="astro-date">TOKYO DATE UNAVAILABLE</span>
+            <strong id="astro-phase">MOON PHASE UNAVAILABLE</strong>
+            <span id="astro-illumination">ILLUMINATION —</span>
+            <small>LUNAR PHASE CLOCK // LOCAL ESTIMATE</small>
+          </div>
+        </div>
+      </div>
     </section>
 
     <aside class="support-rail" aria-label="Weather observation support">
@@ -158,7 +200,7 @@
     </aside>
 
     <footer class="information-flow" aria-label="Observation flow">
-      <span class="information-flow__code">LHO // WEATHER FIELD</span>
+      <span id="field-label" class="information-flow__code">LHO // WEATHER FIELD</span>
       <p id="holo-message" aria-hidden="true"></p>
       <svg class="flow-trace" viewBox="0 0 420 60" aria-hidden="true">
         <path d="M2 38h82l19-16 25 25 28-36 34 27h52l22-18 31 29 25-11h98"></path>

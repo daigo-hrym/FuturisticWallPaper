@@ -20,6 +20,12 @@
     "unknown"
   ]);
   const ROTATION_MS = 25 * 60 * 1000;
+  const HERO_SLOT_MS = 10 * 60 * 1000;
+  const HERO_SEQUENCE = ["weather", "weather", "astro"];
+  const HERO_HANDOFF_SWAP_MS = 1200;
+  const HERO_HANDOFF_SETTLE_MS = 4000;
+  const SYNODIC_MONTH_DAYS = 29.530588853;
+  const KNOWN_NEW_MOON_MS = Date.parse("2000-01-06T18:14:00Z");
   const TRANSITION_RENDER_DELAY_MS = 720;
   const TRANSITION_SETTLE_MS = 3700;
   const SIGNAL_INTERVAL_MS = 12 * 60 * 1000;
@@ -118,10 +124,14 @@
     snapshotSource: "pending",
     activeCityId: null,
     slot: null,
+    activeHeroId: "weather",
+    heroSlot: null,
     motionPreference: "host-default",
     effectiveReduced: false,
     hostPaused: false,
     rotationTimerId: null,
+    heroTimerId: null,
+    astroTimerId: null,
     clockTimerId: null,
     transitionTimerIds: [],
     signalTimerId: null,
@@ -436,6 +446,105 @@
     };
   }
 
+  function calculateHeroSlot(nowMs) {
+    const epochMs = tokyoDayStartMs(new Date(nowMs));
+    const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / HERO_SLOT_MS);
+    return {
+      absoluteSlot,
+      heroId: HERO_SEQUENCE[absoluteSlot % HERO_SEQUENCE.length],
+      nextAt: epochMs + ((absoluteSlot + 1) * HERO_SLOT_MS)
+    };
+  }
+
+  function positiveModulo(value, divisor) {
+    return ((value % divisor) + divisor) % divisor;
+  }
+
+  function calculateAstroViewModel(now) {
+    const phaseKeys = [
+      "new",
+      "waxing-crescent",
+      "first-quarter",
+      "waxing-gibbous",
+      "full",
+      "waning-gibbous",
+      "last-quarter",
+      "waning-crescent"
+    ];
+    const phaseLabels = [
+      "NEW MOON",
+      "WAXING CRESCENT",
+      "FIRST QUARTER",
+      "WAXING GIBBOUS",
+      "FULL MOON",
+      "WANING GIBBOUS",
+      "LAST QUARTER",
+      "WANING CRESCENT"
+    ];
+    const ageDays = positiveModulo((now.getTime() - KNOWN_NEW_MOON_MS) / 86400000, SYNODIC_MONTH_DAYS);
+    const phaseFraction = ageDays / SYNODIC_MONTH_DAYS;
+    const phaseIndex = Math.round(phaseFraction * 8) % 8;
+    const illuminationPct = Math.round(((1 - Math.cos(phaseFraction * Math.PI * 2)) / 2) * 100);
+    const localTimeLabel = `${new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Tokyo",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).format(now)} JST`;
+    const localDateLabel = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Tokyo",
+      weekday: "short",
+      year: "numeric",
+      month: "short",
+      day: "2-digit"
+    }).format(now).toUpperCase();
+    return {
+      generatedAt: now.toISOString(),
+      timeZone: "Asia/Tokyo",
+      localTimeLabel,
+      localDateLabel,
+      moonPhaseKey: phaseKeys[phaseIndex],
+      moonPhaseLabel: phaseLabels[phaseIndex],
+      illuminationPct,
+      source: "local-calculation"
+    };
+  }
+
+  function renderAstro(now) {
+    try {
+      const model = calculateAstroViewModel(now);
+      elements.astroTime.textContent = model.localTimeLabel;
+      elements.astroTime.dateTime = model.generatedAt;
+      elements.astroDate.textContent = model.localDateLabel;
+      elements.astroPhase.textContent = model.moonPhaseLabel;
+      elements.astroIllumination.textContent = `ILLUMINATION ${model.illuminationPct}%`;
+      elements.astroPanel.style.setProperty("--moon-light", String(.18 + (model.illuminationPct / 100) * .72));
+      elements.astroPanel.style.setProperty("--moon-shadow", String(1 - (model.illuminationPct / 100) * .72));
+      elements.astroPanel.dataset.phase = model.moonPhaseKey;
+      const activePhaseIndex = [
+        "new",
+        "waxing-crescent",
+        "first-quarter",
+        "waxing-gibbous",
+        "full",
+        "waning-gibbous",
+        "last-quarter",
+        "waning-crescent"
+      ].indexOf(model.moonPhaseKey);
+      elements.astroPhaseMarkers.forEach((marker, index) => {
+        marker.classList.toggle("is-active", index === activePhaseIndex);
+      });
+    } catch (error) {
+      elements.astroTime.textContent = "ASTRO OBSERVATION UNAVAILABLE";
+      elements.astroTime.removeAttribute("datetime");
+      elements.astroDate.textContent = "";
+      elements.astroPhase.textContent = "";
+      elements.astroIllumination.textContent = "";
+      elements.astroPhaseMarkers.forEach((marker) => marker.classList.remove("is-active"));
+      console.warn("[LHO] Astro local calculation unavailable.", error.message);
+    }
+  }
+
   function formatTokyoClock(date) {
     const formatted = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Tokyo",
@@ -477,6 +586,21 @@
     updateClock();
     const delay = 60000 - (Date.now() % 60000) + 20;
     state.clockTimerId = window.setTimeout(scheduleClock, delay);
+  }
+
+  function clearAstroTimer() {
+    clearTimeout(state.astroTimerId);
+    state.astroTimerId = null;
+  }
+
+  function scheduleAstroClock() {
+    clearAstroTimer();
+    if (state.activeHeroId !== "astro" || document.hidden || state.hostPaused) {
+      return;
+    }
+    renderAstro(new Date());
+    const delay = 60000 - (Date.now() % 60000) + 20;
+    state.astroTimerId = window.setTimeout(scheduleAstroClock, delay);
   }
 
   function resolveMotionPreference() {
@@ -638,6 +762,7 @@
     state.eventActive = false;
     state.eventKind = null;
     elements.observatory.classList.remove("is-transitioning", "is-materializing", "is-signal-accent", "is-message-materializing", "is-message-present", "is-message-dissolving");
+    elements.heroPanels.forEach((panel) => panel.classList.remove("is-hero-entering", "is-hero-exiting"));
     hideHoloMessage();
   }
 
@@ -679,7 +804,7 @@
   }
 
   function runHoloMessage() {
-    if (!canRunSceneEvent()) {
+    if (!canRunSceneEvent() || state.activeHeroId !== "weather") {
       scheduleAmbientEvents();
       return;
     }
@@ -717,15 +842,97 @@
     state.messageTimerId = window.setTimeout(runHoloMessage, Math.max(50, nextCadenceAt(MESSAGE_INTERVAL_MS, nowMs) - nowMs));
   }
 
+  function applyHeroState(heroId) {
+    const selectedId = heroId === "astro" ? "astro" : "weather";
+    state.activeHeroId = selectedId;
+    elements.observatory.classList.toggle("is-astro-active", selectedId === "astro");
+    elements.fieldLabel.textContent = selectedId === "astro" ? "LHO // ASTRO FIELD" : "LHO // WEATHER FIELD";
+    elements.heroPanels.forEach((panel) => {
+      const active = panel.dataset.heroId === selectedId;
+      panel.classList.toggle("is-active", active);
+      panel.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+    if (selectedId === "astro") {
+      renderAstro(new Date());
+      scheduleAstroClock();
+    } else {
+      clearAstroTimer();
+    }
+  }
+
+  function clearHeroTimer() {
+    clearTimeout(state.heroTimerId);
+    state.heroTimerId = null;
+  }
+
+  function scheduleHero(nextAt) {
+    clearHeroTimer();
+    if (document.hidden || state.hostPaused || !state.snapshot) {
+      return;
+    }
+    const delay = Math.max(50, nextAt - Date.now());
+    state.heroTimerId = window.setTimeout(() => {
+      const targetSlot = calculateHeroSlot(Date.now());
+      if (targetSlot.heroId === state.activeHeroId || state.effectiveReduced || document.hidden || state.hostPaused) {
+        directReconcile("hero-boundary");
+        return;
+      }
+      runHeroHandoff(targetSlot);
+    }, Math.min(2147483647, delay));
+  }
+
+  function runHeroHandoff(targetSlot) {
+    settleEvent();
+    clearAmbientTimers();
+    clearAstroTimer();
+    state.eventActive = true;
+    state.eventKind = "hero";
+    const outgoing = elements.heroPanels.find((panel) => panel.dataset.heroId === state.activeHeroId);
+    const incoming = elements.heroPanels.find((panel) => panel.dataset.heroId === targetSlot.heroId);
+    outgoing.classList.add("is-hero-exiting");
+    incoming.classList.add("is-hero-entering");
+
+    state.transitionTimerIds.push(window.setTimeout(() => {
+      state.heroSlot = targetSlot.absoluteSlot;
+      outgoing.classList.remove("is-active");
+      outgoing.setAttribute("aria-hidden", "true");
+      incoming.classList.add("is-active");
+      incoming.setAttribute("aria-hidden", "false");
+      state.activeHeroId = targetSlot.heroId;
+      elements.observatory.classList.toggle("is-astro-active", targetSlot.heroId === "astro");
+      elements.fieldLabel.textContent = targetSlot.heroId === "astro" ? "LHO // ASTRO FIELD" : "LHO // WEATHER FIELD";
+      if (targetSlot.heroId === "astro") {
+        renderAstro(new Date());
+      }
+    }, HERO_HANDOFF_SWAP_MS));
+
+    state.transitionTimerIds.push(window.setTimeout(() => {
+      settleEvent();
+      applyHeroState(targetSlot.heroId);
+      const currentCitySlot = calculateSlot(Date.now());
+      state.slot = currentCitySlot.absoluteSlot;
+      state.activeCityId = currentCitySlot.cityId;
+      renderCity(currentCitySlot.cityId);
+      scheduleRotation(currentCitySlot.nextAt);
+      scheduleHero(targetSlot.nextAt);
+      scheduleAmbientEvents();
+    }, HERO_HANDOFF_SETTLE_MS));
+  }
+
   function directReconcile(reason) {
     settleEvent();
-    const slot = calculateSlot(Date.now());
+    const nowMs = Date.now();
+    const slot = calculateSlot(nowMs);
+    const heroSlot = calculateHeroSlot(nowMs);
     state.slot = slot.absoluteSlot;
     state.activeCityId = slot.cityId;
+    state.heroSlot = heroSlot.absoluteSlot;
     renderCity(slot.cityId);
+    applyHeroState(heroSlot.heroId);
     scheduleRotation(slot.nextAt);
+    scheduleHero(heroSlot.nextAt);
     scheduleAmbientEvents();
-    console.info(`[LHO] reconciled ${reason}: ${slot.cityId}`);
+    console.info(`[LHO] reconciled ${reason}: ${heroSlot.heroId}/${slot.cityId}`);
   }
 
   function runCityTransition(targetSlot) {
@@ -758,6 +965,13 @@
     state.rotationTimerId = window.setTimeout(() => {
       const targetSlot = calculateSlot(Date.now());
       const changed = targetSlot.cityId !== state.activeCityId;
+      if (state.eventKind === "hero" || state.activeHeroId !== "weather") {
+        state.slot = targetSlot.absoluteSlot;
+        state.activeCityId = targetSlot.cityId;
+        renderCity(targetSlot.cityId);
+        scheduleRotation(targetSlot.nextAt);
+        return;
+      }
       if (!changed || state.effectiveReduced || document.hidden || state.hostPaused) {
         directReconcile("rotation-boundary");
         return;
@@ -781,6 +995,8 @@
   function suspend(reason) {
     clearTimeout(state.rotationTimerId);
     clearTimeout(state.clockTimerId);
+    clearHeroTimer();
+    clearAstroTimer();
     clearAmbientTimers();
     clearWeatherRefreshTimer();
     abortWeatherRequest();
@@ -851,6 +1067,15 @@
     elements.signalAccent = byId("signal-accent");
     elements.signalPatternLabel = byId("signal-pattern-label");
     elements.holoMessage = byId("holo-message");
+    elements.fieldLabel = byId("field-label");
+    elements.weatherPanel = byId("weather-panel");
+    elements.astroPanel = byId("astro-panel");
+    elements.astroTime = byId("astro-time");
+    elements.astroDate = byId("astro-date");
+    elements.astroPhase = byId("astro-phase");
+    elements.astroIllumination = byId("astro-illumination");
+    elements.astroPhaseMarkers = Array.from(document.querySelectorAll("#astro-phase-markers circle"));
+    elements.heroPanels = Array.from(document.querySelectorAll(".hero-panel"));
     elements.pins = Array.from(document.querySelectorAll(".city-pin"));
     elements.cityRows = Array.from(document.querySelectorAll(".city-index li"));
   }
@@ -883,11 +1108,16 @@
     await loadInitialSnapshot();
     renderSnapshotState();
 
-    const slot = calculateSlot(Date.now());
+    const nowMs = Date.now();
+    const slot = calculateSlot(nowMs);
+    const heroSlot = calculateHeroSlot(nowMs);
     state.slot = slot.absoluteSlot;
     state.activeCityId = slot.cityId;
+    state.heroSlot = heroSlot.absoluteSlot;
     renderCity(slot.cityId);
+    applyHeroState(heroSlot.heroId);
     scheduleRotation(slot.nextAt);
+    scheduleHero(heroSlot.nextAt);
     scheduleClock();
     runInitialMaterialize();
     scheduleWeatherRefresh();
