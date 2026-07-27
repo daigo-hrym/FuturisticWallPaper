@@ -36,6 +36,19 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 - Weather city rotation, Astro calculation, Hero handoff, lifecycle, and no-replay contracts remain unchanged.
 - Weather, Astro, System, three profiles, unavailable state, and Reduced Motion have headless evidence at the required resolutions.
 
+## Phase 6
+
+- Hero schedule is `weather → astro → weather → system → weather → app`; Normal uses 10-minute slots and Validation uses 1-minute slots from Tokyo midnight.
+- App shows at most seven fixed nodes and twelve edges, exactly one `FOCUS APP`, and readable `APP FIELD // SIMULATED` and `WORKFLOW LINKS // SIMULATED` disclosures.
+- App nodes represent fixture applications. Edges represent simulated workflow relationships and are not presented as running state, process links, traffic, or communication.
+- App Snapshot validation rejects duplicate node IDs, missing active references, invalid edge references, self edges, duplicate edges, and count-limit violations without repair.
+- `build`, `research`, and `organize` selection is deterministic; query overrides are non-persistent and invalid values fall back to normal resolution.
+- Invalid fixture data preserves the App shell, displays unavailable, and fabricates no nodes or edges.
+- App has no timer or continuous animation. Its optional entry treatment is no longer than 1.8 seconds and is suppressed by Reduced Motion.
+- Weather state remains available and visually secondary during App display.
+- Weather city rotation, Weather refresh, Astro calculation, System profiles, Signal/Holo cadence, Hero cadence behavior, lifecycle, and no-replay contracts remain unchanged.
+- Weather, Astro, System, App, three App profiles, unavailable state, Reduced Motion, handoff states, and both approved resolutions have headless evidence.
+
 ## Final Acceptance
 
 Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, comparative idle/event CPU/GPU/memory, 60-minute memory observation, 12-hour soak, and resolution screenshots. Unexecuted environment-specific tests are `NOT RUN`, never inferred PASS.

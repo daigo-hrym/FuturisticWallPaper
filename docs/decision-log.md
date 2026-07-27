@@ -8,3 +8,4 @@
 | 2026-07-25 | PO-MVP-02 | Eight lightweight components, two-stage MVP, project-owner/Chat/Codex governance | Approved | [Record](decisions/mvp-scope-reassessment-v1.md) |
 | 2026-07-25 | PO-MVP-03 | Fixture-based lightweight System Pulse and three-Hero Phase 5 schedule | Approved | [Record](decisions/mvp-extended-system-pulse-v1.md) |
 | 2026-07-27 | PO-MVP-04 | Clarify System ring semantics and add a non-persistent 1-minute Hero cadence validation mode | Approved | PR #7 refinement |
+| 2026-07-27 | PO-MVP-05 | Fixture-based lightweight App Constellation and final interim four-Hero schedule | Approved | [Record](decisions/mvp-extended-app-constellation-v1.md) |

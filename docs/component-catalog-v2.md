@@ -33,3 +33,16 @@ Phase 5 implements C02 as a fixture-only System Core Observation Instrument:
 - a replaceable System Snapshot Source boundary for the Phase 8.5 provider evaluation.
 
 The Phase 5 resolver contains Weather, Astro, and System. This remains a bounded foundation for C08 rather than the complete Panel Carousel.
+
+## Phase 6 App Constellation contract
+
+Phase 6 implements C03 as a fixture-only Application Workflow Field:
+
+- at most seven fixed-position labelled nodes and twelve workflow edges;
+- exactly one active `FOCUS APP`;
+- visible `APP FIELD // SIMULATED` and `WORKFLOW LINKS // SIMULATED` disclosures;
+- deterministic hourly selection from `build`, `research`, and `organize`;
+- no application discovery, process observation, network meaning, layout engine, App timer, or continuous animation;
+- a replaceable App Snapshot Source boundary for the Phase 8.5 provider evaluation.
+
+The Phase 6 resolver contains Weather, Astro, System, and App. It establishes the approved four-Hero schedule but does not add interactive or fully polished Carousel behavior.
