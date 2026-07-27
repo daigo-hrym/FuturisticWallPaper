@@ -1,0 +1,14 @@
+{
+  "AppVersion": "1.0.0",
+  "Title": "Living Holographic Observatory — MVP Phase 1",
+  "Thumbnail": "",
+  "Preview": "",
+  "Desc": "A quiet SVG/CSS global weather observation wallpaper.",
+  "Author": "Living Holographic Observatory",
+  "License": "Personal project",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--pause-event true",
+  "IsAbsolutePath": false
+}

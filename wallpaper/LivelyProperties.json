@@ -1,0 +1,12 @@
+{
+  "motionPreference": {
+    "text": "Motion Preference",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "host-default",
+      "full",
+      "reduced"
+    ]
+  }
+}
