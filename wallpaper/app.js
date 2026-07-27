@@ -24,9 +24,11 @@
     normal: 10 * 60 * 1000,
     validation: 60 * 1000
   });
-  const HERO_IDS = ["weather", "astro", "system"];
-  const HERO_SEQUENCE = ["weather", "astro", "weather", "system", "weather", "astro"];
+  const HERO_IDS = ["weather", "astro", "system", "app"];
+  const HERO_SEQUENCE = ["weather", "astro", "weather", "system", "weather", "app"];
   const SYSTEM_PROFILE_ORDER = ["nominal", "focus", "reserve"];
+  const APP_PROFILE_ORDER = ["build", "research", "organize"];
+  const SVG_NS = "http://www.w3.org/2000/svg";
   const HERO_HANDOFF_SWAP_MS = 1200;
   const HERO_HANDOFF_SETTLE_MS = 4000;
   const SYNODIC_MONTH_DAYS = 29.530588853;
@@ -130,6 +132,9 @@
     systemSnapshot: null,
     systemSnapshotStatus: "pending",
     activeSystemProfileKey: null,
+    appSnapshot: null,
+    appSnapshotStatus: "pending",
+    activeAppProfileKey: null,
     activeCityId: null,
     slot: null,
     activeHeroId: "weather",
@@ -152,7 +157,8 @@
     eventActive: false,
     eventKind: null,
     heroOverride: null,
-    systemProfileOverride: null
+    systemProfileOverride: null,
+    appProfileOverride: null
   };
 
   const elements = {};
@@ -502,12 +508,121 @@
     }
   }
 
+  function validateAppSnapshot(snapshot) {
+    const errors = [];
+    if (!snapshot || typeof snapshot !== "object") {
+      return ["app snapshot root must be an object"];
+    }
+    if (snapshot.schemaVersion !== "1.0") {
+      errors.push("app snapshot schemaVersion is invalid");
+    }
+    if (snapshot.source !== "fixture") {
+      errors.push("app snapshot source must be fixture");
+    }
+    if (!isIsoDate(snapshot.generatedAt)) {
+      errors.push("app snapshot generatedAt must be ISO 8601");
+    }
+    if (snapshot.profileInterval !== "tokyo-local-hour") {
+      errors.push("app snapshot profileInterval is invalid");
+    }
+    if (!Array.isArray(snapshot.profiles) || snapshot.profiles.length !== APP_PROFILE_ORDER.length) {
+      errors.push("app snapshot must contain exactly three profiles");
+      return errors;
+    }
+    const profileKeys = new Set();
+    snapshot.profiles.forEach((profile, profileIndex) => {
+      const field = `profiles[${profileIndex}]`;
+      if (!profile || !APP_PROFILE_ORDER.includes(profile.profileKey) || profileKeys.has(profile.profileKey)) {
+        errors.push(`${field}.profileKey is invalid or duplicated`);
+        return;
+      }
+      profileKeys.add(profile.profileKey);
+      if (!Array.isArray(profile.nodes) || profile.nodes.length < 1 || profile.nodes.length > 7) {
+        errors.push(`${field}.nodes must contain one through seven nodes`);
+        return;
+      }
+      const nodeIds = new Set();
+      profile.nodes.forEach((node, nodeIndex) => {
+        const nodeField = `${field}.nodes[${nodeIndex}]`;
+        if (!node || typeof node.id !== "string" || !/^[a-z][a-z0-9-]*$/.test(node.id) || nodeIds.has(node.id)) {
+          errors.push(`${nodeField}.id is invalid or duplicated`);
+          return;
+        }
+        nodeIds.add(node.id);
+        if (typeof node.label !== "string" || node.label.length < 1 || node.label.length > 16) {
+          errors.push(`${nodeField}.label is invalid`);
+        }
+        if (!Number.isFinite(node.x) || !Number.isFinite(node.y) || node.x < 5 || node.x > 95 || node.y < 5 || node.y > 95) {
+          errors.push(`${nodeField} coordinates are invalid`);
+        }
+      });
+      if (typeof profile.activeNodeId !== "string" || !nodeIds.has(profile.activeNodeId)) {
+        errors.push(`${field}.activeNodeId does not reference a node`);
+      }
+      if (!Array.isArray(profile.edges) || profile.edges.length > 12) {
+        errors.push(`${field}.edges must contain at most twelve edges`);
+        return;
+      }
+      const edgeKeys = new Set();
+      profile.edges.forEach((edge, edgeIndex) => {
+        const edgeField = `${field}.edges[${edgeIndex}]`;
+        if (!edge || !nodeIds.has(edge.source) || !nodeIds.has(edge.target)) {
+          errors.push(`${edgeField} references an unknown node`);
+          return;
+        }
+        if (edge.source === edge.target) {
+          errors.push(`${edgeField} is a self edge`);
+          return;
+        }
+        const edgeKey = [edge.source, edge.target].sort().join("::");
+        if (edgeKeys.has(edgeKey)) {
+          errors.push(`${edgeField} duplicates an existing edge`);
+          return;
+        }
+        edgeKeys.add(edgeKey);
+      });
+    });
+    if (APP_PROFILE_ORDER.some((key) => !profileKeys.has(key))) {
+      errors.push("app snapshot profile set is incomplete");
+    }
+    return errors;
+  }
+
+  const fixtureAppSnapshotSource = {
+    id: "fixture-app-snapshot-v1",
+    async getSnapshot() {
+      const response = await fetch("./assets/app.snapshot.v1.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`app fixture response ${response.status}`);
+      }
+      const snapshot = await response.json();
+      const errors = validateAppSnapshot(snapshot);
+      if (errors.length > 0) {
+        throw new Error(errors.join("; "));
+      }
+      return snapshot;
+    }
+  };
+
+  async function loadAppSnapshot() {
+    try {
+      state.appSnapshot = await fixtureAppSnapshotSource.getSnapshot();
+      state.appSnapshotStatus = "available";
+    } catch (error) {
+      state.appSnapshot = null;
+      state.appSnapshotStatus = "unavailable";
+      console.warn("[LHO] App fixture unavailable; no nodes or edges will be displayed.", error.message);
+    }
+  }
+
   function configureTestOverrides() {
     const parameters = new URLSearchParams(window.location.search);
     const requestedHero = parameters.get("hero");
-    const requestedProfile = parameters.get("systemProfile");
+    const requestedSystemProfile = parameters.get("systemProfile");
+    const requestedAppProfile = parameters.get("appProfile");
     state.heroOverride = HERO_IDS.includes(requestedHero) ? requestedHero : null;
-    state.systemProfileOverride = SYSTEM_PROFILE_ORDER.includes(requestedProfile) ? requestedProfile : null;
+    state.systemProfileOverride = SYSTEM_PROFILE_ORDER.includes(requestedSystemProfile) ? requestedSystemProfile : null;
+    state.appProfileOverride = APP_PROFILE_ORDER.includes(requestedAppProfile) ? requestedAppProfile : null;
   }
 
   function tokyoLocalHour(now) {
@@ -559,6 +674,76 @@
     setSystemArcValue(elements.systemArcCpu, profile.metrics.cpuPct);
     setSystemArcValue(elements.systemArcMemory, profile.metrics.memoryPct);
     setSystemArcValue(elements.systemArcBattery, profile.metrics.batteryPct);
+  }
+
+  function resolveAppProfile(now) {
+    if (!state.appSnapshot || validateAppSnapshot(state.appSnapshot).length > 0) {
+      return null;
+    }
+    const profileKey = state.appProfileOverride ||
+      APP_PROFILE_ORDER[tokyoLocalHour(now) % APP_PROFILE_ORDER.length];
+    return state.appSnapshot.profiles.find((profile) => profile.profileKey === profileKey) || null;
+  }
+
+  function appGlyph(label) {
+    return label.split(/\s+/).map((part) => part.charAt(0)).join("").slice(0, 2);
+  }
+
+  function createSvgElement(name, attributes = {}) {
+    const element = document.createElementNS(SVG_NS, name);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
+    return element;
+  }
+
+  function renderApp(now) {
+    const profile = resolveAppProfile(now);
+    const unavailable = !profile;
+    elements.appReadout.classList.toggle("is-unavailable", unavailable);
+    elements.appUnavailable.hidden = !unavailable;
+    elements.appEdges.replaceChildren();
+    elements.appNodes.replaceChildren();
+    state.activeAppProfileKey = profile ? profile.profileKey : null;
+    if (unavailable) {
+      elements.appActiveLabel.textContent = "—";
+      return;
+    }
+
+    const nodes = new Map(profile.nodes.map((node) => [node.id, node]));
+    profile.edges.forEach((edge) => {
+      const source = nodes.get(edge.source);
+      const target = nodes.get(edge.target);
+      elements.appEdges.append(createSvgElement("line", {
+        class: "app-field__edge",
+        x1: source.x * 5.2,
+        y1: source.y * 5.2,
+        x2: target.x * 5.2,
+        y2: target.y * 5.2
+      }));
+    });
+
+    profile.nodes.forEach((node) => {
+      const x = node.x * 5.2;
+      const y = node.y * 5.2;
+      const active = node.id === profile.activeNodeId;
+      const group = createSvgElement("g", {
+        class: `app-field__node${active ? " is-active" : ""}`,
+        transform: `translate(${x} ${y})`,
+        "data-node-id": node.id
+      });
+      group.append(createSvgElement("circle", { class: "app-field__node-halo", r: active ? 25 : 18 }));
+      group.append(createSvgElement("circle", { class: "app-field__node-core", r: active ? 14 : 10 }));
+      const glyph = createSvgElement("text", { class: "app-field__node-glyph", x: 0, y: 0 });
+      glyph.textContent = appGlyph(node.label);
+      group.append(glyph);
+      const label = createSvgElement("text", { class: "app-field__node-label", x: 0, y: active ? 38 : 29 });
+      label.textContent = node.label;
+      group.append(label);
+      elements.appNodes.append(group);
+    });
+
+    const activeNode = nodes.get(profile.activeNodeId);
+    elements.appActiveLabel.textContent = activeNode.label;
+    elements.appProfileLabel.textContent = `FIXTURE PROFILE // ${profile.profileKey.toUpperCase()}`;
   }
 
   function tokyoDayStartMs(now) {
@@ -1003,13 +1188,14 @@
     const fieldLabels = {
       weather: "LHO // WEATHER FIELD",
       astro: "LHO // ASTRO FIELD",
-      system: "LHO // SYSTEM FIELD"
+      system: "LHO // SYSTEM FIELD",
+      app: "LHO // APP FIELD"
     };
     elements.fieldLabel.textContent = fieldLabels[selectedId];
     return selectedId;
   }
 
-  function applyHeroState(heroId, resolveSystem = true) {
+  function applyHeroState(heroId, resolveFixtures = true) {
     const selectedId = applyHeroContext(heroId);
     elements.heroPanels.forEach((panel) => {
       const active = panel.dataset.heroId === selectedId;
@@ -1022,8 +1208,11 @@
     } else {
       clearAstroTimer();
     }
-    if (selectedId === "system" && resolveSystem) {
+    if (selectedId === "system" && resolveFixtures) {
       renderSystem(new Date());
+    }
+    if (selectedId === "app" && resolveFixtures) {
+      renderApp(new Date());
     }
   }
 
@@ -1058,6 +1247,9 @@
     const incoming = elements.heroPanels.find((panel) => panel.dataset.heroId === targetSlot.heroId);
     if (targetSlot.heroId === "system") {
       renderSystem(new Date());
+    }
+    if (targetSlot.heroId === "app") {
+      renderApp(new Date());
     }
     outgoing.classList.add("is-hero-exiting");
     incoming.classList.add("is-hero-entering");
@@ -1261,6 +1453,13 @@
     elements.systemArcCpu = byId("system-arc-cpu");
     elements.systemArcMemory = byId("system-arc-memory");
     elements.systemArcBattery = byId("system-arc-battery");
+    elements.appPanel = byId("app-panel");
+    elements.appReadout = byId("app-readout");
+    elements.appActiveLabel = byId("app-active-label");
+    elements.appProfileLabel = byId("app-profile-label");
+    elements.appUnavailable = byId("app-unavailable");
+    elements.appEdges = byId("app-edges");
+    elements.appNodes = byId("app-nodes");
     elements.heroPanels = Array.from(document.querySelectorAll(".hero-panel"));
     elements.pins = Array.from(document.querySelectorAll(".city-pin"));
     elements.cityRows = Array.from(document.querySelectorAll(".city-index li"));
@@ -1292,7 +1491,7 @@
     wireLifecycle();
     resolveMotionPreference();
     updateClock();
-    await Promise.all([loadInitialSnapshot(), loadSystemSnapshot()]);
+    await Promise.all([loadInitialSnapshot(), loadSystemSnapshot(), loadAppSnapshot()]);
     renderSnapshotState();
 
     const nowMs = Date.now();
