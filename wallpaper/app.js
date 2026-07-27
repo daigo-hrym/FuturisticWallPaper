@@ -20,12 +20,17 @@
     "unknown"
   ]);
   const ROTATION_MS = 25 * 60 * 1000;
-  const HERO_CADENCE_MS = Object.freeze({
-    normal: 10 * 60 * 1000,
-    validation: 60 * 1000
-  });
   const HERO_IDS = ["weather", "astro", "system", "app"];
-  const HERO_SEQUENCE = ["weather", "astro", "weather", "system", "weather", "app"];
+  const HERO_CADENCES = Object.freeze({
+    normal: Object.freeze({
+      slotDurationMs: 10 * 60 * 1000,
+      sequence: Object.freeze(["weather", "astro", "weather", "system", "weather", "app"])
+    }),
+    validation: Object.freeze({
+      slotDurationMs: 15 * 1000,
+      sequence: Object.freeze(["weather", "astro", "system", "app"])
+    })
+  });
   const SYSTEM_PROFILE_ORDER = ["nominal", "focus", "reserve"];
   const APP_PROFILE_ORDER = ["build", "research", "organize"];
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -782,12 +787,12 @@
       };
     }
     const epochMs = tokyoDayStartMs(new Date(nowMs));
-    const slotDurationMs = HERO_CADENCE_MS[state.heroCadence] || HERO_CADENCE_MS.normal;
-    const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / slotDurationMs);
+    const cadence = HERO_CADENCES[state.heroCadence] || HERO_CADENCES.normal;
+    const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / cadence.slotDurationMs);
     return {
       absoluteSlot,
-      heroId: HERO_SEQUENCE[absoluteSlot % HERO_SEQUENCE.length],
-      nextAt: epochMs + ((absoluteSlot + 1) * slotDurationMs),
+      heroId: cadence.sequence[absoluteSlot % cadence.sequence.length],
+      nextAt: epochMs + ((absoluteSlot + 1) * cadence.slotDurationMs),
       overridden: false
     };
   }

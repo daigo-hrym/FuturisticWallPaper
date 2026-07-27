@@ -26,8 +26,8 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
   - minute 30–39: System
   - minute 40–49: Weather
   - minute 50–59: App
-- `Hero cadence` defaults to `Normal — 10 minutes`. `Validation — 1 minute` changes only the Hero slot duration, producing the same six-Hero sequence in six minutes.
-- A Hero cadence change reconciles directly to the current Tokyo-time slot. It does not replay missed handoffs and does not alter the 25-minute Weather city rotation, Weather refresh, Astro minute boundary, System profile selection, Signal cadence, or Holo cadence.
+- `Hero cadence` defaults to `Normal — 10 minutes` with the six-slot schedule above. `Validation — 15 seconds` uses `Weather → Astro → System → App`, once each, in a 60-second cycle.
+- A Hero cadence change reconciles directly to the current Tokyo-time slot. It does not replay missed handoffs and does not alter the 25-minute Weather city rotation, Weather refresh, Astro minute boundary, System profile selection, App profile selection, Signal cadence, or Holo cadence.
 - Uses a finite 4-second CSS handoff and leaves exactly one readable Hero after settlement.
 - Calculates Astro locally and updates its clock only on minute boundaries while Astro is active.
 - Loads `assets/system.snapshot.v1.json` through `FixtureSystemSnapshotSource`, validates all profiles, and resolves one profile when System becomes active.
@@ -59,7 +59,7 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 
 ## Lively manual validation
 
-1. Open the wallpaper customization panel, set `Hero cadence` to `Validation — 1 minute`, and observe Weather → Astro → Weather → System → Weather → App over six Tokyo-time minute slots.
+1. Open the wallpaper customization panel, set `Hero cadence` to `Validation — 15 seconds`, and observe Weather → Astro → System → App once each within one Tokyo-time minute.
 2. Confirm App shows `LHO // APP FIELD`, exactly one `FOCUS APP`, fixed labelled nodes, `APP FIELD // SIMULATED`, and `WORKFLOW LINKS // SIMULATED`; return `Hero cadence` to `Normal — 10 minutes`.
 3. Confirm both cadence changes reconcile directly to the current slot without replay; pause before a boundary and resume after it to confirm the same no-replay behavior.
 4. Select Reduced Motion and confirm App appears directly with a static field.

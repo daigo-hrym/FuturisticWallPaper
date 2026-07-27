@@ -23,7 +23,7 @@ The Normal schedule is the final interim four-Hero sequence:
 
 `weather → astro → weather → system → weather → app`
 
-It starts at Tokyo local midnight, uses 10-minute slots, and completes in 60 minutes. Validation uses the same sequence with 1-minute slots and completes in 6 minutes. Only the Hero slot duration changes.
+Normal starts at Tokyo local midnight, uses 10-minute slots, and completes in 60 minutes. Validation uses `weather → astro → system → app`, also from Tokyo local midnight, with 15-second slots and a 60-second cycle. Each implemented Hero appears exactly once per Validation cycle.
 
 Weather city rotation remains an independent 25-minute cycle. Weather refresh, Astro minute update, System profile selection, Signal cadence, and Holo cadence remain unchanged.
 
