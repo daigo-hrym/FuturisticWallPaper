@@ -171,12 +171,17 @@
             </defs>
             <circle class="system-core__field" cx="260" cy="260" r="218"></circle>
             <path class="system-core__axis" d="M260 31v32M489 260h-32M260 489v-32M31 260h32"></path>
-            <circle class="system-arc__track system-arc__track--cpu" cx="260" cy="260" r="184"></circle>
+            <circle class="system-arc__track system-arc__track--battery" cx="260" cy="260" r="184"></circle>
             <circle class="system-arc__track system-arc__track--memory" cx="260" cy="260" r="146"></circle>
-            <circle class="system-arc__track system-arc__track--battery" cx="260" cy="260" r="108"></circle>
-            <circle id="system-arc-cpu" class="system-arc__value system-arc__value--cpu" cx="260" cy="260" r="184" pathLength="100"></circle>
+            <circle class="system-arc__track system-arc__track--cpu" cx="260" cy="260" r="108"></circle>
+            <circle id="system-arc-battery" class="system-arc__value system-arc__value--battery" cx="260" cy="260" r="184" pathLength="100"></circle>
             <circle id="system-arc-memory" class="system-arc__value system-arc__value--memory" cx="260" cy="260" r="146" pathLength="100"></circle>
-            <circle id="system-arc-battery" class="system-arc__value system-arc__value--battery" cx="260" cy="260" r="108" pathLength="100"></circle>
+            <circle id="system-arc-cpu" class="system-arc__value system-arc__value--cpu" cx="260" cy="260" r="108" pathLength="100"></circle>
+            <g class="system-ring-labels" aria-hidden="true">
+              <text class="system-ring-label system-ring-label--battery" x="260" y="82">BAT</text>
+              <text class="system-ring-label system-ring-label--memory" x="260" y="120">MEM</text>
+              <text class="system-ring-label system-ring-label--cpu" x="260" y="158">CPU</text>
+            </g>
             <circle class="system-core__halo" cx="260" cy="260" r="73"></circle>
             <circle class="system-core__disc" cx="260" cy="260" r="52"></circle>
             <path class="system-core__mark" d="M260 226v68M226 260h68"></path>

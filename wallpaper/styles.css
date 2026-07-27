@@ -599,6 +599,24 @@ body {
   transform: rotate(-72deg);
 }
 
+.system-ring-label {
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .12em;
+  text-anchor: middle;
+}
+
+.system-ring-label--cpu {
+  fill: rgb(87 215 243 / 62%);
+}
+
+.system-ring-label--memory {
+  fill: rgb(69 142 207 / 62%);
+}
+
+.system-ring-label--battery {
+  fill: rgb(242 194 118 / 58%);
+}
+
 .system-core__halo {
   stroke: rgb(87 215 243 / 22%);
   stroke-width: 1.2;
@@ -675,6 +693,14 @@ body {
   color: rgb(188 238 248 / 86%);
   font: 400 clamp(15px, 1.15vw, 22px)/1 Consolas, monospace;
   letter-spacing: .08em;
+}
+
+.system-metrics div:nth-child(1) dd {
+  color: rgb(87 215 243 / 86%);
+}
+
+.system-metrics div:nth-child(2) dd {
+  color: rgb(92 166 226 / 84%);
 }
 
 .system-metrics div:nth-child(3) dd {

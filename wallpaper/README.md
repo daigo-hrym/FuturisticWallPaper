@@ -10,7 +10,7 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
 
 1. Import the ZIP whose root contains `LivelyInfo.json`, `index.html`, `styles.css`, `app.js`, `LivelyProperties.json`, and `assets/`.
 2. Select WebView2.
-3. Use the Lively property panel only when motion preference needs an explicit override.
+3. Use the Lively property panel for Motion Preference or the test-only Hero cadence setting.
 
 ## Runtime behavior
 
@@ -24,6 +24,8 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
   - minute 30–39: System
   - minute 40–49: Weather
   - minute 50–59: Astro
+- `Hero cadence` defaults to `Normal — 10 minutes`. `Validation — 1 minute` changes only the Hero slot duration, producing the same six-Hero sequence in six minutes.
+- A Hero cadence change reconciles directly to the current Tokyo-time slot. It does not replay missed handoffs and does not alter the 25-minute Weather city rotation, Weather refresh, Astro minute boundary, System profile selection, Signal cadence, or Holo cadence.
 - Uses a finite 4-second CSS handoff and leaves exactly one readable Hero after settlement.
 - Calculates Astro locally and updates its clock only on minute boundaries while Astro is active.
 - Loads `assets/system.snapshot.v1.json` through `FixtureSystemSnapshotSource`, validates all profiles, and resolves one profile when System becomes active.
@@ -48,9 +50,9 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 
 ## Lively manual validation
 
-1. Under the normal URL, observe System during Tokyo minute 30–39, Weather during 40–49, and Astro during 50–59. Confirm Weather → System and System → Weather use one finite handoff each.
-2. Confirm `LHO // SYSTEM FIELD`, three rings and values, and readable `SYSTEM SNAPSHOT // SIMULATED`; Weather city/load state must remain visible at reduced emphasis.
-3. Pause before a Hero boundary and resume after it. Confirm direct recovery to the current Hero and city without replaying missed handoffs.
+1. Open the wallpaper customization panel, set `Hero cadence` to `Validation — 1 minute`, and observe the unchanged Weather → Astro → Weather → System → Weather → Astro sequence over six Tokyo-time minute slots.
+2. Confirm the inner CPU, middle MEMORY, and outer BATTERY arcs match their displayed percentages and colors, then return `Hero cadence` to `Normal — 10 minutes`.
+3. Confirm both cadence changes reconcile directly to the current slot without replay; pause before a boundary and resume after it to confirm the same no-replay behavior.
 4. Select Reduced Motion and confirm System appears directly with static rings and values.
 5. Compare the Lively process CPU, GPU, and memory at idle and during the finite entry event.
 

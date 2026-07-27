@@ -20,7 +20,10 @@
     "unknown"
   ]);
   const ROTATION_MS = 25 * 60 * 1000;
-  const HERO_SLOT_MS = 10 * 60 * 1000;
+  const HERO_CADENCE_MS = Object.freeze({
+    normal: 10 * 60 * 1000,
+    validation: 60 * 1000
+  });
   const HERO_IDS = ["weather", "astro", "system"];
   const HERO_SEQUENCE = ["weather", "astro", "weather", "system", "weather", "astro"];
   const SYSTEM_PROFILE_ORDER = ["nominal", "focus", "reserve"];
@@ -131,6 +134,7 @@
     slot: null,
     activeHeroId: "weather",
     heroSlot: null,
+    heroCadence: "normal",
     motionPreference: "host-default",
     effectiveReduced: false,
     hostPaused: false,
@@ -593,11 +597,12 @@
       };
     }
     const epochMs = tokyoDayStartMs(new Date(nowMs));
-    const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / HERO_SLOT_MS);
+    const slotDurationMs = HERO_CADENCE_MS[state.heroCadence] || HERO_CADENCE_MS.normal;
+    const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / slotDurationMs);
     return {
       absoluteSlot,
       heroId: HERO_SEQUENCE[absoluteSlot % HERO_SEQUENCE.length],
-      nextAt: epochMs + ((absoluteSlot + 1) * HERO_SLOT_MS),
+      nextAt: epochMs + ((absoluteSlot + 1) * slotDurationMs),
       overridden: false
     };
   }
@@ -1188,6 +1193,14 @@
   }
 
   window.livelyPropertyListener = function (name, value) {
+    if (name === "heroCadence") {
+      const cadences = ["normal", "validation"];
+      state.heroCadence = cadences[Number(value)] || "normal";
+      if (state.snapshot) {
+        directReconcile(`hero-cadence-${state.heroCadence}`);
+      }
+      return;
+    }
     if (name !== "motionPreference") {
       return;
     }

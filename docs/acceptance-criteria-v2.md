@@ -25,7 +25,9 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 ## Phase 5
 
 - Hero schedule is `weather → astro → weather → system → weather → astro` in 10-minute slots from Tokyo midnight.
+- `Hero cadence` defaults to Normal (10-minute slots); Validation uses 1-minute slots and the same six-entry sequence. Changing it reconciles the current Tokyo-time slot directly without replay and does not alter Weather, Astro, System-profile, Signal, or Holo cadences.
 - System shows exactly CPU, memory, and battery integer percentages from a validated fixture profile.
+- The inner CPU, middle MEMORY, and outer BATTERY arcs use matching metric colors and render their validated percentages as arc length.
 - `SYSTEM SNAPSHOT // SIMULATED` is readable and values are never represented as live telemetry.
 - Invalid fixture data preserves the shell, displays unavailable, and shows no fabricated values.
 - `nominal`, `focus`, and `reserve` selection is deterministic; query overrides are non-persistent and invalid values fall back to normal resolution.
