@@ -22,10 +22,11 @@ These rules apply to the entire repository.
 - Do not make a breaking Data Contract change.
 - Do not change the Open-Meteo endpoint contract or cache policy without explicit approval.
 - Do not add new MVP components beyond the approved eight-component lightweight MVP.
+- Fixture or simulated data must be clearly labelled and must never be presented as real device telemetry.
+- Test-only URL overrides must not persist state or alter normal scheduled runtime behavior.
 
 ## Documentation history
 
 - Do not delete or overwrite v1 design documents.
 - v2 documents must identify which v1 decisions they supersede.
 - Older references to Work are historical. Read them as project-owner approval in Chat, Codex formalization in Git, or a question returned directly to the project owner.
-

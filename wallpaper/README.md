@@ -1,44 +1,67 @@
-# Living Holographic Observatory — MVP Extended Phase 4
+# Living Holographic Observatory — MVP Extended Phase 5
 
-Lively Wallpaper package for the Weather Observatory foundation, lightweight Astro Clock, and two-panel Hero Resolver.
+Lively Wallpaper package for the Weather Observatory foundation, lightweight Astro Clock, fixture-based System Pulse, and three-panel Hero Resolver.
 
-The Environmental Atmosphere uses separate approved static background PNGs for 16:10 and 16:9 display. The static images contain no UI or Weather Globe artwork.
+System Pulse displays packaged sample values only. `SYSTEM SNAPSHOT // SIMULATED` is always shown with valid values; CPU, memory, and battery are not device telemetry. Real local providers remain a Phase 8.5 feasibility decision.
+
+The Environmental Atmosphere uses separate approved static background PNGs for 16:10 and 16:9. The images contain no UI or Hero artwork.
 
 ## Import
 
-1. Create a ZIP whose root contains `LivelyInfo.json`, `index.html`, `styles.css`, `app.js`, `LivelyProperties.json`, and `assets/`.
-2. Add the ZIP from Lively Wallpaper.
-3. Select WebView2 and use the Lively property panel only if motion preference needs an explicit override.
+1. Import the ZIP whose root contains `LivelyInfo.json`, `index.html`, `styles.css`, `app.js`, `LivelyProperties.json`, and `assets/`.
+2. Select WebView2.
+3. Use the Lively property panel for Motion Preference or the test-only Hero cadence setting.
 
 ## Runtime behavior
 
-- Uses Open-Meteo for fixed Tokyo, London, and New York coordinates without an API key, geolocation, or user data.
-- Normalizes and validates provider responses before replacing Weather Snapshot v1.
-- Uses a valid local cache first; snapshots younger than 30 minutes suppress network refresh.
-- Attempts at most one refresh when stale and visible/running, then falls back through valid cache to the bundled fixture.
-- Stops refresh timers and aborts an active request while hidden or paused; recovery never replays missed updates.
-- Derives Tokyo → London → New York from the Tokyo local-day slot every 25 minutes.
-- Resolves the active Hero independently from Tokyo local midnight in 10-minute slots: Weather, Weather, then Astro.
-- Keeps Weather as the primary/default Hero and exactly one readable Hero after each finite handoff.
-- Calculates the Astro Clock locally from Asia/Tokyo time and an average synodic month. Values are presentation estimates, not scientific observations.
-- Shows Tokyo time without seconds, Tokyo date, one of eight moon phases, and approximate illumination.
-- Presents Astro as a lunar phase instrument with an eight-marker phase track rather than a planetary orbit model.
-- Switches the lower field label directly between `LHO // WEATHER FIELD` and `LHO // ASTRO FIELD`.
-- Retains Weather semantic state during Astro display while lowering the visual emphasis of City Index and Weather load-state text.
-- Updates Astro time only on minute boundaries while Astro is active. Hidden Astro has no dedicated timer.
-- Uses a 4-second finite CSS Depth Shift for full motion and directly settles the current Hero for Reduced Motion.
-- Retains deterministic city Signal Traces, bounded accents, and bounded Weather Holo Messages; Weather messages are suppressed while Astro is active.
-- Uses only finite CSS motion and reconciles current Hero, city, and Astro state directly after pause, sleep, or visibility recovery.
-- Sends only the three fixed coordinates and requested weather fields to Open-Meteo and displays no real system metrics.
+- Uses Open-Meteo only for the fixed Tokyo, London, and New York weather coordinates.
+- Retains the validated 30-minute weather cache and bundled Weather Snapshot fallback.
+- Rotates Weather city state independently every 25 minutes: Tokyo → London → New York from Tokyo local midnight.
+- Resolves the Hero in 10-minute slots from Tokyo local midnight:
+  - minute 00–09: Weather
+  - minute 10–19: Astro
+  - minute 20–29: Weather
+  - minute 30–39: System
+  - minute 40–49: Weather
+  - minute 50–59: Astro
+- `Hero cadence` defaults to `Normal — 10 minutes`. `Validation — 1 minute` changes only the Hero slot duration, producing the same six-Hero sequence in six minutes.
+- A Hero cadence change reconciles directly to the current Tokyo-time slot. It does not replay missed handoffs and does not alter the 25-minute Weather city rotation, Weather refresh, Astro minute boundary, System profile selection, Signal cadence, or Holo cadence.
+- Uses a finite 4-second CSS handoff and leaves exactly one readable Hero after settlement.
+- Calculates Astro locally and updates its clock only on minute boundaries while Astro is active.
+- Loads `assets/system.snapshot.v1.json` through `FixtureSystemSnapshotSource`, validates all profiles, and resolves one profile when System becomes active.
+- Selects System profiles deterministically by Tokyo local hour: hour modulo `nominal → focus → reserve`.
+- Keeps System values static for the activation. System has no timer, live provider, persistence, or network access.
+- Preserves Weather semantic state while Astro or System is active and lowers only its visual emphasis.
+- Stops scheduled and finite events while hidden or Lively-paused. Resume calculates current Hero, city, Astro, and System state directly without replay.
+- Suppresses Weather-specific Holo Messages while a non-Weather Hero is active.
+
+## Test-only URL overrides
+
+These non-persistent queries are for screenshots and validation only:
+
+- `?hero=weather`
+- `?hero=astro`
+- `?hero=system`
+- `?hero=system&systemProfile=nominal`
+- `?hero=system&systemProfile=focus`
+- `?hero=system&systemProfile=reserve`
+
+Invalid Hero or profile values are ignored and normal deterministic selection applies. Overrides add no UI, Lively property, or localStorage state.
 
 ## Lively manual validation
 
-1. Import the package, confirm Weather and Astro remain inside the existing Hero envelope at 1920×1200 and 1920×1080, and capture each active state.
-2. Pause or hide the wallpaper across a 10-minute Hero boundary, resume it, and confirm it directly shows the current Hero and current Weather city without replaying missed handoffs.
-3. Select Reduced Motion, cross a Hero boundary, and confirm the final panel appears directly without finite motion.
+1. Open the wallpaper customization panel, set `Hero cadence` to `Validation — 1 minute`, and observe the unchanged Weather → Astro → Weather → System → Weather → Astro sequence over six Tokyo-time minute slots.
+2. Confirm the inner CPU, middle MEMORY, and outer BATTERY arcs match their displayed percentages and colors, then return `Hero cadence` to `Normal — 10 minutes`.
+3. Confirm both cadence changes reconcile directly to the current slot without replay; pause before a boundary and resume after it to confirm the same no-replay behavior.
+4. Select Reduced Motion and confirm System appears directly with static rings and values.
+5. Compare the Lively process CPU, GPU, and memory at idle and during the finite entry event.
 
-Lively pause/resume, long-boundary timing, process performance, and screenshots remain `NOT RUN` until performed in the installed Lively environment.
+Installed-Lively lifecycle, process performance, 60-minute memory observation, and soak tests remain `NOT RUN` until manually executed.
+
+## Failure behavior
+
+If the System fixture cannot load or validate, the System shell remains visible, no percentage values are fabricated, and `SYSTEM SNAPSHOT UNAVAILABLE` is shown. Weather and Astro continue to operate.
 
 ## Remaining acceptance work
 
-Long-duration lifecycle tests, blank-wallpaper performance comparison, final Safe Zone evidence, 60-minute memory observation, and 12-hour soak remain required before MVP Baseline Freeze.
+Lively lifecycle checks, blank-wallpaper performance comparison, final Safe Zone evidence, 60-minute memory observation, and 12-hour soak remain required before MVP Baseline Freeze.

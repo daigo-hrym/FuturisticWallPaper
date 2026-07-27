@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "source": "fixture",
+  "generatedAt": "2026-07-25T00:00:00Z",
+  "profileInterval": "tokyo-local-hour",
+  "profiles": [
+    {
+      "profileKey": "nominal",
+      "metrics": {
+        "cpuPct": 34,
+        "memoryPct": 58,
+        "batteryPct": 78
+      }
+    },
+    {
+      "profileKey": "focus",
+      "metrics": {
+        "cpuPct": 52,
+        "memoryPct": 66,
+        "batteryPct": 72
+      }
+    },
+    {
+      "profileKey": "reserve",
+      "metrics": {
+        "cpuPct": 26,
+        "memoryPct": 49,
+        "batteryPct": 64
+      }
+    }
+  ]
+}

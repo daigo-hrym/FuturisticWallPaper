@@ -8,5 +8,14 @@
       "full",
       "reduced"
     ]
+  },
+  "heroCadence": {
+    "text": "Hero cadence",
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Normal — 10 minutes",
+      "Validation — 1 minute"
+    ]
   }
 }

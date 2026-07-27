@@ -16,3 +16,6 @@ Implement Extended Phases 4–8, conduct Provider feasibility, perform one Integ
 
 Repository-wide implementation rules are in `/AGENTS.md`.
 
+## Phase 5 implementation boundary
+
+Implement only the fixture System Pulse, three-Hero resolver, semantic field state, test-only query override, validation evidence, and package. The project-owner-approved refinement may add only the `Hero cadence` Lively property: Normal keeps 10-minute slots and Validation uses 1-minute slots without changing the Hero sequence or any other cadence. Do not add real system telemetry, App Constellation, Neural Stream, full Carousel, provider processes, other Lively properties, or new dependencies. Preserve the Weather, Astro, Safe Zone, provider/cache, lifecycle, and finite-motion contracts.
