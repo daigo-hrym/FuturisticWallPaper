@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "source": "fixture",
+  "generatedAt": "2026-07-27T00:00:00Z",
+  "profileInterval": "tokyo-local-hour",
+  "profiles": [
+    {
+      "profileKey": "build",
+      "nodes": [
+        { "id": "vscode", "label": "VS CODE", "x": 45, "y": 48 },
+        { "id": "terminal", "label": "TERMINAL", "x": 22, "y": 25 },
+        { "id": "edge", "label": "EDGE", "x": 56, "y": 24 },
+        { "id": "files", "label": "FILES", "x": 18, "y": 70 },
+        { "id": "notion", "label": "NOTION", "x": 56, "y": 69 },
+        { "id": "mail", "label": "MAIL", "x": 42, "y": 84 }
+      ],
+      "edges": [
+        { "source": "vscode", "target": "terminal" },
+        { "source": "vscode", "target": "edge" },
+        { "source": "vscode", "target": "files" },
+        { "source": "vscode", "target": "notion" },
+        { "source": "terminal", "target": "files" },
+        { "source": "edge", "target": "notion" },
+        { "source": "files", "target": "mail" },
+        { "source": "notion", "target": "mail" }
+      ],
+      "activeNodeId": "vscode"
+    },
+    {
+      "profileKey": "research",
+      "nodes": [
+        { "id": "edge", "label": "EDGE", "x": 45, "y": 45 },
+        { "id": "notion", "label": "NOTION", "x": 22, "y": 24 },
+        { "id": "vscode", "label": "VS CODE", "x": 57, "y": 24 },
+        { "id": "files", "label": "FILES", "x": 18, "y": 65 },
+        { "id": "mail", "label": "MAIL", "x": 58, "y": 64 },
+        { "id": "calendar", "label": "CALENDAR", "x": 38, "y": 83 },
+        { "id": "terminal", "label": "TERMINAL", "x": 52, "y": 84 }
+      ],
+      "edges": [
+        { "source": "edge", "target": "notion" },
+        { "source": "edge", "target": "vscode" },
+        { "source": "edge", "target": "files" },
+        { "source": "edge", "target": "mail" },
+        { "source": "edge", "target": "calendar" },
+        { "source": "notion", "target": "files" },
+        { "source": "vscode", "target": "terminal" },
+        { "source": "mail", "target": "calendar" },
+        { "source": "calendar", "target": "terminal" }
+      ],
+      "activeNodeId": "edge"
+    },
+    {
+      "profileKey": "organize",
+      "nodes": [
+        { "id": "notion", "label": "NOTION", "x": 45, "y": 47 },
+        { "id": "calendar", "label": "CALENDAR", "x": 22, "y": 25 },
+        { "id": "mail", "label": "MAIL", "x": 57, "y": 26 },
+        { "id": "files", "label": "FILES", "x": 18, "y": 69 },
+        { "id": "edge", "label": "EDGE", "x": 58, "y": 68 },
+        { "id": "vscode", "label": "VS CODE", "x": 45, "y": 84 }
+      ],
+      "edges": [
+        { "source": "notion", "target": "calendar" },
+        { "source": "notion", "target": "mail" },
+        { "source": "notion", "target": "files" },
+        { "source": "notion", "target": "edge" },
+        { "source": "notion", "target": "vscode" },
+        { "source": "calendar", "target": "mail" },
+        { "source": "files", "target": "vscode" },
+        { "source": "edge", "target": "vscode" }
+      ],
+      "activeNodeId": "notion"
+    }
+  ]
+}

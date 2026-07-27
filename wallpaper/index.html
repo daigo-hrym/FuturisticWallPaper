@@ -201,6 +201,29 @@
           </div>
         </div>
       </div>
+
+      <div id="app-panel" class="hero-panel hero-panel--app" data-hero-id="app" aria-hidden="true">
+        <div class="app-stage">
+          <svg id="app-field" class="app-field" viewBox="0 0 520 520" role="img" aria-labelledby="app-field-title app-field-description">
+            <title id="app-field-title">Simulated application workflow field</title>
+            <desc id="app-field-description">Fixed fixture nodes represent applications and edges represent simulated workflow links.</desc>
+            <circle class="app-field__boundary" cx="260" cy="260" r="218"></circle>
+            <path class="app-field__axis" d="M260 31v26M489 260h-26M260 489v-26M31 260h26"></path>
+            <g id="app-edges" class="app-field__edges" aria-hidden="true"></g>
+            <g id="app-nodes" class="app-field__nodes"></g>
+          </svg>
+          <div id="app-readout" class="app-readout">
+            <span class="app-readout__eyebrow">APPLICATION OBSERVATION</span>
+            <strong>APP CONSTELLATION</strong>
+            <span class="app-readout__label">FOCUS APP</span>
+            <b id="app-active-label">—</b>
+            <span id="app-fixture-label" class="app-readout__fixture">APP FIELD // SIMULATED</span>
+            <small id="app-profile-label">FIXTURE PROFILE // PENDING</small>
+            <span class="app-readout__links">WORKFLOW LINKS // SIMULATED</span>
+            <span id="app-unavailable" class="app-readout__unavailable" hidden>APP FIELD UNAVAILABLE</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <aside class="support-rail" aria-label="Weather observation support">

@@ -238,6 +238,14 @@ body {
   animation: system-core-entry 1600ms ease-out 1 both;
 }
 
+.hero-panel--app.is-hero-entering .app-field__edge {
+  animation: app-edge-entry 1800ms ease-out 1 both;
+}
+
+.hero-panel--app.is-hero-entering .app-field__node {
+  animation: app-node-entry 1500ms ease-out 1 both;
+}
+
 .hero-bracket {
   position: absolute;
   left: 3%;
@@ -730,6 +738,153 @@ body {
   display: none;
 }
 
+.app-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transform: translateX(-3%);
+}
+
+.app-field {
+  width: min(29vw, 48vh);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgb(55 189 223 / 13%));
+}
+
+.app-field circle,
+.app-field path,
+.app-field line {
+  vector-effect: non-scaling-stroke;
+}
+
+.app-field__boundary {
+  fill: rgb(8 32 49 / 8%);
+  stroke: rgb(87 215 243 / 18%);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 12;
+}
+
+.app-field__axis {
+  fill: none;
+  stroke: rgb(126 204 221 / 20%);
+  stroke-width: 1;
+}
+
+.app-field__edge {
+  stroke: rgb(81 171 199 / 34%);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 7;
+}
+
+.app-field__node-halo {
+  fill: rgb(87 215 243 / 5%);
+  stroke: rgb(87 215 243 / 14%);
+  stroke-width: 7;
+}
+
+.app-field__node-core {
+  fill: rgb(12 48 67 / 86%);
+  stroke: rgb(137 220 237 / 56%);
+  stroke-width: 1.4;
+}
+
+.app-field__node-glyph {
+  fill: rgb(188 238 248 / 72%);
+  font: 9px/1 Consolas, monospace;
+  letter-spacing: .04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.app-field__node-label {
+  fill: rgb(137 207 221 / 58%);
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .1em;
+  text-anchor: middle;
+}
+
+.app-field__node.is-active .app-field__node-halo {
+  fill: rgb(87 215 243 / 9%);
+  stroke: rgb(87 215 243 / 26%);
+  stroke-width: 12;
+}
+
+.app-field__node.is-active .app-field__node-core {
+  fill: rgb(25 82 103 / 94%);
+  stroke: rgb(202 247 255 / 86%);
+  stroke-width: 2;
+}
+
+.app-field__node.is-active .app-field__node-label {
+  fill: rgb(211 249 255 / 88%);
+}
+
+.app-readout {
+  position: absolute;
+  z-index: 2;
+  left: 55%;
+  bottom: 7%;
+  width: 42%;
+  display: grid;
+  gap: 6px;
+  padding: 5px 0 7px 18px;
+  border-left: 2px solid rgb(87 215 243 / 56%);
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgb(51 181 214 / 16%);
+}
+
+.app-readout__eyebrow,
+.app-readout__label,
+.app-readout__fixture,
+.app-readout__links,
+.app-readout__unavailable,
+.app-readout small {
+  color: rgb(137 207 221 / 60%);
+  font: 9px/1.25 Consolas, monospace;
+  letter-spacing: .11em;
+}
+
+.app-readout > strong {
+  color: #d8f8ff;
+  font: 300 clamp(22px, 1.8vw, 35px)/1 "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+}
+
+.app-readout > b {
+  color: rgb(188 238 248 / 88%);
+  font: 400 clamp(15px, 1.15vw, 22px)/1 Consolas, monospace;
+  letter-spacing: .08em;
+}
+
+.app-readout__fixture,
+.app-readout__links {
+  color: rgb(242 194 118 / 66%);
+}
+
+.app-readout small {
+  color: rgb(119 182 195 / 42%);
+  font-size: 8px;
+}
+
+.app-readout__unavailable {
+  color: rgb(151 211 225 / 58%);
+}
+
+.app-readout.is-unavailable .app-readout__label,
+.app-readout.is-unavailable #app-active-label,
+.app-readout.is-unavailable .app-readout__fixture,
+.app-readout.is-unavailable .app-readout__links,
+.app-readout.is-unavailable #app-profile-label {
+  display: none;
+}
+
+.app-readout__unavailable[hidden] {
+  display: none;
+}
+
 .support-rail {
   position: absolute;
   z-index: 20;
@@ -993,6 +1148,16 @@ body {
   100% { opacity: 1; transform: scale(1); transform-origin: center; }
 }
 
+@keyframes app-edge-entry {
+  from { opacity: 0; stroke-dashoffset: 44; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes app-node-entry {
+  from { opacity: 0; transform: scale(.78); transform-origin: center; }
+  to { opacity: 1; transform: scale(1); transform-origin: center; }
+}
+
 @keyframes materialize-ui {
   0% { opacity: 0; transform: translateY(6px); }
   48% { opacity: 0; }
@@ -1058,6 +1223,10 @@ body {
   }
 
   .system-core {
+    width: min(25vw, 46vh);
+  }
+
+  .app-field {
     width: min(25vw, 46vh);
   }
 

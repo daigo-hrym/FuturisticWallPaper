@@ -53,3 +53,33 @@ System data is independent from Weather Snapshot and Astro:
 ```
 
 The packaged contract contains exactly the approved `nominal`, `focus`, and `reserve` profiles. Metric values are integers from 0 through 100. `FixtureSystemSnapshotSource` validates the complete payload before selection. Missing or invalid data yields unavailable state; it does not synthesize values. Normal profile selection uses the Tokyo local hour modulo the approved profile order. Query override is test-only, non-persistent, and ignored when invalid.
+
+## App Snapshot v1
+
+App workflow data is independent from Weather Snapshot, Astro, and System Snapshot:
+
+```json
+{
+  "schemaVersion": "1.0",
+  "source": "fixture",
+  "generatedAt": "2026-07-27T00:00:00Z",
+  "profileInterval": "tokyo-local-hour",
+  "profiles": [
+    {
+      "profileKey": "build",
+      "nodes": [
+        { "id": "code", "label": "VS CODE", "x": 50, "y": 50 },
+        { "id": "terminal", "label": "TERMINAL", "x": 72, "y": 68 }
+      ],
+      "edges": [
+        { "source": "code", "target": "terminal" }
+      ],
+      "activeNodeId": "code"
+    }
+  ]
+}
+```
+
+The packaged contract contains exactly `build`, `research`, and `organize`. Each profile has one through seven unique nodes, zero through twelve unique undirected edges, one `activeNodeId` referencing a node, valid edge references, and no self edge. Coordinates are fixed percentages within the App panel.
+
+`FixtureAppSnapshotSource` validates the complete payload before selection. Missing or invalid data yields unavailable state and fabricates no graph. Normal profile selection uses the Tokyo local hour modulo the approved profile order. Query override is test-only, non-persistent, and ignored when invalid. Nodes mean fixture applications; edges mean simulated workflow relationships only, never actual running state, process interaction, traffic, or communication.

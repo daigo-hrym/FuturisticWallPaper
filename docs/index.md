@@ -13,6 +13,7 @@
 9. [MVP Scope Reassessment Decision](decisions/mvp-scope-reassessment-v1.md) — Approval and v1 supersession record. **Status:** Project-owner approved / 2026-07-25
 10. [Decision Log](decision-log.md) — Decision index. **Status:** Current
 11. [System Pulse Phase 5 Decision](decisions/mvp-extended-system-pulse-v1.md) — Fixture source, three-Hero schedule, test override, and Phase 5 boundary. **Status:** Project-owner approved / 2026-07-25
+12. [App Constellation Phase 6 Decision](decisions/mvp-extended-app-constellation-v1.md) — Fixture workflow field, four-Hero schedule, test override, and Phase 6 boundary. **Status:** Project-owner approved / 2026-07-27
 
 ## Historical v1 baseline
 

@@ -25,7 +25,7 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 ## Phase 5
 
 - Hero schedule is `weather → astro → weather → system → weather → astro` in 10-minute slots from Tokyo midnight.
-- `Hero cadence` defaults to Normal (10-minute slots); Validation uses 1-minute slots and the same six-entry sequence. Changing it reconciles the current Tokyo-time slot directly without replay and does not alter Weather, Astro, System-profile, Signal, or Holo cadences.
+- `Hero cadence` defaults to Normal (10-minute slots). The Phase 5 1-minute Validation sequence is superseded by the Phase 6 Validation contract below. Changing cadence reconciles the current Tokyo-time slot directly without replay.
 - System shows exactly CPU, memory, and battery integer percentages from a validated fixture profile.
 - The inner CPU, middle MEMORY, and outer BATTERY arcs use matching metric colors and render their validated percentages as arc length.
 - `SYSTEM SNAPSHOT // SIMULATED` is readable and values are never represented as live telemetry.
@@ -35,6 +35,21 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 - Weather state remains available and visually secondary during System display.
 - Weather city rotation, Astro calculation, Hero handoff, lifecycle, and no-replay contracts remain unchanged.
 - Weather, Astro, System, three profiles, unavailable state, and Reduced Motion have headless evidence at the required resolutions.
+
+## Phase 6
+
+- Normal is `weather → astro → weather → system → weather → app` in 10-minute slots from Tokyo midnight, retaining a 60-minute cycle and 50% Weather share.
+- Validation is `weather → astro → system → app` in 15-second slots from Tokyo midnight, showing each Hero once in a 60-second cycle.
+- Cadence changes reconcile directly to the current slot without replay. Query Hero override remains authoritative.
+- App shows at most seven fixed nodes and twelve edges, exactly one `FOCUS APP`, and readable `APP FIELD // SIMULATED` and `WORKFLOW LINKS // SIMULATED` disclosures.
+- App nodes represent fixture applications. Edges represent simulated workflow relationships and are not presented as running state, process links, traffic, or communication.
+- App Snapshot validation rejects duplicate node IDs, missing active references, invalid edge references, self edges, duplicate edges, and count-limit violations without repair.
+- `build`, `research`, and `organize` selection is deterministic; query overrides are non-persistent and invalid values fall back to normal resolution.
+- Invalid fixture data preserves the App shell, displays unavailable, and fabricates no nodes or edges.
+- App has no timer or continuous animation. Its optional entry treatment is no longer than 1.8 seconds and is suppressed by Reduced Motion.
+- Weather state remains available and visually secondary during App display.
+- Weather city rotation, Weather refresh, Astro calculation, System and App profiles, Signal/Holo cadence, lifecycle, and no-replay contracts remain unchanged.
+- Weather, Astro, System, App, three App profiles, unavailable state, Reduced Motion, handoff states, and both approved resolutions have headless evidence.
 
 ## Final Acceptance
 

@@ -18,4 +18,12 @@ Repository-wide implementation rules are in `/AGENTS.md`.
 
 ## Phase 5 implementation boundary
 
-Implement only the fixture System Pulse, three-Hero resolver, semantic field state, test-only query override, validation evidence, and package. The project-owner-approved refinement may add only the `Hero cadence` Lively property: Normal keeps 10-minute slots and Validation uses 1-minute slots without changing the Hero sequence or any other cadence. Do not add real system telemetry, App Constellation, Neural Stream, full Carousel, provider processes, other Lively properties, or new dependencies. Preserve the Weather, Astro, Safe Zone, provider/cache, lifecycle, and finite-motion contracts.
+Implement only the fixture System Pulse, three-Hero resolver, semantic field state, test-only query override, validation evidence, and package. Phase 5 introduced the `Hero cadence` Lively property; its former 1-minute Validation behavior is superseded by the Phase 6 boundary below. Do not add real system telemetry, App Constellation, Neural Stream, full Carousel, provider processes, other Lively properties, or new dependencies. Preserve the Weather, Astro, Safe Zone, provider/cache, lifecycle, and finite-motion contracts.
+
+## Phase 6 implementation boundary
+
+Implement only the fixture App Constellation, four-Hero resolver, App semantic field state, test-only App query override, validation evidence, and package. App nodes and edges must be visibly simulated workflow data and must not imply real running applications, processes, traffic, or communication.
+
+Do not add real application discovery, provider processes, Neural Stream, Holo Message expansion, full Carousel polish, new Lively properties, or dependencies. Preserve Weather, Astro, System, Safe Zones, provider/cache, all non-Hero cadences, lifecycle, and finite-motion contracts.
+
+Normal Hero cadence remains `weather → astro → weather → system → weather → app` with 10-minute slots. Validation uses `weather → astro → system → app` with 15-second slots and a 60-second cycle. A property change directly reconciles the current Tokyo-time slot; query Hero override takes priority and missed handoffs never replay.
