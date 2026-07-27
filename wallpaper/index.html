@@ -157,6 +157,45 @@
           </div>
         </div>
       </div>
+
+      <div id="system-panel" class="hero-panel hero-panel--system" data-hero-id="system" aria-hidden="true">
+        <div class="system-stage">
+          <svg class="system-core" viewBox="0 0 520 520" role="img" aria-labelledby="system-core-title system-core-description">
+            <title id="system-core-title">Simulated system pulse observation</title>
+            <desc id="system-core-description">A static instrument with fixture CPU, memory, and battery arcs.</desc>
+            <defs>
+              <radialGradient id="system-core-fill" cx="38%" cy="34%" r="70%">
+                <stop offset="0%" stop-color="#57d7f3" stop-opacity=".24"></stop>
+                <stop offset="100%" stop-color="#061321" stop-opacity=".84"></stop>
+              </radialGradient>
+            </defs>
+            <circle class="system-core__field" cx="260" cy="260" r="218"></circle>
+            <path class="system-core__axis" d="M260 31v32M489 260h-32M260 489v-32M31 260h32"></path>
+            <circle class="system-arc__track system-arc__track--cpu" cx="260" cy="260" r="184"></circle>
+            <circle class="system-arc__track system-arc__track--memory" cx="260" cy="260" r="146"></circle>
+            <circle class="system-arc__track system-arc__track--battery" cx="260" cy="260" r="108"></circle>
+            <circle id="system-arc-cpu" class="system-arc__value system-arc__value--cpu" cx="260" cy="260" r="184" pathLength="100"></circle>
+            <circle id="system-arc-memory" class="system-arc__value system-arc__value--memory" cx="260" cy="260" r="146" pathLength="100"></circle>
+            <circle id="system-arc-battery" class="system-arc__value system-arc__value--battery" cx="260" cy="260" r="108" pathLength="100"></circle>
+            <circle class="system-core__halo" cx="260" cy="260" r="73"></circle>
+            <circle class="system-core__disc" cx="260" cy="260" r="52"></circle>
+            <path class="system-core__mark" d="M260 226v68M226 260h68"></path>
+            <circle class="system-core__node" cx="260" cy="260" r="7"></circle>
+          </svg>
+          <div id="system-readout" class="system-readout">
+            <span class="system-readout__eyebrow">SYSTEM OBSERVATION</span>
+            <strong>SYSTEM PULSE</strong>
+            <dl class="system-metrics">
+              <div><dt>CPU</dt><dd id="system-cpu">—</dd></div>
+              <div><dt>MEMORY</dt><dd id="system-memory">—</dd></div>
+              <div><dt>BATTERY</dt><dd id="system-battery">—</dd></div>
+            </dl>
+            <span id="system-fixture-label" class="system-readout__fixture">SYSTEM SNAPSHOT // SIMULATED</span>
+            <small id="system-profile-label">FIXTURE PROFILE // PENDING</small>
+            <span id="system-unavailable" class="system-readout__unavailable" hidden>SYSTEM SNAPSHOT UNAVAILABLE</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <aside class="support-rail" aria-label="Weather observation support">

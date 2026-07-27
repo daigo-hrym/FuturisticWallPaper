@@ -21,7 +21,9 @@
   ]);
   const ROTATION_MS = 25 * 60 * 1000;
   const HERO_SLOT_MS = 10 * 60 * 1000;
-  const HERO_SEQUENCE = ["weather", "weather", "astro"];
+  const HERO_IDS = ["weather", "astro", "system"];
+  const HERO_SEQUENCE = ["weather", "astro", "weather", "system", "weather", "astro"];
+  const SYSTEM_PROFILE_ORDER = ["nominal", "focus", "reserve"];
   const HERO_HANDOFF_SWAP_MS = 1200;
   const HERO_HANDOFF_SETTLE_MS = 4000;
   const SYNODIC_MONTH_DAYS = 29.530588853;
@@ -122,6 +124,9 @@
   const state = {
     snapshot: null,
     snapshotSource: "pending",
+    systemSnapshot: null,
+    systemSnapshotStatus: "pending",
+    activeSystemProfileKey: null,
     activeCityId: null,
     slot: null,
     activeHeroId: "weather",
@@ -141,7 +146,9 @@
     weatherRefreshInFlight: false,
     nextWeatherAttemptAt: 0,
     eventActive: false,
-    eventKind: null
+    eventKind: null,
+    heroOverride: null,
+    systemProfileOverride: null
   };
 
   const elements = {};
@@ -420,6 +427,136 @@
     }
     await loadBundledSnapshot();
   }
+
+  function validateSystemSnapshot(snapshot) {
+    const errors = [];
+    if (!snapshot || typeof snapshot !== "object") {
+      return ["system snapshot root must be an object"];
+    }
+    if (snapshot.schemaVersion !== "1.0") {
+      errors.push("system snapshot schemaVersion is invalid");
+    }
+    if (snapshot.source !== "fixture") {
+      errors.push("system snapshot source must be fixture");
+    }
+    if (!isIsoDate(snapshot.generatedAt)) {
+      errors.push("system snapshot generatedAt must be ISO 8601");
+    }
+    if (snapshot.profileInterval !== "tokyo-local-hour") {
+      errors.push("system snapshot profileInterval is invalid");
+    }
+    if (!Array.isArray(snapshot.profiles) || snapshot.profiles.length !== SYSTEM_PROFILE_ORDER.length) {
+      errors.push("system snapshot must contain exactly three profiles");
+      return errors;
+    }
+    const keys = new Set();
+    snapshot.profiles.forEach((profile, index) => {
+      const field = `profiles[${index}]`;
+      if (!profile || !SYSTEM_PROFILE_ORDER.includes(profile.profileKey) || keys.has(profile.profileKey)) {
+        errors.push(`${field}.profileKey is invalid or duplicated`);
+        return;
+      }
+      keys.add(profile.profileKey);
+      const metrics = profile.metrics;
+      ["cpuPct", "memoryPct", "batteryPct"].forEach((metricKey) => {
+        const value = metrics && metrics[metricKey];
+        if (!Number.isInteger(value) || value < 0 || value > 100) {
+          errors.push(`${field}.metrics.${metricKey} must be an integer from 0 through 100`);
+        }
+      });
+    });
+    if (SYSTEM_PROFILE_ORDER.some((key) => !keys.has(key))) {
+      errors.push("system snapshot profile set is incomplete");
+    }
+    return errors;
+  }
+
+  const fixtureSystemSnapshotSource = {
+    id: "fixture-system-snapshot-v1",
+    async getSnapshot() {
+      const response = await fetch("./assets/system.snapshot.v1.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`system fixture response ${response.status}`);
+      }
+      const snapshot = await response.json();
+      const errors = validateSystemSnapshot(snapshot);
+      if (errors.length > 0) {
+        throw new Error(errors.join("; "));
+      }
+      return snapshot;
+    }
+  };
+
+  async function loadSystemSnapshot() {
+    try {
+      state.systemSnapshot = await fixtureSystemSnapshotSource.getSnapshot();
+      state.systemSnapshotStatus = "available";
+    } catch (error) {
+      state.systemSnapshot = null;
+      state.systemSnapshotStatus = "unavailable";
+      console.warn("[LHO] System fixture unavailable; no values will be displayed.", error.message);
+    }
+  }
+
+  function configureTestOverrides() {
+    const parameters = new URLSearchParams(window.location.search);
+    const requestedHero = parameters.get("hero");
+    const requestedProfile = parameters.get("systemProfile");
+    state.heroOverride = HERO_IDS.includes(requestedHero) ? requestedHero : null;
+    state.systemProfileOverride = SYSTEM_PROFILE_ORDER.includes(requestedProfile) ? requestedProfile : null;
+  }
+
+  function tokyoLocalHour(now) {
+    const hour = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Tokyo",
+      hour: "2-digit",
+      hour12: false,
+      hourCycle: "h23"
+    }).formatToParts(now).find((part) => part.type === "hour");
+    const value = Number(hour && hour.value);
+    if (!Number.isInteger(value) || value < 0 || value > 23) {
+      throw new Error("Tokyo local hour is unavailable");
+    }
+    return value;
+  }
+
+  function resolveSystemProfile(now) {
+    if (!state.systemSnapshot || validateSystemSnapshot(state.systemSnapshot).length > 0) {
+      return null;
+    }
+    const profileKey = state.systemProfileOverride ||
+      SYSTEM_PROFILE_ORDER[tokyoLocalHour(now) % SYSTEM_PROFILE_ORDER.length];
+    return state.systemSnapshot.profiles.find((profile) => profile.profileKey === profileKey) || null;
+  }
+
+  function setSystemArcValue(element, value) {
+    element.setAttribute("stroke-dasharray", `${value} 100`);
+  }
+
+  function renderSystem(now) {
+    const profile = resolveSystemProfile(now);
+    const unavailable = !profile;
+    elements.systemReadout.classList.toggle("is-unavailable", unavailable);
+    elements.systemUnavailable.hidden = !unavailable;
+    state.activeSystemProfileKey = profile ? profile.profileKey : null;
+    if (unavailable) {
+      elements.systemCpu.textContent = "—";
+      elements.systemMemory.textContent = "—";
+      elements.systemBattery.textContent = "—";
+      [elements.systemArcCpu, elements.systemArcMemory, elements.systemArcBattery].forEach((arc) => {
+        arc.setAttribute("stroke-dasharray", "0 100");
+      });
+      return;
+    }
+    elements.systemCpu.textContent = `${profile.metrics.cpuPct}%`;
+    elements.systemMemory.textContent = `${profile.metrics.memoryPct}%`;
+    elements.systemBattery.textContent = `${profile.metrics.batteryPct}%`;
+    elements.systemProfileLabel.textContent = `FIXTURE PROFILE // ${profile.profileKey.toUpperCase()}`;
+    setSystemArcValue(elements.systemArcCpu, profile.metrics.cpuPct);
+    setSystemArcValue(elements.systemArcMemory, profile.metrics.memoryPct);
+    setSystemArcValue(elements.systemArcBattery, profile.metrics.batteryPct);
+  }
+
   function tokyoDayStartMs(now) {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Tokyo",
@@ -447,12 +584,21 @@
   }
 
   function calculateHeroSlot(nowMs) {
+    if (state.heroOverride) {
+      return {
+        absoluteSlot: -1,
+        heroId: state.heroOverride,
+        nextAt: null,
+        overridden: true
+      };
+    }
     const epochMs = tokyoDayStartMs(new Date(nowMs));
     const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / HERO_SLOT_MS);
     return {
       absoluteSlot,
       heroId: HERO_SEQUENCE[absoluteSlot % HERO_SEQUENCE.length],
-      nextAt: epochMs + ((absoluteSlot + 1) * HERO_SLOT_MS)
+      nextAt: epochMs + ((absoluteSlot + 1) * HERO_SLOT_MS),
+      overridden: false
     };
   }
 
@@ -842,11 +988,24 @@
     state.messageTimerId = window.setTimeout(runHoloMessage, Math.max(50, nextCadenceAt(MESSAGE_INTERVAL_MS, nowMs) - nowMs));
   }
 
-  function applyHeroState(heroId) {
-    const selectedId = heroId === "astro" ? "astro" : "weather";
+  function applyHeroContext(heroId) {
+    const selectedId = HERO_IDS.includes(heroId) ? heroId : "weather";
     state.activeHeroId = selectedId;
     elements.observatory.classList.toggle("is-astro-active", selectedId === "astro");
-    elements.fieldLabel.textContent = selectedId === "astro" ? "LHO // ASTRO FIELD" : "LHO // WEATHER FIELD";
+    elements.observatory.classList.toggle("is-system-active", selectedId === "system");
+    elements.observatory.classList.toggle("is-non-weather-active", selectedId !== "weather");
+    elements.observatory.dataset.activeHero = selectedId;
+    const fieldLabels = {
+      weather: "LHO // WEATHER FIELD",
+      astro: "LHO // ASTRO FIELD",
+      system: "LHO // SYSTEM FIELD"
+    };
+    elements.fieldLabel.textContent = fieldLabels[selectedId];
+    return selectedId;
+  }
+
+  function applyHeroState(heroId, resolveSystem = true) {
+    const selectedId = applyHeroContext(heroId);
     elements.heroPanels.forEach((panel) => {
       const active = panel.dataset.heroId === selectedId;
       panel.classList.toggle("is-active", active);
@@ -858,6 +1017,9 @@
     } else {
       clearAstroTimer();
     }
+    if (selectedId === "system" && resolveSystem) {
+      renderSystem(new Date());
+    }
   }
 
   function clearHeroTimer() {
@@ -867,7 +1029,7 @@
 
   function scheduleHero(nextAt) {
     clearHeroTimer();
-    if (document.hidden || state.hostPaused || !state.snapshot) {
+    if (state.heroOverride || nextAt === null || document.hidden || state.hostPaused || !state.snapshot) {
       return;
     }
     const delay = Math.max(50, nextAt - Date.now());
@@ -889,6 +1051,9 @@
     state.eventKind = "hero";
     const outgoing = elements.heroPanels.find((panel) => panel.dataset.heroId === state.activeHeroId);
     const incoming = elements.heroPanels.find((panel) => panel.dataset.heroId === targetSlot.heroId);
+    if (targetSlot.heroId === "system") {
+      renderSystem(new Date());
+    }
     outgoing.classList.add("is-hero-exiting");
     incoming.classList.add("is-hero-entering");
 
@@ -898,9 +1063,7 @@
       outgoing.setAttribute("aria-hidden", "true");
       incoming.classList.add("is-active");
       incoming.setAttribute("aria-hidden", "false");
-      state.activeHeroId = targetSlot.heroId;
-      elements.observatory.classList.toggle("is-astro-active", targetSlot.heroId === "astro");
-      elements.fieldLabel.textContent = targetSlot.heroId === "astro" ? "LHO // ASTRO FIELD" : "LHO // WEATHER FIELD";
+      applyHeroContext(targetSlot.heroId);
       if (targetSlot.heroId === "astro") {
         renderAstro(new Date());
       }
@@ -908,7 +1071,7 @@
 
     state.transitionTimerIds.push(window.setTimeout(() => {
       settleEvent();
-      applyHeroState(targetSlot.heroId);
+      applyHeroState(targetSlot.heroId, false);
       const currentCitySlot = calculateSlot(Date.now());
       state.slot = currentCitySlot.absoluteSlot;
       state.activeCityId = currentCitySlot.cityId;
@@ -1075,6 +1238,16 @@
     elements.astroPhase = byId("astro-phase");
     elements.astroIllumination = byId("astro-illumination");
     elements.astroPhaseMarkers = Array.from(document.querySelectorAll("#astro-phase-markers circle"));
+    elements.systemPanel = byId("system-panel");
+    elements.systemReadout = byId("system-readout");
+    elements.systemCpu = byId("system-cpu");
+    elements.systemMemory = byId("system-memory");
+    elements.systemBattery = byId("system-battery");
+    elements.systemProfileLabel = byId("system-profile-label");
+    elements.systemUnavailable = byId("system-unavailable");
+    elements.systemArcCpu = byId("system-arc-cpu");
+    elements.systemArcMemory = byId("system-arc-memory");
+    elements.systemArcBattery = byId("system-arc-battery");
     elements.heroPanels = Array.from(document.querySelectorAll(".hero-panel"));
     elements.pins = Array.from(document.querySelectorAll(".city-pin"));
     elements.cityRows = Array.from(document.querySelectorAll(".city-index li"));
@@ -1101,11 +1274,12 @@
 
   async function initialize() {
     cacheElements();
+    configureTestOverrides();
     motionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
     wireLifecycle();
     resolveMotionPreference();
     updateClock();
-    await loadInitialSnapshot();
+    await Promise.all([loadInitialSnapshot(), loadSystemSnapshot()]);
     renderSnapshotState();
 
     const nowMs = Date.now();
