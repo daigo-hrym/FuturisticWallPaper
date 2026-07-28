@@ -20,7 +20,13 @@
     "unknown"
   ]);
   const ROTATION_MS = 25 * 60 * 1000;
-  const HERO_IDS = ["weather", "astro", "system", "app"];
+  const HERO_MANIFEST = Object.freeze({
+    weather: Object.freeze({ fieldLabel: "LHO // WEATHER FIELD" }),
+    astro: Object.freeze({ fieldLabel: "LHO // ASTRO FIELD" }),
+    system: Object.freeze({ fieldLabel: "LHO // SYSTEM FIELD" }),
+    app: Object.freeze({ fieldLabel: "LHO // APP FIELD" })
+  });
+  const HERO_IDS = Object.freeze(Object.keys(HERO_MANIFEST));
   const HERO_CADENCES = Object.freeze({
     normal: Object.freeze({
       slotDurationMs: 10 * 60 * 1000,
@@ -163,11 +169,13 @@
     eventKind: null,
     heroOverride: null,
     systemProfileOverride: null,
-    appProfileOverride: null
+    appProfileOverride: null,
+    carouselDiagnosticsEnabled: false
   };
 
   const elements = {};
   let motionMedia;
+  let heroRegistry = new Map();
 
   function byId(id) {
     return document.getElementById(id);
@@ -628,6 +636,7 @@
     state.heroOverride = HERO_IDS.includes(requestedHero) ? requestedHero : null;
     state.systemProfileOverride = SYSTEM_PROFILE_ORDER.includes(requestedSystemProfile) ? requestedSystemProfile : null;
     state.appProfileOverride = APP_PROFILE_ORDER.includes(requestedAppProfile) ? requestedAppProfile : null;
+    state.carouselDiagnosticsEnabled = parameters.get("carouselDiagnostics") === "1";
   }
 
   function tokyoLocalHour(now) {
@@ -1103,7 +1112,10 @@
     state.eventActive = false;
     state.eventKind = null;
     elements.observatory.classList.remove("is-transitioning", "is-materializing", "is-signal-accent", "is-message-materializing", "is-message-present", "is-message-dissolving");
-    elements.heroPanels.forEach((panel) => panel.classList.remove("is-hero-entering", "is-hero-exiting"));
+    heroRegistry.forEach((entry) => {
+      entry.panel.classList.remove("is-hero-entering", "is-hero-exiting");
+      setPanelSemanticState(entry, entry.id === state.activeHeroId);
+    });
     hideHoloMessage();
   }
 
@@ -1183,42 +1195,93 @@
     state.messageTimerId = window.setTimeout(runHoloMessage, Math.max(50, nextCadenceAt(MESSAGE_INTERVAL_MS, nowMs) - nowMs));
   }
 
+  function initializeHeroRegistry() {
+    const lifecycle = {
+      weather: {
+        render() {},
+        start() {},
+        stop() {}
+      },
+      astro: {
+        render(now) { renderAstro(now); },
+        start() { scheduleAstroClock(); },
+        stop() { clearAstroTimer(); }
+      },
+      system: {
+        render(now) { renderSystem(now); },
+        start() {},
+        stop() {}
+      },
+      app: {
+        render(now) { renderApp(now); },
+        start() {},
+        stop() {}
+      }
+    };
+    heroRegistry = new Map(HERO_IDS.map((id) => {
+      const panel = elements.heroPanels.find((candidate) => candidate.dataset.heroId === id);
+      if (!panel) {
+        throw new Error(`Hero panel is missing: ${id}`);
+      }
+      return [id, {
+        id,
+        panel,
+        fieldLabel: HERO_MANIFEST[id].fieldLabel,
+        render: lifecycle[id].render,
+        start: lifecycle[id].start,
+        stop: lifecycle[id].stop
+      }];
+    }));
+    heroRegistry.forEach((entry) => {
+      setPanelSemanticState(entry, entry.id === state.activeHeroId);
+    });
+  }
+
+  function heroEntry(heroId) {
+    return heroRegistry.get(heroId) || heroRegistry.get("weather");
+  }
+
+  function setPanelSemanticState(entry, active) {
+    entry.panel.classList.toggle("is-active", active);
+    entry.panel.setAttribute("aria-hidden", active ? "false" : "true");
+    entry.panel.inert = !active;
+  }
+
+  function deactivateHero(entry) {
+    entry.stop();
+    entry.panel.classList.remove("is-hero-entering", "is-hero-exiting");
+    setPanelSemanticState(entry, false);
+  }
+
+  function stopAllHeroTimers() {
+    heroRegistry.forEach((entry) => entry.stop());
+  }
+
   function applyHeroContext(heroId) {
-    const selectedId = HERO_IDS.includes(heroId) ? heroId : "weather";
+    const selected = heroEntry(heroId);
+    const selectedId = selected.id;
     state.activeHeroId = selectedId;
     elements.observatory.classList.toggle("is-astro-active", selectedId === "astro");
     elements.observatory.classList.toggle("is-system-active", selectedId === "system");
     elements.observatory.classList.toggle("is-non-weather-active", selectedId !== "weather");
     elements.observatory.dataset.activeHero = selectedId;
-    const fieldLabels = {
-      weather: "LHO // WEATHER FIELD",
-      astro: "LHO // ASTRO FIELD",
-      system: "LHO // SYSTEM FIELD",
-      app: "LHO // APP FIELD"
-    };
-    elements.fieldLabel.textContent = fieldLabels[selectedId];
+    elements.fieldLabel.textContent = selected.fieldLabel;
     return selectedId;
   }
 
   function applyHeroState(heroId, resolveFixtures = true) {
-    const selectedId = applyHeroContext(heroId);
-    elements.heroPanels.forEach((panel) => {
-      const active = panel.dataset.heroId === selectedId;
-      panel.classList.toggle("is-active", active);
-      panel.setAttribute("aria-hidden", active ? "false" : "true");
+    const selected = heroEntry(heroId);
+    heroRegistry.forEach((entry) => {
+      if (entry.id !== selected.id) {
+        deactivateHero(entry);
+      }
     });
-    if (selectedId === "astro") {
-      renderAstro(new Date());
-      scheduleAstroClock();
-    } else {
-      clearAstroTimer();
+    applyHeroContext(selected.id);
+    if (resolveFixtures) {
+      selected.render(new Date());
     }
-    if (selectedId === "system" && resolveFixtures) {
-      renderSystem(new Date());
-    }
-    if (selectedId === "app" && resolveFixtures) {
-      renderApp(new Date());
-    }
+    setPanelSemanticState(selected, true);
+    selected.start();
   }
 
   function clearHeroTimer() {
@@ -1243,43 +1306,50 @@
   }
 
   function runHeroHandoff(targetSlot) {
+    if (targetSlot.heroId === state.activeHeroId) {
+      directReconcile("same-hero-target");
+      return;
+    }
     settleEvent();
     clearAmbientTimers();
-    clearAstroTimer();
+    const outgoing = heroEntry(state.activeHeroId);
+    const incoming = heroEntry(targetSlot.heroId);
+    outgoing.stop();
+    heroRegistry.forEach((entry) => {
+      if (entry.id !== outgoing.id && entry.id !== incoming.id) {
+        deactivateHero(entry);
+      }
+    });
+    incoming.stop();
+    setPanelSemanticState(incoming, false);
+    incoming.render(new Date());
     state.eventActive = true;
     state.eventKind = "hero";
-    const outgoing = elements.heroPanels.find((panel) => panel.dataset.heroId === state.activeHeroId);
-    const incoming = elements.heroPanels.find((panel) => panel.dataset.heroId === targetSlot.heroId);
-    if (targetSlot.heroId === "system") {
-      renderSystem(new Date());
-    }
-    if (targetSlot.heroId === "app") {
-      renderApp(new Date());
-    }
-    outgoing.classList.add("is-hero-exiting");
-    incoming.classList.add("is-hero-entering");
+    outgoing.panel.classList.add("is-hero-exiting");
+    incoming.panel.classList.add("is-hero-entering");
 
     state.transitionTimerIds.push(window.setTimeout(() => {
       state.heroSlot = targetSlot.absoluteSlot;
-      outgoing.classList.remove("is-active");
-      outgoing.setAttribute("aria-hidden", "true");
-      incoming.classList.add("is-active");
-      incoming.setAttribute("aria-hidden", "false");
-      applyHeroContext(targetSlot.heroId);
-      if (targetSlot.heroId === "astro") {
-        renderAstro(new Date());
-      }
+      deactivateHero(outgoing);
+      applyHeroContext(incoming.id);
+      setPanelSemanticState(incoming, true);
+      incoming.start();
     }, HERO_HANDOFF_SWAP_MS));
 
     state.transitionTimerIds.push(window.setTimeout(() => {
+      const currentHeroSlot = calculateHeroSlot(Date.now());
+      if (currentHeroSlot.heroId !== targetSlot.heroId) {
+        directReconcile("stale-hero-handoff");
+        return;
+      }
       settleEvent();
-      applyHeroState(targetSlot.heroId, false);
+      applyHeroState(currentHeroSlot.heroId, false);
       const currentCitySlot = calculateSlot(Date.now());
       state.slot = currentCitySlot.absoluteSlot;
       state.activeCityId = currentCitySlot.cityId;
       renderCity(currentCitySlot.cityId);
       scheduleRotation(currentCitySlot.nextAt);
-      scheduleHero(targetSlot.nextAt);
+      scheduleHero(currentHeroSlot.nextAt);
       scheduleAmbientEvents();
     }, HERO_HANDOFF_SETTLE_MS));
   }
@@ -1361,7 +1431,7 @@
     clearTimeout(state.rotationTimerId);
     clearTimeout(state.clockTimerId);
     clearHeroTimer();
-    clearAstroTimer();
+    stopAllHeroTimers();
     clearAmbientTimers();
     clearWeatherRefreshTimer();
     abortWeatherRequest();
@@ -1422,6 +1492,33 @@
       suspend("invalid-lively-playback-payload");
     }
   };
+
+  function carouselDiagnostics() {
+    return {
+      activeHeroId: state.activeHeroId,
+      eventKind: state.eventKind,
+      panels: Array.from(heroRegistry.values()).map((entry) => ({
+        id: entry.id,
+        active: entry.panel.classList.contains("is-active"),
+        ariaHidden: entry.panel.getAttribute("aria-hidden"),
+        inert: entry.panel.inert,
+        entering: entry.panel.classList.contains("is-hero-entering"),
+        exiting: entry.panel.classList.contains("is-hero-exiting")
+      })),
+      timers: {
+        heroBoundary: Number(state.heroTimerId !== null),
+        weatherCity: Number(state.rotationTimerId !== null),
+        globalClock: Number(state.clockTimerId !== null),
+        astroVisual: Number(state.astroTimerId !== null),
+        systemVisual: 0,
+        appVisual: 0,
+        signal: Number(state.signalTimerId !== null),
+        holoMessage: Number(state.messageTimerId !== null),
+        weatherRefresh: Number(state.weatherRefreshTimerId !== null),
+        finiteEvent: state.transitionTimerIds.length
+      }
+    };
+  }
 
   function cacheElements() {
     elements.observatory = byId("observatory");
@@ -1492,6 +1589,7 @@
   async function initialize() {
     cacheElements();
     configureTestOverrides();
+    initializeHeroRegistry();
     motionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
     wireLifecycle();
     resolveMotionPreference();
@@ -1512,6 +1610,9 @@
     scheduleClock();
     runInitialMaterialize();
     scheduleWeatherRefresh();
+    if (state.carouselDiagnosticsEnabled) {
+      window.__LHO_CAROUSEL_DIAGNOSTICS__ = carouselDiagnostics;
+    }
   }
 
   initialize().catch((error) => {

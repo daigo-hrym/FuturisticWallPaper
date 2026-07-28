@@ -51,6 +51,17 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 - Weather city rotation, Weather refresh, Astro calculation, System and App profiles, Signal/Holo cadence, lifecycle, and no-replay contracts remain unchanged.
 - Weather, Astro, System, App, three App profiles, unavailable state, Reduced Motion, handoff states, and both approved resolutions have headless evidence.
 
+## Phase 7
+
+- A single registry owns all four Hero panels, field labels, activation render/start hooks, and deactivation stop hooks.
+- Normal and Validation schedules remain unchanged, and a valid query Hero override disables Hero boundary switching.
+- Before handoff, lower-priority events settle. During handoff, no third panel is visible. After settle, exactly one panel is active/readable, all other panels are `aria-hidden`, inert, pointer-disabled, and free of transition classes.
+- Astro owns one minute-boundary visual timer only while active. Weather, System, and App own no Hero-specific visual timer. No non-active Hero periodically redraws.
+- Resolving the same Hero, a stale target, initial load, cadence change, Reduced Motion, visibility recovery, or Lively resume directly reconciles current semantic state without replay.
+- Lifecycle suspension during handoff clears finite timers and classes. Recovery directly restores current Hero, city, Astro, System, App, field label, and semantic dim state.
+- Hero handoff outranks Weather city transition, which outranks Signal/Holo. Near-coincident boundaries do not create overlapping transitions.
+- All Normal and Validation transition pairs, query override, cadence change, Reduced Motion, pause/visibility recovery, both resolutions, existing Hero content, timer uniqueness, DOM/SVG counts, package size, and available process-memory samples have evidence.
+
 ## Final Acceptance
 
 Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, comparative idle/event CPU/GPU/memory, 60-minute memory observation, 12-hour soak, and resolution screenshots. Unexecuted environment-specific tests are `NOT RUN`, never inferred PASS.

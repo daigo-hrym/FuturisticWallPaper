@@ -46,3 +46,16 @@ Phase 6 implements C03 as a fixture-only Application Workflow Field:
 - a replaceable App Snapshot Source boundary for the Phase 8.5 provider evaluation.
 
 The Phase 6 resolver contains Weather, Astro, System, and App. It establishes the approved four-Hero schedule but does not add interactive or fully polished Carousel behavior.
+
+## Phase 7 Panel Carousel contract
+
+Phase 7 completes C08 for the lightweight MVP:
+
+- one registry for Weather, Astro, System, and App identity, panel, field label, activation render/start, and deactivation stop;
+- one authoritative Hero scheduler for Normal, Validation, and query override;
+- existing finite CSS perspective/transform/opacity handoff, no longer than four seconds;
+- only outgoing and incoming may be visible during handoff; exactly one panel is readable after settle;
+- non-active panels are hidden, inert, pointer-disabled, transition-class-free, and own no visual timer;
+- lifecycle, cadence changes, Reduced Motion, and stale-boundary recovery reconcile directly without replay.
+
+This is the complete lightweight Carousel behavior, not an interactive wheel, full 3D revolver, or Phase 9 visual finish.

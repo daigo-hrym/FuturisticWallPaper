@@ -1,6 +1,6 @@
-# Living Holographic Observatory — MVP Extended Phase 6
+# Living Holographic Observatory — MVP Extended Phase 7
 
-Lively Wallpaper package for the Weather Observatory foundation, lightweight Astro Clock, fixture-based System Pulse, fixture-based App Constellation, and four-panel Hero Resolver.
+Lively Wallpaper package for the Weather Observatory foundation, lightweight Astro Clock, fixture-based System Pulse, fixture-based App Constellation, and completed lightweight four-Hero Panel Carousel.
 
 System Pulse displays packaged sample values only. `SYSTEM SNAPSHOT // SIMULATED` is always shown with valid values; CPU, memory, and battery are not device telemetry. Real local providers remain a Phase 8.5 feasibility decision.
 
@@ -29,6 +29,8 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
 - `Hero cadence` defaults to `Normal — 10 minutes` with the six-slot schedule above. `Validation — 15 seconds` uses `Weather → Astro → System → App`, once each, in a 60-second cycle.
 - A Hero cadence change reconciles directly to the current Tokyo-time slot. It does not replay missed handoffs and does not alter the 25-minute Weather city rotation, Weather refresh, Astro minute boundary, System profile selection, App profile selection, Signal cadence, or Holo cadence.
 - Uses a finite 4-second CSS handoff and leaves exactly one readable Hero after settlement.
+- Registers each Hero panel, field label, activation render/start hook, and deactivation stop hook in one internal registry. Non-active panels are `aria-hidden`, inert, pointer-disabled, transition-class-free, and have no Hero-specific visual timer.
+- Directly reconciles initial load, cadence changes, Reduced Motion, visibility recovery, Lively resume, same-Hero targets, and stale handoffs without replay.
 - Calculates Astro locally and updates its clock only on minute boundaries while Astro is active.
 - Loads `assets/system.snapshot.v1.json` through `FixtureSystemSnapshotSource`, validates all profiles, and resolves one profile when System becomes active.
 - Selects System profiles deterministically by Tokyo local hour: hour modulo `nominal → focus → reserve`.
@@ -54,6 +56,7 @@ These non-persistent queries are for screenshots and validation only:
 - `?hero=app&appProfile=build`
 - `?hero=app&appProfile=research`
 - `?hero=app&appProfile=organize`
+- `?carouselDiagnostics=1` exposes a read-only `window.__LHO_CAROUSEL_DIAGNOSTICS__()` snapshot for headless timer/panel validation. It adds no UI and has no effect unless requested.
 
 Invalid Hero or profile values are ignored and normal deterministic selection applies. Overrides add no UI, Lively property, or localStorage state.
 
@@ -64,6 +67,17 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 3. Confirm both cadence changes reconcile directly to the current slot without replay; pause before a boundary and resume after it to confirm the same no-replay behavior.
 4. Select Reduced Motion and confirm App appears directly with a static field.
 5. Compare the Lively process CPU, GPU, and memory at idle and during the finite entry event.
+
+## Carousel timer inventory
+
+- Global clock: one minute-boundary timeout while visible.
+- Weather city: one 25-minute-boundary timeout while visible.
+- Hero boundary: one timeout unless a valid `?hero=` override is active.
+- Astro visual: one minute-boundary timeout only while Astro is active.
+- Weather, System, and App: no Hero-specific visual timeout.
+- Signal and Holo: at most one low-frequency timeout each while eligible.
+- Weather refresh: one freshness timeout while visible and not paused.
+- Finite handoff/event timers: present only during the bounded event and cleared at settle or suspension.
 
 Installed-Lively lifecycle, process performance, 60-minute memory observation, and soak tests remain `NOT RUN` until manually executed.
 

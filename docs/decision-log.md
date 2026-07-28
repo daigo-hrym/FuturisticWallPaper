@@ -10,3 +10,4 @@
 | 2026-07-27 | PO-MVP-04 | Clarify System ring semantics and add a non-persistent 1-minute Hero cadence validation mode | Approved | PR #7 refinement |
 | 2026-07-27 | PO-MVP-05 | Fixture-based lightweight App Constellation and final interim four-Hero schedule | Approved | [Record](decisions/mvp-extended-app-constellation-v1.md) |
 | 2026-07-27 | PO-MVP-06 | Shorten Validation cadence to four unique Heroes in 15-second slots while preserving Normal | Approved | PR #8 refinement |
+| 2026-07-27 | PO-MVP-07 | Complete the lightweight four-Hero Carousel registry, lifecycle, recovery, and arbitration contract | Approved | [Record](decisions/mvp-extended-panel-carousel-v1.md) |

@@ -25,7 +25,21 @@ Phase 4 temporarily uses `weather → weather → astro`, a 30-minute cycle.
 - Hidden/pause/resume reconciliation calculates current Hero and city slots and never replays missed events.
 - No continuous `requestAnimationFrame`, `setInterval`, infinite CSS animation, video, WebGL, or continuous full-screen Canvas.
 
+Phase 7 centralizes these rules in the four-Hero registry and authoritative resolver. At handoff start, lower-priority events settle and the outgoing Hero stops. Only outgoing and incoming receive handoff classes. At semantic swap, incoming becomes the sole readable Hero. At settle, all transition classes are removed, non-active panels are inert and timer-free, one future boundary is scheduled, and ambient events resume.
+
+Resolving the same Hero, recovering after a missed boundary, changing cadence, enabling Reduced Motion, or resuming from hidden/paused state uses direct reconciliation. A stale handoff target is not replayed. Query Hero override disables Hero boundary scheduling.
+
+## Phase 7 timer ownership
+
+- Global clock: one minute-boundary timeout while visible.
+- Weather city: one 25-minute-boundary timeout while visible.
+- Hero resolver: one next-boundary timeout unless query override is active.
+- Astro: one minute-boundary timeout only while Astro is active.
+- System and App: no Hero-specific timeout.
+- Signal and Holo: up to one low-frequency timeout each while eligible.
+- Weather refresh: one freshness timeout while visible and not paused.
+- Finite event timers: only for the active materialize/transition/handoff event and cleared on settle or suspension.
+
 ## Performance checkpoints
 
 Run static checks after every Hero phase, Lively smoke tests at each Draft PR, comparative process measurement after Carousel completion, then 60-minute memory observation and 12-hour soak during Acceptance.
-
