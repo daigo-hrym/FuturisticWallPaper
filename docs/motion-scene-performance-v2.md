@@ -43,3 +43,11 @@ Resolving the same Hero, recovering after a missed boundary, changing cadence, e
 ## Performance checkpoints
 
 Run static checks after every Hero phase, Lively smoke tests at each Draft PR, comparative process measurement after Carousel completion, then 60-minute memory observation and 12-hour soak during Acceptance.
+
+## Phase 8 support-event arbitration
+
+One finite scene event may run at a time. Priority is lifecycle suspension/recovery, Hero handoff, Weather city transition, Neural Stream, Signal Accent, then Holo Message. A blocked event is dropped and only its next future cadence is scheduled.
+
+Normal cadence uses Neural at 11 minutes, Signal at the existing 12 minutes, and Holo at the existing 7 minutes. Neural light passes end within two seconds. Holo materialize, dwell, and dissolve total no more than ten seconds.
+
+Validation keeps the existing 15-second Hero slots. At five seconds after each slot boundary, after the handoff is settled, Weather and System request one Holo event; Astro and App request one Neural event. Validation Holo ends within six seconds and Neural within two seconds, leaving the next boundary clear. Reduced Motion suppresses Neural motion and presents Holo without animation.
