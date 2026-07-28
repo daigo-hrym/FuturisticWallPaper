@@ -51,3 +51,9 @@ Installed-Lively review accepted the Phase 8 behavior while noting that Holo may
 - the balance between discoverability, low load, and static-by-default behavior.
 
 No target values are approved by this note. Codex must compare evidence and return any material cadence or motion-value proposal to the project owner before changing implementation.
+
+## Phase 8.5 feasibility boundary
+
+The one-shot PowerShell System/App prototype is evaluation tooling only. Do not connect it to Wallpaper Core, replace fixtures, register a Scheduled Task, run a resident provider, or select an adoption option without project-owner approval.
+
+Feasibility evidence supports conditional consideration of a System-only opt-in provider. App remains fixture-first in the Codex recommendation. Any adoption requires a separate approved phase for output location, reader access, freshness semantics, consent, installation/removal, and security validation. Phase 9 support-event review inputs above remain intact and independent.

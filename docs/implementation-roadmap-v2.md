@@ -13,13 +13,13 @@ This roadmap supersedes the v1 sequence that closed MVP after Weather-only imple
 | Extended 6 | App Constellation fixture | Max 7 nodes/12 edges, fixed positions, active fixture node, source seam |
 | Extended 7 | Complete lightweight Carousel | Four-Hero 60-minute schedule, hidden-panel stop, direct recovery |
 | Extended 8 | Neural Stream and Holo Message integration | Bounded routes/messages and event arbitration |
-| Extended 8.5 | Local Provider feasibility | PowerShell/Python JSON provider evidence and owner decision |
+| Extended 8.5 | Local Provider feasibility | One-shot PowerShell System/App prototypes, atomic validation, performance/privacy evidence, and owner adoption decision |
 | Extended 9 | One Integration Finish | Visual balance, density, spacing, background fit, responsive fit, slot ratio, and separate support-event cadence/motion/dwell/readability evaluation; no features |
 | Extended 10 | Acceptance | Lively, two resolutions, lifecycle, failure paths, 60-minute memory, 12-hour soak, idle/event performance |
 | Baseline Freeze | Establish final MVP reference | Commit, ZIP/SHA, evidence, screenshots, constraints, tag |
 
 Performance checks occur after each Hero, after Carousel completion, and during Acceptance. Lively checks occur at every implementation phase and final Acceptance.
 
-**Current phase:** Extended 8. Completion requires three bounded Neural routes, four-Hero Holo contexts with recent-four dedupe, unified support-event arbitration, Normal/Validation cadence evidence, lifecycle/no-replay checks, both resolutions, and a Lively package.
+**Current phase:** Extended 8.5 feasibility is complete. Provider adoption and any separate integration phase require a project-owner decision before Phase 9 or Freeze.
 
 Phase 9 must assess Normal event cadence, Neural/Signal finite duration, Holo dwell, and opacity/brightness/readability independently before judging their combined balance against low-load and static-by-default constraints. This roadmap sets no replacement values.
