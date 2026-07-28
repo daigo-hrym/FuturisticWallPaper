@@ -12,3 +12,4 @@
 | 2026-07-27 | PO-MVP-06 | Shorten Validation cadence to four unique Heroes in 15-second slots while preserving Normal | Approved | PR #8 refinement |
 | 2026-07-27 | PO-MVP-07 | Complete the lightweight four-Hero Carousel registry, lifecycle, recovery, and arbitration contract | Approved | [Record](decisions/mvp-extended-panel-carousel-v1.md) |
 | 2026-07-28 | PO-MVP-08 | Integrate bounded synthetic Neural Stream routes and Hero-aware recent-four Holo Messages | Approved | [Record](decisions/mvp-extended-neural-holo-v1.md) |
+| 2026-07-28 | PO-REVIEW-01 | Carry Phase 8 Lively support-event visibility and pacing observations into Phase 9 as separate, undecided evaluation variables | Approved review input; no numeric change | [Codex Handoff v2](codex-handoff-v2.md#phase-9-support-event-review-inputs) |

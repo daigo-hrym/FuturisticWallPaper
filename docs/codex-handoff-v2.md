@@ -39,3 +39,15 @@ Do not add a Hero, user control, visible carousel wheel, new data, visual redesi
 Implement only the lightweight Neural Stream, four-Hero Holo Message library, one support-event arbiter, test-only support queries, validation evidence, and package. Neural uses three fixed synthetic Information Flow routes and no more than sixteen nodes/twenty edges. Holo uses deterministic candidates no longer than 52 characters and non-persistent recent-four dedupe.
 
 Preserve all Hero visuals and schedules, Weather city/provider/cache behavior, Astro calculation, System/App fixtures, Safe Zones, Support Rail, Signal cadence, and Carousel registry contract. Do not add real network/process data, dynamic graphs, notifications, providers, dependencies, or Phase 9 visual finish.
+
+## Phase 9 support-event review inputs
+
+Installed-Lively review accepted the Phase 8 behavior while noting that Holo may read too faint or feel shorter than its measured duration, Neural/Signal passes may be too easy to miss, and Normal support events may be too infrequent. Phase 9 must evaluate these as separate variables:
+
+- Normal event cadence;
+- finite Neural and Signal motion duration;
+- Holo dwell duration;
+- opacity, brightness, and readability;
+- the balance between discoverability, low load, and static-by-default behavior.
+
+No target values are approved by this note. Codex must compare evidence and return any material cadence or motion-value proposal to the project owner before changing implementation.
