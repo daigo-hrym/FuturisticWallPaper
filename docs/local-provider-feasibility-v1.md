@@ -1,6 +1,6 @@
 # Local Provider Feasibility v1
 
-**Status:** Evaluation complete; project-owner decision required / 2026-07-28
+**Status:** Evaluation and MVP adoption decision complete / 2026-07-28
 
 ## Scope and non-goals
 
@@ -110,18 +110,16 @@ Scheduled Task installation and the external-output location accessible to Wallp
 4. Defer all local providers until post-MVP.
 5. Reject PowerShell and wait for Windows Host.
 
-## Codex recommendation
+## Codex feasibility recommendation
 
-Recommend option 2 conditionally: keep App fixture-only; consider a user-opt-in, non-resident, ten-minute System writer after the project owner approves a separate integration spike covering output location, reader access, setup/removal, consent, and stale/unavailable semantics.
+The technical evaluation recommended option 2 conditionally: keep App fixture-only; consider a user-opt-in, non-resident, ten-minute System writer after a separate integration spike covering output location, reader access, setup/removal, consent, and stale/unavailable semantics.
 
 System provides meaningful low-frequency data with limited data exposure. App presence/focus has greater privacy cost, incomplete foreground reliability, and simulated edges, so its MVP value does not justify adoption yet. If no separate integration phase is desired before Freeze, choose option 1 and keep both fixtures.
 
-## Unresolved project-owner decisions
+## Project-owner MVP decision
 
-- Select adoption option 1–5.
-- If option 2 or 3: approve a separate product-integration phase.
-- Approve output location and access control.
-- Approve opt-in disclosure, retention, installation, and removal behavior.
-- Select 5 or 10 minutes only after integration/performance evidence; no interval is frozen here.
+Option 1 is adopted. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. No Local Provider Integration Phase, PowerShell runtime connection, Scheduled Task product requirement, or resident PowerShell provider is added to MVP.
+
+This choice does not negate the feasibility result. The prototype writers, schemas, performance evidence, and failure-path evidence remain retained design assets. Post-MVP, App Provider work is postponed; a System-only Provider may be reconsidered with explicit opt-in. A dedicated Windows Host is preferred for the long-term product boundary, while PowerShell one-shot execution remains a development, diagnostic, and technical-validation tool.
 
 Phase 9 support-event cadence, duration, dwell, opacity, and readability observations remain recorded separately in `codex-handoff-v2.md`; Phase 8.5 does not set their values.

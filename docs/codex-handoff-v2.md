@@ -54,6 +54,8 @@ No target values are approved by this note. Codex must compare evidence and retu
 
 ## Phase 8.5 feasibility boundary
 
-The one-shot PowerShell System/App prototype is evaluation tooling only. Do not connect it to Wallpaper Core, replace fixtures, register a Scheduled Task, run a resident provider, or select an adoption option without project-owner approval.
+Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.
 
-Feasibility evidence supports conditional consideration of a System-only opt-in provider. App remains fixture-first in the Codex recommendation. Any adoption requires a separate approved phase for output location, reader access, freshness semantics, consent, installation/removal, and security validation. Phase 9 support-event review inputs above remain intact and independent.
+The PoC was technically feasible, and its scripts, schemas, performance evidence, and failure-path evidence remain retained assets. Post-MVP, postpone App Provider work and consider only a System Provider with explicit opt-in. Prefer a dedicated Windows Host as the long-term product boundary. Keep PowerShell one-shot execution for development, diagnostics, and technical validation rather than resident product operation.
+
+Proceed next to Extended Phase 9 Integration Finish. The Phase 9 support-event review inputs above remain intact and independent.

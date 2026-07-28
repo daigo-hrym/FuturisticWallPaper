@@ -75,7 +75,8 @@ Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, compar
 - Ten System, App, and collect-all runs record duration, root PowerShell Working Set, output size, and exit counts as environment-specific evidence.
 - Missing battery/apps/focus, missing directory, write failure, invalid percentage, corrupt JSON, contract failure, and valid-file retention have evidence.
 - Raw local output remains ignored and is absent from commits and the non-Lively review ZIP.
-- A project-owner adoption decision is required; feasibility does not authorize Wallpaper Core integration.
+- The project-owner decision retains fixture-based System and App data for MVP; no provider runtime connection, Scheduled Task requirement, or Local Provider Integration Phase is introduced before Freeze.
+- PoC scripts, schemas, performance evidence, and failure-path evidence remain preserved for post-MVP evaluation without altering Wallpaper Core.
 
 ## Phase 8
 

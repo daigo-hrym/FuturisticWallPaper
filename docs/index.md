@@ -16,8 +16,8 @@
 12. [App Constellation Phase 6 Decision](decisions/mvp-extended-app-constellation-v1.md) — Fixture workflow field, four-Hero schedule, test override, and Phase 6 boundary. **Status:** Project-owner approved / 2026-07-27
 13. [Panel Carousel Phase 7 Decision](decisions/mvp-extended-panel-carousel-v1.md) — Four-Hero registry, unified handoff/recovery, hidden-panel stop, and performance checkpoint. **Status:** Project-owner approved / 2026-07-27
 14. [Neural Stream and Holo Message Phase 8 Decision](decisions/mvp-extended-neural-holo-v1.md) — Synthetic routes, bounded Hero-aware messages, arbitration, lifecycle, and Validation behavior. **Status:** Project-owner approved / 2026-07-28
-15. [Local Provider Feasibility Decision](decisions/mvp-extended-local-provider-feasibility-v1.md) — Phase 8.5 authorization, result, and pending adoption boundary. **Status:** Evaluation complete / 2026-07-28
-16. [Local Provider Feasibility v1](local-provider-feasibility-v1.md) — Prototype contracts, performance, privacy, failure paths, options, and recommendation. **Status:** Project-owner decision required / 2026-07-28
+15. [Local Provider Feasibility Decision](decisions/mvp-extended-local-provider-feasibility-v1.md) — Phase 8.5 result and the fixture-only MVP adoption decision. **Status:** Project-owner approved / 2026-07-28
+16. [Local Provider Feasibility v1](local-provider-feasibility-v1.md) — Prototype contracts, performance, privacy, failure paths, and retained post-MVP direction. **Status:** Decision complete / 2026-07-28
 
 ## Historical v1 baseline
 
