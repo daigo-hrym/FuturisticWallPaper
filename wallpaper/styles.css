@@ -209,11 +209,13 @@ body {
   visibility: hidden;
   transform-origin: center;
   transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .hero-panel.is-active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 .hero-panel.is-hero-entering,
