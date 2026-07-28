@@ -27,3 +27,9 @@ Implement only the fixture App Constellation, four-Hero resolver, App semantic f
 Do not add real application discovery, provider processes, Neural Stream, Holo Message expansion, full Carousel polish, new Lively properties, or dependencies. Preserve Weather, Astro, System, Safe Zones, provider/cache, all non-Hero cadences, lifecycle, and finite-motion contracts.
 
 Normal Hero cadence remains `weather → astro → weather → system → weather → app` with 10-minute slots. Validation uses `weather → astro → system → app` with 15-second slots and a 60-second cycle. A property change directly reconciles the current Tokyo-time slot; query Hero override takes priority and missed handoffs never replay.
+
+## Phase 7 implementation boundary
+
+Complete only the internal lightweight Panel Carousel for the existing four Heroes. Centralize panel identity, label, activation render/start, and deactivation stop in a small registry; unify finite handoff settle/swap/recovery; enforce hidden-panel stop and one-readable-Hero semantics; preserve Normal, Validation, query override, event priority, and all non-Hero cadences.
+
+Do not add a Hero, user control, visible carousel wheel, new data, visual redesign, transition style, dependency, framework, or provider. Record timer/DOM/SVG/package and available process-memory checkpoints. Leave brightness, density, spacing, typography, background fit, Hero visual parity, responsive visual balancing, and slot-ratio tuning to Phase 9.

@@ -20,4 +20,4 @@ This roadmap supersedes the v1 sequence that closed MVP after Weather-only imple
 
 Performance checks occur after each Hero, after Carousel completion, and during Acceptance. Lively checks occur at every implementation phase and final Acceptance.
 
-**Current phase:** Extended 6. Completion requires the validated App fixture source, static Application Workflow Field, four-Hero resolver, query override evidence, both resolutions, Reduced Motion, lifecycle and existing-Hero regression checks, and a Lively package.
+**Current phase:** Extended 7. Completion requires the four-Hero registry, unified finite handoff lifecycle, hidden-panel stop, direct recovery/no-replay, event arbitration, Normal/Validation/query consistency, timer and DOM/SVG inventories, performance checkpoint, both resolutions, and a Lively package.
