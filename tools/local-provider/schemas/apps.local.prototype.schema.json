@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LHO Apps Local Prototype",
+  "type": "object",
+  "required": ["schemaVersion", "source", "generatedAt", "focusAvailability", "activeNodeId", "nodes", "edges", "edgeMeaning"],
+  "properties": {
+    "schemaVersion": { "const": "1.0-prototype" },
+    "source": { "const": "local-powershell-prototype" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "focusAvailability": { "enum": ["available", "unavailable"] },
+    "activeNodeId": { "type": ["string", "null"] },
+    "nodes": { "type": "array", "maxItems": 7 },
+    "edges": { "type": "array", "maxItems": 12 },
+    "edgeMeaning": { "const": "predefined-simulated-workflow" }
+  }
+}

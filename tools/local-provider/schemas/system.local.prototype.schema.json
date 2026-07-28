@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LHO System Local Prototype",
+  "type": "object",
+  "required": ["schemaVersion", "source", "generatedAt", "metrics"],
+  "properties": {
+    "schemaVersion": { "const": "1.0-prototype" },
+    "source": { "const": "local-powershell-prototype" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "metrics": {
+      "type": "object",
+      "required": ["cpu", "memory", "battery"],
+      "additionalProperties": false,
+      "properties": {
+        "cpu": { "$ref": "#/$defs/metric" },
+        "memory": { "$ref": "#/$defs/metric" },
+        "battery": { "$ref": "#/$defs/metric" }
+      }
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": ["status", "valuePct"],
+      "properties": {
+        "status": { "enum": ["available", "unavailable"] },
+        "valuePct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0-prototype",
+  "source": "local-powershell-prototype",
+  "generatedAt": "2026-07-28T00:00:00.0000000+00:00",
+  "focusAvailability": "unavailable",
+  "activeNodeId": null,
+  "nodes": [
+    { "id": "edge", "label": "Microsoft Edge", "x": 45, "y": 24, "detected": true },
+    { "id": "vscode", "label": "Visual Studio Code", "x": 45, "y": 48, "detected": true },
+    { "id": "explorer", "label": "File Explorer", "x": 18, "y": 70, "detected": true }
+  ],
+  "edges": [
+    { "source": "edge", "target": "vscode", "kind": "simulated-workflow" },
+    { "source": "vscode", "target": "explorer", "kind": "simulated-workflow" }
+  ],
+  "edgeMeaning": "predefined-simulated-workflow"
+}

@@ -66,6 +66,18 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 
 Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, comparative idle/event CPU/GPU/memory, 60-minute memory observation, 12-hour soak, and resolution screenshots. Unexecuted environment-specific tests are `NOT RUN`, never inferred PASS.
 
+## Phase 8.5
+
+- System and App prototype writers run without elevation, network, external modules, packages, or product-runtime integration.
+- System metrics preserve available/unavailable and reject non-integer or out-of-range values without fabrication.
+- App output contains only allowlisted canonical nodes, no more than seven nodes/twelve edges, no titles/commands/files/paths/full process list, and never guesses focus.
+- Atomic replacement validates temporary JSON and retains the previous valid output on collection, validation, or write failure.
+- Ten System, App, and collect-all runs record duration, root PowerShell Working Set, output size, and exit counts as environment-specific evidence.
+- Missing battery/apps/focus, missing directory, write failure, invalid percentage, corrupt JSON, contract failure, and valid-file retention have evidence.
+- Raw local output remains ignored and is absent from commits and the non-Lively review ZIP.
+- The project-owner decision retains fixture-based System and App data for MVP; no provider runtime connection, Scheduled Task requirement, or Local Provider Integration Phase is introduced before Freeze.
+- PoC scripts, schemas, performance evidence, and failure-path evidence remain preserved for post-MVP evaluation without altering Wallpaper Core.
+
 ## Phase 8
 
 - Neural Stream provides exactly three fixed synthetic route definitions within a shared maximum of sixteen nodes and twenty edges.

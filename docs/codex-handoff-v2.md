@@ -51,3 +51,11 @@ Installed-Lively review accepted the Phase 8 behavior while noting that Holo may
 - the balance between discoverability, low load, and static-by-default behavior.
 
 No target values are approved by this note. Codex must compare evidence and return any material cadence or motion-value proposal to the project owner before changing implementation.
+
+## Phase 8.5 feasibility boundary
+
+Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.
+
+The PoC was technically feasible, and its scripts, schemas, performance evidence, and failure-path evidence remain retained assets. Post-MVP, postpone App Provider work and consider only a System Provider with explicit opt-in. Prefer a dedicated Windows Host as the long-term product boundary. Keep PowerShell one-shot execution for development, diagnostics, and technical validation rather than resident product operation.
+
+Proceed next to Extended Phase 9 Integration Finish. The Phase 9 support-event review inputs above remain intact and independent.
