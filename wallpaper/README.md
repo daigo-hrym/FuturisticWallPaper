@@ -1,6 +1,6 @@
-# Living Holographic Observatory — MVP Extended Phase 7
+# Living Holographic Observatory — MVP Extended Phase 8
 
-Lively Wallpaper package for the Weather Observatory foundation, lightweight Astro Clock, fixture-based System Pulse, fixture-based App Constellation, and completed lightweight four-Hero Panel Carousel.
+Lively Wallpaper package for the four-Hero Personal Observatory with bounded synthetic Neural Stream routes and Hero-aware Holo Messages.
 
 System Pulse displays packaged sample values only. `SYSTEM SNAPSHOT // SIMULATED` is always shown with valid values; CPU, memory, and battery are not device telemetry. Real local providers remain a Phase 8.5 feasibility decision.
 
@@ -40,7 +40,12 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
 - Keeps fixed App nodes and workflow edges static for the activation. App has no timer, discovery provider, persistence, layout calculation, or network access.
 - Preserves Weather semantic state while Astro, System, or App is active and lowers only its visual emphasis.
 - Stops scheduled and finite events while hidden or Lively-paused. Resume calculates current Hero, city, Astro, System, and App state directly without replay.
-- Suppresses Weather-specific Holo Messages while a non-Weather Hero is active.
+- Selects Holo content only from the active Hero context in normal runtime; non-active Hero content is not promoted.
+- Selects one of three fixed synthetic Neural routes from the active Hero: Observation for Weather/Astro, System for System, and Workflow for App.
+- Neural Stream is not network or process telemetry. Its base route is static and its optional light pass ends within 1.8 seconds.
+- Runs Normal Neural, Signal, and Holo cadences at 11, 12, and 7 minutes respectively. Conflicting events are dropped and never replayed.
+- Keeps one Holo Message at a time, limits it to 52 characters, and avoids the four most recent messages in memory without persistence.
+- In Validation cadence, starts one support event five seconds into each 15-second slot after handoff settlement: Holo for Weather/System and Neural for Astro/App.
 
 ## Test-only URL overrides
 
@@ -57,6 +62,9 @@ These non-persistent queries are for screenshots and validation only:
 - `?hero=app&appProfile=research`
 - `?hero=app&appProfile=organize`
 - `?carouselDiagnostics=1` exposes a read-only `window.__LHO_CAROUSEL_DIAGNOSTICS__()` snapshot for headless timer/panel validation. It adds no UI and has no effect unless requested.
+- `?supportEvent=neural`
+- `?supportEvent=holo&holoContext=weather`
+- Holo test contexts: `weather`, `astro`, `system`, `app`, or `source`
 
 Invalid Hero or profile values are ignored and normal deterministic selection applies. Overrides add no UI, Lively property, or localStorage state.
 
@@ -67,6 +75,7 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 3. Confirm both cadence changes reconcile directly to the current slot without replay; pause before a boundary and resume after it to confirm the same no-replay behavior.
 4. Select Reduced Motion and confirm App appears directly with a static field.
 5. Compare the Lively process CPU, GPU, and memory at idle and during the finite entry event.
+6. During one Validation minute, confirm Weather/System show one bounded Holo Message and Astro/App show one bounded Neural light pass, with no overlap or replay.
 
 ## Carousel timer inventory
 
@@ -75,7 +84,8 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 - Hero boundary: one timeout unless a valid `?hero=` override is active.
 - Astro visual: one minute-boundary timeout only while Astro is active.
 - Weather, System, and App: no Hero-specific visual timeout.
-- Signal and Holo: at most one low-frequency timeout each while eligible.
+- Neural, Signal, and Holo: at most one low-frequency timeout each in Normal mode.
+- Validation support: one timeout for the next slot-offset event; Normal support timers are not active simultaneously with it.
 - Weather refresh: one freshness timeout while visible and not paused.
 - Finite handoff/event timers: present only during the bounded event and cleared at settle or suspension.
 

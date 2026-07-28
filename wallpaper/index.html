@@ -269,10 +269,24 @@
     <footer class="information-flow" aria-label="Observation flow">
       <span id="field-label" class="information-flow__code">LHO // WEATHER FIELD</span>
       <p id="holo-message" aria-hidden="true"></p>
-      <svg class="flow-trace" viewBox="0 0 420 60" aria-hidden="true">
-        <path d="M2 38h82l19-16 25 25 28-36 34 27h52l22-18 31 29 25-11h98"></path>
-        <path id="flow-accent" class="flow-trace__accent" d="M2 38h82l19-16 25 25 28-36 34 27h52l22-18 31 29 25-11h98"></path>
+      <svg id="neural-stream" class="flow-trace neural-stream" viewBox="0 0 420 60" aria-label="NEURAL ROUTE // SYNTHETIC">
+        <g class="neural-route is-active" data-neural-route="observation">
+          <path d="M2 38L84 38M84 38L103 22M103 22L128 47M128 47L156 11M156 11L190 38M190 38L242 38"></path>
+          <circle cx="2" cy="38" r="1.5"></circle><circle cx="84" cy="38" r="1.5"></circle><circle cx="103" cy="22" r="1.5"></circle><circle cx="128" cy="47" r="1.5"></circle><circle cx="156" cy="11" r="1.5"></circle>
+          <path class="neural-route__light" d="M2 38L84 38L103 22L128 47L156 11L190 38L242 38"></path>
+        </g>
+        <g class="neural-route" data-neural-route="system">
+          <path d="M4 32L70 32M70 32L104 15M70 32L104 49M104 15L170 15M104 49L170 49M170 15L218 32"></path>
+          <circle cx="4" cy="32" r="1.5"></circle><circle cx="70" cy="32" r="1.5"></circle><circle cx="104" cy="15" r="1.5"></circle><circle cx="104" cy="49" r="1.5"></circle><circle cx="170" cy="15" r="1.5"></circle>
+          <path class="neural-route__light" d="M4 32L70 32L104 15L170 15L218 32"></path>
+        </g>
+        <g class="neural-route" data-neural-route="workflow">
+          <path d="M2 40L58 40M58 40L92 18M58 40L92 52M92 18L148 18M92 52L148 52M148 18L202 35M148 52L202 35"></path>
+          <circle cx="2" cy="40" r="1.5"></circle><circle cx="58" cy="40" r="1.5"></circle><circle cx="92" cy="18" r="1.5"></circle><circle cx="92" cy="52" r="1.5"></circle><circle cx="148" cy="18" r="1.5"></circle><circle cx="202" cy="35" r="1.5"></circle>
+          <path class="neural-route__light" d="M2 40L58 40L92 18L148 18L202 35"></path>
+        </g>
       </svg>
+      <small id="neural-route-label" class="neural-route-label">NEURAL ROUTE // SYNTHETIC</small>
     </footer>
   </main>
 

@@ -1085,6 +1085,43 @@ body {
   opacity: .38;
 }
 
+.neural-stream {
+  position: relative;
+}
+
+.neural-route {
+  display: none;
+  fill: none;
+  stroke: rgb(65 166 190 / 13%);
+  stroke-width: 1;
+}
+
+.neural-route.is-active {
+  display: block;
+}
+
+.neural-route circle {
+  fill: rgb(92 180 197 / 18%);
+  stroke: none;
+}
+
+.neural-route__light {
+  opacity: 0;
+  stroke: rgb(123 211 224 / 68%) !important;
+  stroke-width: 1.7 !important;
+  stroke-dasharray: 42 480;
+}
+
+.neural-route-label {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  color: rgb(107 179 194 / 28%);
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .11em;
+  pointer-events: none;
+}
+
 .observatory.is-materializing .weather-globe {
   animation: materialize-globe 2400ms cubic-bezier(.2, .72, .18, 1) 1 both;
 }
@@ -1117,10 +1154,13 @@ body {
   animation: trace-sweep 2000ms ease-out 1 both;
 }
 
-.observatory.is-message-materializing .information-flow p { animation: message-materialize 1200ms ease-out 1 both; }
+.observatory.is-message-materializing .information-flow p { animation: message-materialize 800ms ease-out 1 both; }
 .observatory.is-message-materializing .flow-trace__accent { animation: trace-sweep 1600ms ease-out 1 both; }
 .observatory.is-message-present .information-flow p { opacity: 1; }
-.observatory.is-message-dissolving .information-flow p { animation: message-dissolve 1200ms ease-out 1 both; }
+.observatory.is-message-dissolving .information-flow p { animation: message-dissolve 800ms ease-out 1 both; }
+.observatory.is-neural-active .neural-route.is-active .neural-route__light {
+  animation: neural-light-pass 1800ms ease-out 1 both;
+}
 
 @keyframes materialize-globe {
   0% { opacity: 0; transform: scale(.94) rotate(-2deg); }
@@ -1194,6 +1234,12 @@ body {
   0% { stroke-dashoffset: 110; opacity: 0; }
   28% { opacity: .75; }
   100% { stroke-dashoffset: -280; opacity: .38; }
+}
+
+@keyframes neural-light-pass {
+  0% { opacity: 0; stroke-dashoffset: 92; }
+  20% { opacity: .8; }
+  100% { opacity: 0; stroke-dashoffset: -360; }
 }
 
 @media (min-aspect-ratio: 17/10) {
