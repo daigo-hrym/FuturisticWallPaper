@@ -11,3 +11,4 @@
 | 2026-07-27 | PO-MVP-05 | Fixture-based lightweight App Constellation and final interim four-Hero schedule | Approved | [Record](decisions/mvp-extended-app-constellation-v1.md) |
 | 2026-07-27 | PO-MVP-06 | Shorten Validation cadence to four unique Heroes in 15-second slots while preserving Normal | Approved | PR #8 refinement |
 | 2026-07-27 | PO-MVP-07 | Complete the lightweight four-Hero Carousel registry, lifecycle, recovery, and arbitration contract | Approved | [Record](decisions/mvp-extended-panel-carousel-v1.md) |
+| 2026-07-28 | PO-MVP-08 | Integrate bounded synthetic Neural Stream routes and Hero-aware recent-four Holo Messages | Approved | [Record](decisions/mvp-extended-neural-holo-v1.md) |

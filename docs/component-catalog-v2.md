@@ -59,3 +59,16 @@ Phase 7 completes C08 for the lightweight MVP:
 - lifecycle, cadence changes, Reduced Motion, and stale-boundary recovery reconcile directly without replay.
 
 This is the complete lightweight Carousel behavior, not an interactive wheel, full 3D revolver, or Phase 9 visual finish.
+
+## Phase 8 Neural Stream and Holo Message contract
+
+Phase 8 completes C04 and C07:
+
+- three fixed synthetic Neural routes contained in Information Flow: Observation for Weather/Astro, System for System, and Workflow for App;
+- a shared maximum of sixteen nodes and twenty edges, with one finite light pass no longer than two seconds;
+- deterministic Hero/state Holo candidates no longer than 52 characters, one visible message, and non-persistent recent-four dedupe;
+- one authoritative finite-event arbiter; missed lower-priority events are dropped rather than replayed;
+- 11-minute Neural cadence while preserving the existing 12-minute Signal and 7-minute Holo cadences;
+- bounded Validation support events after each handoff settles.
+
+Neither component represents real communications, processes, notification delivery, or live telemetry.

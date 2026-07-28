@@ -33,3 +33,9 @@ Normal Hero cadence remains `weather → astro → weather → system → weathe
 Complete only the internal lightweight Panel Carousel for the existing four Heroes. Centralize panel identity, label, activation render/start, and deactivation stop in a small registry; unify finite handoff settle/swap/recovery; enforce hidden-panel stop and one-readable-Hero semantics; preserve Normal, Validation, query override, event priority, and all non-Hero cadences.
 
 Do not add a Hero, user control, visible carousel wheel, new data, visual redesign, transition style, dependency, framework, or provider. Record timer/DOM/SVG/package and available process-memory checkpoints. Leave brightness, density, spacing, typography, background fit, Hero visual parity, responsive visual balancing, and slot-ratio tuning to Phase 9.
+
+## Phase 8 implementation boundary
+
+Implement only the lightweight Neural Stream, four-Hero Holo Message library, one support-event arbiter, test-only support queries, validation evidence, and package. Neural uses three fixed synthetic Information Flow routes and no more than sixteen nodes/twenty edges. Holo uses deterministic candidates no longer than 52 characters and non-persistent recent-four dedupe.
+
+Preserve all Hero visuals and schedules, Weather city/provider/cache behavior, Astro calculation, System/App fixtures, Safe Zones, Support Rail, Signal cadence, and Carousel registry contract. Do not add real network/process data, dynamic graphs, notifications, providers, dependencies, or Phase 9 visual finish.

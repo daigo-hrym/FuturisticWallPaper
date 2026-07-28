@@ -65,3 +65,15 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 ## Final Acceptance
 
 Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, comparative idle/event CPU/GPU/memory, 60-minute memory observation, 12-hour soak, and resolution screenshots. Unexecuted environment-specific tests are `NOT RUN`, never inferred PASS.
+
+## Phase 8
+
+- Neural Stream provides exactly three fixed synthetic route definitions within a shared maximum of sixteen nodes and twenty edges.
+- Active Hero deterministically selects Observation, System, or Workflow route. One light pass lasts no more than two seconds and leaves no animation class or timer.
+- Holo candidates cover Weather, Astro, System, App, and Weather source state; every rendered message is at most 52 characters.
+- One in-memory recent-four history avoids repetition without localStorage.
+- Normal Neural cadence is 11 minutes; Signal remains 12 minutes and Holo remains 7 minutes.
+- Validation retains four 15-second Hero slots and runs at most one support event after five seconds: Holo for Weather/System and Neural for Astro/App.
+- Arbitration permits one finite scene event, applies the approved priority, drops conflicts without replay, and clears classes/timers on handoff, hidden, or pause.
+- Reduced Motion suppresses Neural motion and shows bounded Holo without animation.
+- Three routes, four Hero contexts, dedupe, Validation cycle, conflicts, lifecycle recovery, both resolutions, timer inventory, and four-Hero regression have evidence.
