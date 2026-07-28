@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0-prototype",
+  "source": "local-powershell-prototype",
+  "generatedAt": "2026-07-28T00:00:00.0000000+00:00",
+  "metrics": {
+    "cpu": { "status": "available", "valuePct": 34 },
+    "memory": { "status": "available", "valuePct": 58 },
+    "battery": { "status": "unavailable", "valuePct": null }
+  }
+}
