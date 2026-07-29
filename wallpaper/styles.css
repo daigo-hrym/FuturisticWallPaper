@@ -73,6 +73,9 @@ body {
   inset: 0;
   background:
     radial-gradient(ellipse at 91% 48%, rgb(1 5 12 / 32%) 0%, rgb(2 8 17 / 18%) 19%, transparent 42%),
+    radial-gradient(circle at 57% 45%, transparent 0 19%, rgb(74 185 211 / 4%) 19.15% 19.3%, transparent 19.45% 27%, rgb(86 126 192 / 3%) 27.15% 27.3%, transparent 27.45%),
+    repeating-linear-gradient(90deg, transparent 0 7.9%, rgb(84 183 205 / 2.4%) 8% 8.06%, transparent 8.12% 16%),
+    repeating-linear-gradient(180deg, transparent 0 11.9%, rgb(84 183 205 / 2%) 12% 12.06%, transparent 12.12% 24%),
     linear-gradient(90deg, transparent 0 18%, rgb(23 87 112 / 6%) 18.1%, transparent 18.3%),
     linear-gradient(180deg, transparent 0 82%, rgb(18 83 108 / 7%) 82.1%, transparent 82.4%);
   pointer-events: none;
@@ -98,6 +101,9 @@ body {
   right: 2%;
   width: 15%;
   height: 72%;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgb(72 176 199 / 5%) 12.3% 12.6%, transparent 12.9% 72%, rgb(72 176 199 / 4%) 72.3% 72.6%, transparent 72.9%),
+    repeating-linear-gradient(180deg, transparent 0 9.8%, rgb(72 176 199 / 4%) 10% 10.25%, transparent 10.45% 20%);
 }
 
 .ambient-field::after {
@@ -106,6 +112,10 @@ body {
   width: 9%;
   height: 58%;
   border-color: rgb(121 101 193 / 8%);
+  background:
+    radial-gradient(circle at 50% 21%, rgb(111 207 226 / 18%) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 50% 52%, rgb(126 104 203 / 16%) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 50% 82%, rgb(111 207 226 / 14%) 0 1px, transparent 1.4px);
 }
 
 .star {
@@ -173,12 +183,55 @@ body {
   white-space: nowrap;
 }
 
+.top-status::before,
+.top-status::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(10px, 1.2vw, 24px);
+  height: 5px;
+  border-top: 1px solid rgb(88 205 231 / 30%);
+  border-bottom: 1px solid rgb(88 205 231 / 10%);
+}
+
+.top-status::before {
+  left: 0;
+  transform: translate(-135%, -50%);
+}
+
+.top-status::after {
+  right: 0;
+  transform: translate(135%, -50%);
+}
+
 .top-status__brand {
+  position: relative;
   color: rgb(116 202 220 / 44%);
 }
 
+.top-status__brand::after {
+  content: " // LOCAL VIEW";
+  color: rgb(104 181 199 / 30%);
+  font-size: .78em;
+  letter-spacing: .12em;
+}
+
 .top-status__mode {
+  position: relative;
+  padding-left: 13px;
   color: rgb(150 214 228 / 72%);
+}
+
+.top-status__mode::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid rgb(87 215 243 / 48%);
+  border-left: 1px solid rgb(87 215 243 / 48%);
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 #tokyo-clock {
@@ -188,8 +241,23 @@ body {
 }
 
 .top-status__state {
+  position: relative;
   justify-self: end;
+  padding-left: 12px;
   color: rgb(117 221 239 / 70%);
+}
+
+.top-status__state::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(87 215 243 / 64%);
+  box-shadow: 0 0 5px rgb(87 215 243 / 26%);
+  transform: translateY(-50%);
 }
 
 .hero {
@@ -204,6 +272,9 @@ body {
 }
 
 .hero-panel {
+  --density-frame: rgb(82 191 216 / 10%);
+  --density-accent: rgb(111 109 200 / 8%);
+  --density-label: "VECTOR FIELD // OBSERVATION GRID";
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -211,6 +282,58 @@ body {
   transform-origin: center;
   transform-style: preserve-3d;
   pointer-events: none;
+}
+
+.hero-panel::before,
+.hero-panel::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-panel::before {
+  content: "";
+  inset: 5% 4% 7%;
+  background:
+    radial-gradient(circle at 42% 49%, transparent 0 28%, var(--density-frame) 28.15% 28.35%, transparent 28.5% 37%, var(--density-accent) 37.15% 37.35%, transparent 37.5%),
+    repeating-conic-gradient(from 2deg at 42% 49%, var(--density-frame) 0deg .35deg, transparent .35deg 9deg);
+  opacity: .72;
+  -webkit-mask-image: radial-gradient(circle at 42% 49%, transparent 0 31%, #000 31.5% 43%, transparent 43.5%);
+  mask-image: radial-gradient(circle at 42% 49%, transparent 0 31%, #000 31.5% 43%, transparent 43.5%);
+}
+
+.hero-panel::after {
+  content: var(--density-label);
+  right: 5.5%;
+  top: 7%;
+  padding: 4px 8px 3px;
+  border-top: 1px solid var(--density-frame);
+  border-right: 1px solid var(--density-frame);
+  color: rgb(130 203 218 / 32%);
+  font: 9px/1 Consolas, monospace;
+  letter-spacing: .13em;
+}
+
+.hero-panel--weather {
+  --density-label: "VECTOR FIELD // TYO 35.68N 139.69E";
+}
+
+.hero-panel--astro {
+  --density-frame: rgb(103 181 217 / 10%);
+  --density-accent: rgb(126 111 201 / 9%);
+  --density-label: "ORBITAL CHANNEL // LOCAL ESTIMATE";
+}
+
+.hero-panel--system {
+  --density-frame: rgb(76 192 218 / 10%);
+  --density-accent: rgb(221 172 97 / 7%);
+  --density-label: "CALIBRATION GRID // SIMULATED";
+}
+
+.hero-panel--app {
+  --density-frame: rgb(99 185 211 / 9%);
+  --density-accent: rgb(122 111 199 / 9%);
+  --density-label: "WORKFLOW PLANE // SYNTHETIC";
 }
 
 .hero-panel.is-active {
@@ -446,6 +569,8 @@ body {
   place-items: center;
   overflow: hidden;
   transform: translateX(-3%);
+  z-index: 1;
+  z-index: 1;
 }
 
 .astro-dial {
@@ -560,6 +685,7 @@ body {
   place-items: center;
   overflow: hidden;
   transform: translateX(-3%);
+  z-index: 1;
 }
 
 .system-core {
@@ -760,6 +886,7 @@ body {
   place-items: center;
   overflow: hidden;
   transform: translateX(-3%);
+  z-index: 1;
 }
 
 .app-field {
@@ -915,11 +1042,60 @@ body {
   color: rgb(137 200 213 / 58%);
 }
 
+.support-rail::before {
+  content: "";
+  position: absolute;
+  inset: -1.5% 0 -1.5% 3.5%;
+  border-top: 1px solid rgb(83 190 214 / 13%);
+  border-bottom: 1px solid rgb(83 190 214 / 9%);
+  background:
+    linear-gradient(90deg, rgb(17 54 68 / 16%), transparent 64%),
+    repeating-linear-gradient(180deg, transparent 0 31.7%, rgb(83 190 214 / 5%) 32% 32.25%, transparent 32.55% 64%);
+  pointer-events: none;
+}
+
+.support-rail::after {
+  content: "R-03 // TRACE LOCK";
+  position: absolute;
+  right: 1%;
+  bottom: -3.2%;
+  color: rgb(111 189 205 / 30%);
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+
 .rail-module {
+  position: relative;
   min-height: 0;
   padding: 8% 7%;
-  border-top: 1px solid rgb(79 186 211 / 12%);
-  background: linear-gradient(110deg, rgb(5 22 35 / 30%), transparent 76%);
+  border-top: 1px solid rgb(79 186 211 / 17%);
+  border-right: 1px solid rgb(79 186 211 / 6%);
+  background:
+    linear-gradient(90deg, rgb(67 174 198 / 5%) 0 1px, transparent 1px),
+    linear-gradient(110deg, rgb(5 22 35 / 38%), transparent 76%);
+}
+
+.rail-module::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 20px;
+  height: 7px;
+  border-top: 1px solid rgb(87 215 243 / 39%);
+  border-left: 1px solid rgb(87 215 243 / 24%);
+}
+
+.rail-module::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  right: 4%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(87 215 243 / 40%);
 }
 
 .rail-module header {
@@ -930,6 +1106,14 @@ body {
   color: rgb(101 186 204 / 42%);
   font: 10px/1 Consolas, monospace;
   letter-spacing: .13em;
+}
+
+.rail-module header span {
+  min-width: 25px;
+  padding: 2px 4px;
+  border-left: 1px solid rgb(87 215 243 / 25%);
+  border-right: 1px solid rgb(87 215 243 / 13%);
+  text-align: center;
 }
 
 .rail-module h2 {
@@ -1072,6 +1256,51 @@ body {
   color: rgb(121 190 204 / 38%);
   font: 10px/1 Consolas, monospace;
   letter-spacing: .13em;
+}
+
+.information-flow::before,
+.information-flow::after {
+  position: absolute;
+  top: -15px;
+  color: rgb(110 185 201 / 30%);
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+
+.information-flow::before {
+  content: "SECTOR H-04 // LOCAL VIEW";
+  left: 0;
+}
+
+.information-flow::after {
+  content: "OBSERVATION CHANNEL // FLOW SYNC";
+  right: 0;
+}
+
+#field-label {
+  position: relative;
+  padding: 0 15px;
+}
+
+#field-label::before,
+#field-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 5px;
+  border-top: 1px solid rgb(87 215 243 / 31%);
+  border-bottom: 1px solid rgb(87 215 243 / 10%);
+  transform: translateY(-50%);
+}
+
+#field-label::before {
+  left: 0;
+}
+
+#field-label::after {
+  right: 0;
 }
 
 .information-flow p {
