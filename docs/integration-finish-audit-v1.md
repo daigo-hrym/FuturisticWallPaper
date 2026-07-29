@@ -1,6 +1,6 @@
 # MVP Integration Finish Audit v1
 
-**Status:** Design Gate proposal; runtime unchanged / 2026-07-29
+**Status:** Recommended profile approved and implemented / 2026-07-29
 
 ## Scope and evidence
 
@@ -8,7 +8,7 @@ This audit reviews the Base runtime at commit `6321ec60ae09ff9cb5f0e046532e0cf04
 
 Evidence: `runtime/evidence/mvp-extended-integration-finish-v1/design-gate/`.
 
-No `wallpaper/` file, asset, fixture, contract, schedule, provider, or property was changed.
+The Design Gate baseline did not change runtime. The subsequent approved implementation changes only `wallpaper/styles.css`, `wallpaper/app.js`, and documentation; assets, fixtures, contracts, schedules, providers, properties, and Safe Zones remain unchanged.
 
 ## Visual audit
 
@@ -110,6 +110,20 @@ The Recommended durations settle well before the next 15-second Validation slot.
 7. Regression/performance: static checks, timer inventory, headless comparison, process checkpoint.
 8. Lively review: full Normal cycle, Validation, Reduced Motion, pause/resume, and both resolutions.
 
-## Approval gate
+## Implementation comparison
 
-Runtime implementation must not begin until the project owner selects a support-event profile and approves the Hero, rail, background-fit, responsive, and schedule recommendations.
+| Area | Before | After |
+| --- | --- | --- |
+| Weather | Primary geometry and hierarchy | Unchanged; competing rail/background layers attenuated |
+| Astro | Smaller perceived mass, faint secondary labels | Existing dial/readout modestly strengthened inside the envelope |
+| System | Correct rings with faint identifiers/disclosure | Ring labels, metrics, and simulated disclosure made readable |
+| App | Faint 8 px node labels and fine edges | 10 px labels, stronger workflow edges, clearer active focus |
+| Support Rail | Could compete with specialist Heroes | Existing module/border opacity reduced; non-Weather dim strengthened |
+| Background | Bright right-side architecture | Existing overlay adds local attenuation; PNG unchanged |
+| Holo | 7-minute cadence, 7.6 seconds, 44% text alpha | 5-minute cadence, 9.6 seconds Normal / 7.5 seconds Validation, 64% alpha |
+| Neural | 11 minutes, 1.8 seconds, 68% / 1.7 | 8 minutes, 2.6 seconds, 80% / 2.1 |
+| Signal | 12 minutes, about 2 seconds, 45% / 2.0 | 10 minutes, 2.8 seconds, 62% / 2.2 |
+
+DOM start-tag count remains 248 and SVG shape count remains 80. Timer ownership/count is unchanged: three Normal support boundary reservations or one Validation support reservation; Astro owns one minute-boundary visual timer only while active, while Weather/System/App own none. Static source checks confirm finite settlement and 2.5 seconds of Validation Holo boundary margin.
+
+Headless Edge initialized and captured all Heroes at both approved resolutions. Reference process-tree samples showed approximately 734.6 MiB Working Set at idle, 743.1 MiB during Holo, 739.2 MiB during Neural, and 752.4 MiB during the separate Signal capture harness. These are environment-specific aggregate samples, not acceptance thresholds. Installed-Lively CPU/GPU/memory, pause/resume, and long-duration tests remain `NOT RUN`.

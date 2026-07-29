@@ -18,8 +18,8 @@
 14. [Neural Stream and Holo Message Phase 8 Decision](decisions/mvp-extended-neural-holo-v1.md) — Synthetic routes, bounded Hero-aware messages, arbitration, lifecycle, and Validation behavior. **Status:** Project-owner approved / 2026-07-28
 15. [Local Provider Feasibility Decision](decisions/mvp-extended-local-provider-feasibility-v1.md) — Phase 8.5 result and the fixture-only MVP adoption decision. **Status:** Project-owner approved / 2026-07-28
 16. [Local Provider Feasibility v1](local-provider-feasibility-v1.md) — Prototype contracts, performance, privacy, failure paths, and retained post-MVP direction. **Status:** Decision complete / 2026-07-28
-17. [Integration Finish Phase 9 Decision](decisions/mvp-extended-integration-finish-v1.md) — Draft hierarchy, timing, schedule, and implementation boundary proposal. **Status:** Project-owner approval required / 2026-07-29
-18. [MVP Integration Finish Audit v1](integration-finish-audit-v1.md) — Baseline visual audit, responsive measurements, support-event alternatives, and performance impact. **Status:** Design Gate complete / 2026-07-29
+17. [Integration Finish Phase 9 Decision](decisions/mvp-extended-integration-finish-v1.md) — Approved hierarchy, timing, schedule, and implementation boundary. **Status:** Project-owner approved and implemented / 2026-07-29
+18. [MVP Integration Finish Audit v1](integration-finish-audit-v1.md) — Baseline/after visual audit, responsive measurements, support-event timing, and performance checkpoint. **Status:** Implementation evidence complete / 2026-07-29
 
 ## Historical v1 baseline
 

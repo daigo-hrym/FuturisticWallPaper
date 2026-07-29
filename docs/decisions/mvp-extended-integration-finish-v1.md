@@ -1,11 +1,11 @@
 # MVP Extended Phase 9 — One Integration Finish
 
-**Status:** Draft proposal; project-owner approval required / 2026-07-29
-**Decision ID:** PO-MVP-10-DRAFT
+**Status:** Project-owner approved and implemented / 2026-07-29
+**Decision ID:** PO-MVP-10
 
 ## Purpose
 
-Unify the eight implemented lightweight MVP components into one Personal Observatory without adding features, data, providers, properties, dependencies, or Safe Zone changes. This Design Gate authorizes analysis and evidence only. It does not authorize runtime changes or freeze the proposed values below.
+Unify the eight implemented lightweight MVP components into one Personal Observatory without adding features, data, providers, properties, dependencies, or Safe Zone changes. The project owner approved the Design Gate proposal and authorized its bounded runtime implementation.
 
 ## Proposed implementation boundary
 
@@ -15,9 +15,7 @@ Unify the eight implemented lightweight MVP components into one Personal Observa
 - Prefer style, position, and timing changes over new DOM/SVG elements.
 - Perform one integration pass in this order: global hierarchy and spacing, Hero parity, Support Rail hierarchy, background fit, support-event readability/timing, responsive fit, regression/performance, then Lively review.
 
-## Draft recommended profile
-
-Subject to project-owner approval:
+## Approved recommended profile
 
 - Holo cadence: 5 minutes.
 - Neural cadence: 8 minutes.
@@ -35,11 +33,10 @@ These remain finite, mutually arbitrated events. They do not authorize continuou
 
 Keep Normal `weather → astro → weather → system → weather → app`, 10-minute slots, 60-minute cycle, and 50% Weather share. Keep Validation `weather → astro → system → app`, 15-second slots. Reconsider slot ratio only after visual parity and a full-cycle Lively review; no schedule change is proposed at this gate.
 
-## Approval required
+## Validation-specific Holo timing
 
-The project owner must approve, modify, or reject:
+Validation retains its 15-second Hero slots and five-second support-event offset. Holo uses a 0.5-second materialize, 6.5-second dwell, and 0.5-second dissolve, settling by 12.5 seconds and leaving 2.5 seconds before the next boundary. Neural remains 2.6 seconds.
 
-1. the Recommended support-event profile;
-2. the proposed Hero, Support Rail, background-fit, and responsive adjustments in the audit;
-3. retaining the current Hero schedules;
-4. proceeding with runtime implementation in this Draft PR.
+## Implementation result
+
+The approved finish uses existing DOM/SVG and timer ownership. It improves Astro/System/App parity, semantic fine-text readability, App edges and focus, System ring labels and simulated disclosure, Support Rail hierarchy, the existing background overlay, and support-event visibility. Weather size and form, schedules, Safe Zones, providers, fixtures, and contracts remain unchanged.

@@ -66,6 +66,16 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 
 Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, comparative idle/event CPU/GPU/memory, 60-minute memory observation, 12-hour soak, and resolution screenshots. Unexecuted environment-specific tests are `NOT RUN`, never inferred PASS.
 
+## Phase 9
+
+- Normal schedules remain unchanged: 10-minute Hero slots, 25-minute Weather city rotation, and 5/8/10-minute Holo/Neural/Signal cadence.
+- Normal Holo is 0.7-second materialize, 8-second dwell, and 0.9-second dissolve. Validation Holo is 0.5/6.5/0.5 seconds and settles 2.5 seconds before the next slot.
+- Neural and Signal finite motion lasts 2.6 and 2.8 seconds respectively, leaves no residual class, and remains suppressed or directly settled under Reduced Motion.
+- Weather geometry is unchanged. Astro/System/App parity and semantic label readability improve inside their existing envelopes.
+- Support Rail structure remains unchanged and visually secondary to the active Hero; existing overlays attenuate the right-side background without modifying PNG assets.
+- DOM, SVG, and timer inventories do not increase. Safe Zones, Hero schedules, Weather/provider/cache contracts, fixtures, and data contracts remain unchanged.
+- Headless evidence covers all four Heroes and support-event contexts at 1920×1200 and 1920×1080. Installed-Lively lifecycle and CPU/GPU/memory checks remain required for Acceptance.
+
 ## Phase 8.5
 
 - System and App prototype writers run without elevation, network, external modules, packages, or product-runtime integration.

@@ -52,7 +52,11 @@ Installed-Lively review accepted the Phase 8 behavior while noting that Holo may
 
 No target values are approved by this note. Codex must compare evidence and return any material cadence or motion-value proposal to the project owner before changing implementation.
 
-The Phase 9 Design Gate comparison is recorded in [MVP Integration Finish Audit v1](integration-finish-audit-v1.md). Its Conservative, Recommended, and Prominent profiles are proposals only. Do not change runtime timing, opacity, layout, or schedule until the project owner explicitly selects or revises a profile and approves implementation.
+The Phase 9 Design Gate comparison is recorded in [MVP Integration Finish Audit v1](integration-finish-audit-v1.md). The project owner approved and Codex implemented its Recommended profile. Normal Holo/Neural/Signal cadence is 5/8/10 minutes; Neural/Signal motion is 2.6/2.8 seconds; Normal Holo timing is 0.7/8.0/0.9 seconds. Validation Holo uses 0.5/6.5/0.5 seconds and retains margin before the next 15-second slot. Hero schedules remain unchanged.
+
+## Phase 9 implementation boundary
+
+The one Integration Finish changes only existing style, position, opacity, and finite timing. Weather form and size, Safe Zones, DOM/SVG inventory, timer ownership, data, providers, fixtures, and schedules remain fixed. Phase 9 may improve Astro/System/App parity, semantic fine text, App workflow readability, System simulated disclosure, Support Rail hierarchy, existing-overlay background fit, and responsive behavior. Installed-Lively lifecycle and performance evidence must be completed in Extended 10 Acceptance.
 
 ## Phase 8.5 feasibility boundary
 
