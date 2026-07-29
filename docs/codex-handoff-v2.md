@@ -60,6 +60,8 @@ The one Integration Finish changes only existing style, position, opacity, and f
 
 The approved refinement preserves that boundary. App node entry must never animate `transform` on the placement `<g>`; Astro uses its existing path for phase-specific filled shadows; Neural strengthens only its finite moving segment; readout overlap is reduced with CSS timing inside the existing handoff. Do not reinterpret these fixes as permission to add elements, timers, cadence changes, or new scene behavior.
 
+The approved Visual Density Pass remains inside the same boundary. It may use CSS pseudo-elements and existing overlays for low-alpha Hero calibration frames, ambient linework, Rail module details, header/footer ticks, and clearly decorative pseudo-data. It must not add factual readouts, DOM/SVG elements, timers, animations, sources, properties, or Safe Zone changes. Motion cadence and finite event behavior remain exactly as approved before this pass.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

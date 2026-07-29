@@ -53,3 +53,15 @@ Installed validation identified bounded presentation defects rather than new sco
 - shifts Holo materialization upward by two pixels without changing cadence or timing.
 
 This refinement adds no DOM/SVG elements or timers and does not change schedules, Safe Zones, data, providers, fixtures, lifecycle, Reduced Motion, or no-replay behavior.
+
+## Approved Visual Density Pass
+
+The project owner approved a lightweight static-density refinement on 2026-07-30. The implementation:
+
+- adds low-alpha Hero-specific calibration frames through CSS pseudo-elements inside the existing Hero envelope;
+- enriches existing overlays with faint radial guides, structural lines, ticks, intersections, and distant architectural markers concentrated around the Hero/right-side field;
+- clarifies Support Rail module plates, separators, indices, and status markers without changing its structure or information;
+- enriches header/footer framing and introduces eight low-priority decorative pseudo-data labels;
+- explicitly treats all pseudo-data as synthetic atmosphere rather than telemetry, warning, alert, or new factual information.
+
+The pass is CSS-only. It adds no DOM/SVG element, timer, animation, finite-event tail, data source, persistence, Lively property, or contract. Hero schedules, support-event cadence, Weather city rotation, lifecycle, Reduced Motion, no-replay, Safe Zones, background PNGs, and all Hero geometry remain unchanged.

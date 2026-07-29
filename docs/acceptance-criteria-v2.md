@@ -79,6 +79,10 @@ Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, compar
 - Astro's existing shadow path distinguishes all eight phases: New is dark, Full has no terminator, quarters show half illumination, and waxing/waning illuminate opposite sides.
 - Only the finite Neural light pass receives the refined 92%/2.4 visibility; route base state and 2.6-second duration remain unchanged.
 - Outgoing readouts settle before incoming readouts become readable during the existing four-second handoff, with no new timer or panel-state change.
+- Static settled views provide a low-alpha observation frame behind each Hero plus structural context in the Hero/right-side field without weakening the Desktop Icon or Taskbar calm zones.
+- Rail modules read as a coherent observation rack through existing-element plate, separator, index, and marker styling while remaining visually subordinate to the active Hero.
+- Header/footer calibration ticks and decorative pseudo-data remain low priority, do not imply telemetry or alerts, and do not compete with Holo Message readability.
+- The Visual Density Pass adds no DOM/SVG elements, timers, animation, data, source, property, or contract, and preserves both approved responsive layouts.
 
 ## Phase 8.5
 

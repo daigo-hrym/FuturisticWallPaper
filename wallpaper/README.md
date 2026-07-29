@@ -96,6 +96,16 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 - Weather refresh: one freshness timeout while visible and not paused.
 - Finite handoff/event timers: present only during the bounded event and cleared at settle or suspension.
 
+## Visual density pass
+
+The Phase 9 Visual Density Pass raises the static observatory density without adding scene behavior:
+
+- Each Hero reuses its existing envelope with a low-alpha calibration frame and a Hero-specific synthetic field label.
+- Existing overlays add faint radial guides, structural lines, intersections, and architectural markers around the Hero/right-side observation area while the Desktop Icon and Taskbar Safe Zones remain calm.
+- Support Rail plates, separators, index brackets, and status dots are slightly more legible but remain subordinate to the active Hero.
+- Header and footer gain short calibration ticks and eight low-priority pseudo-data labels. These labels are decorative/synthetic context, not telemetry, warnings, or additional factual values.
+- The pass is CSS-only. It adds no DOM/SVG element, timer, animation, source, persistence, or data contract.
+
 Installed-Lively lifecycle, process performance, 60-minute memory observation, and soak tests remain `NOT RUN` until manually executed.
 
 ## Failure behavior
