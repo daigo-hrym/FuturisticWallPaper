@@ -1,6 +1,6 @@
-# Living Holographic Observatory — MVP Extended Phase 8
+# Living Holographic Observatory — MVP Extended Phase 9
 
-Lively Wallpaper package for the four-Hero Personal Observatory with bounded synthetic Neural Stream routes and Hero-aware Holo Messages.
+Lively Wallpaper package for the visually integrated four-Hero Personal Observatory with bounded synthetic Neural Stream routes and Hero-aware Holo Messages.
 
 System Pulse displays packaged sample values only. `SYSTEM SNAPSHOT // SIMULATED` is always shown with valid values; CPU, memory, and battery are not device telemetry. Real local providers remain a Phase 8.5 feasibility decision.
 
@@ -32,20 +32,26 @@ The Environmental Atmosphere uses separate approved static background PNGs for 1
 - Registers each Hero panel, field label, activation render/start hook, and deactivation stop hook in one internal registry. Non-active panels are `aria-hidden`, inert, pointer-disabled, transition-class-free, and have no Hero-specific visual timer.
 - Directly reconciles initial load, cadence changes, Reduced Motion, visibility recovery, Lively resume, same-Hero targets, and stale handoffs without replay.
 - Calculates Astro locally and updates its clock only on minute boundaries while Astro is active.
+- Renders the existing lunar shadow path as a phase-specific illuminated/shadow shape for all eight phases; waxing light appears on the right, waning light on the left, and Full Moon removes the terminator.
 - Loads `assets/system.snapshot.v1.json` through `FixtureSystemSnapshotSource`, validates all profiles, and resolves one profile when System becomes active.
 - Selects System profiles deterministically by Tokyo local hour: hour modulo `nominal → focus → reserve`.
 - Keeps System values static for the activation. System has no timer, live provider, persistence, or network access.
 - Loads `assets/app.snapshot.v1.json` through `FixtureAppSnapshotSource`, validates all profiles, and resolves one profile when App becomes active.
 - Selects App profiles deterministically by Tokyo local hour: hour modulo `build → research → organize`.
 - Keeps fixed App nodes and workflow edges static for the activation. App has no timer, discovery provider, persistence, layout calculation, or network access.
+- App entry preserves every SVG group's fixture `translate(...)` placement and materializes nodes by opacity only, preventing a transient node at the SVG origin.
 - Preserves Weather semantic state while Astro, System, or App is active and lowers only its visual emphasis.
 - Stops scheduled and finite events while hidden or Lively-paused. Resume calculates current Hero, city, Astro, System, and App state directly without replay.
 - Selects Holo content only from the active Hero context in normal runtime; non-active Hero content is not promoted.
 - Selects one of three fixed synthetic Neural routes from the active Hero: Observation for Weather/Astro, System for System, and Workflow for App.
-- Neural Stream is not network or process telemetry. Its base route is static and its optional light pass ends within 1.8 seconds.
-- Runs Normal Neural, Signal, and Holo cadences at 11, 12, and 7 minutes respectively. Conflicting events are dropped and never replayed.
+- Neural Stream is not network or process telemetry. Its base route is static and its optional light pass ends within 2.6 seconds.
+- The Neural base route remains subdued; only the finite active pass uses the stronger 92%/2.4 highlight.
+- Runs Normal Neural, Signal, and Holo cadences at 8, 10, and 5 minutes respectively. Signal Accent ends within 2.8 seconds. Conflicting events are dropped and never replayed.
 - Keeps one Holo Message at a time, limits it to 52 characters, and avoids the four most recent messages in memory without persistence.
-- In Validation cadence, starts one support event five seconds into each 15-second slot after handoff settlement: Holo for Weather/System and Neural for Astro/App.
+- Normal Holo timing is 0.7-second materialize, 8-second dwell, and 0.9-second dissolve (9.6 seconds total).
+- In Validation cadence, starts one support event five seconds into each 15-second slot after handoff settlement: Holo for Weather/System and Neural for Astro/App. Validation Holo uses 0.5-second materialize, 6.5-second dwell, and 0.5-second dissolve, settling by 12.5 seconds into the slot.
+- Reduced Motion suppresses Neural and Signal motion. Holo appears directly, remains static for the applicable 8-second Normal or 6.5-second Validation dwell, and then hides directly.
+- Hero readouts use staggered opacity inside the existing four-second handoff so outgoing and incoming titles do not compete. This adds no timer and does not change panel settlement.
 
 ## Test-only URL overrides
 
@@ -76,6 +82,7 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 4. Select Reduced Motion and confirm App appears directly with a static field.
 5. Compare the Lively process CPU, GPU, and memory at idle and during the finite entry event.
 6. During one Validation minute, confirm Weather/System show one bounded Holo Message and Astro/App show one bounded Neural light pass, with no overlap or replay.
+7. Observe an App handoff and confirm no isolated node appears near the upper-left SVG origin; compare waxing and waning Astro phases to confirm opposite illuminated sides.
 
 ## Carousel timer inventory
 
@@ -88,6 +95,16 @@ Invalid Hero or profile values are ignored and normal deterministic selection ap
 - Validation support: one timeout for the next slot-offset event; Normal support timers are not active simultaneously with it.
 - Weather refresh: one freshness timeout while visible and not paused.
 - Finite handoff/event timers: present only during the bounded event and cleared at settle or suspension.
+
+## Visual density pass
+
+The Phase 9 Visual Density Pass raises the static observatory density without adding scene behavior:
+
+- Each Hero reuses its existing envelope with a low-alpha calibration frame and a Hero-specific synthetic field label.
+- Existing overlays add faint radial guides, structural lines, intersections, and architectural markers around the Hero/right-side observation area while the Desktop Icon and Taskbar Safe Zones remain calm.
+- Support Rail plates, separators, index brackets, and status dots are slightly more legible but remain subordinate to the active Hero.
+- Header and footer gain short calibration ticks and eight low-priority pseudo-data labels. These labels are decorative/synthetic context, not telemetry, warnings, or additional factual values.
+- The pass is CSS-only. It adds no DOM/SVG element, timer, animation, source, persistence, or data contract.
 
 Installed-Lively lifecycle, process performance, 60-minute memory observation, and soak tests remain `NOT RUN` until manually executed.
 

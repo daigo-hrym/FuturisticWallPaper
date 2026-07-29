@@ -72,6 +72,10 @@ body {
   z-index: 0;
   inset: 0;
   background:
+    radial-gradient(ellipse at 91% 48%, rgb(1 5 12 / 32%) 0%, rgb(2 8 17 / 18%) 19%, transparent 42%),
+    radial-gradient(circle at 57% 45%, transparent 0 19%, rgb(74 185 211 / 4%) 19.15% 19.3%, transparent 19.45% 27%, rgb(86 126 192 / 3%) 27.15% 27.3%, transparent 27.45%),
+    repeating-linear-gradient(90deg, transparent 0 7.9%, rgb(84 183 205 / 2.4%) 8% 8.06%, transparent 8.12% 16%),
+    repeating-linear-gradient(180deg, transparent 0 11.9%, rgb(84 183 205 / 2%) 12% 12.06%, transparent 12.12% 24%),
     linear-gradient(90deg, transparent 0 18%, rgb(23 87 112 / 6%) 18.1%, transparent 18.3%),
     linear-gradient(180deg, transparent 0 82%, rgb(18 83 108 / 7%) 82.1%, transparent 82.4%);
   pointer-events: none;
@@ -97,6 +101,9 @@ body {
   right: 2%;
   width: 15%;
   height: 72%;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgb(72 176 199 / 5%) 12.3% 12.6%, transparent 12.9% 72%, rgb(72 176 199 / 4%) 72.3% 72.6%, transparent 72.9%),
+    repeating-linear-gradient(180deg, transparent 0 9.8%, rgb(72 176 199 / 4%) 10% 10.25%, transparent 10.45% 20%);
 }
 
 .ambient-field::after {
@@ -105,6 +112,10 @@ body {
   width: 9%;
   height: 58%;
   border-color: rgb(121 101 193 / 8%);
+  background:
+    radial-gradient(circle at 50% 21%, rgb(111 207 226 / 18%) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 50% 52%, rgb(126 104 203 / 16%) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 50% 82%, rgb(111 207 226 / 14%) 0 1px, transparent 1.4px);
 }
 
 .star {
@@ -172,12 +183,55 @@ body {
   white-space: nowrap;
 }
 
+.top-status::before,
+.top-status::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(10px, 1.2vw, 24px);
+  height: 5px;
+  border-top: 1px solid rgb(88 205 231 / 30%);
+  border-bottom: 1px solid rgb(88 205 231 / 10%);
+}
+
+.top-status::before {
+  left: 0;
+  transform: translate(-135%, -50%);
+}
+
+.top-status::after {
+  right: 0;
+  transform: translate(135%, -50%);
+}
+
 .top-status__brand {
+  position: relative;
   color: rgb(116 202 220 / 44%);
 }
 
+.top-status__brand::after {
+  content: " // LOCAL VIEW";
+  color: rgb(104 181 199 / 30%);
+  font-size: .78em;
+  letter-spacing: .12em;
+}
+
 .top-status__mode {
+  position: relative;
+  padding-left: 13px;
   color: rgb(150 214 228 / 72%);
+}
+
+.top-status__mode::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid rgb(87 215 243 / 48%);
+  border-left: 1px solid rgb(87 215 243 / 48%);
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 #tokyo-clock {
@@ -187,8 +241,23 @@ body {
 }
 
 .top-status__state {
+  position: relative;
   justify-self: end;
+  padding-left: 12px;
   color: rgb(117 221 239 / 70%);
+}
+
+.top-status__state::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(87 215 243 / 64%);
+  box-shadow: 0 0 5px rgb(87 215 243 / 26%);
+  transform: translateY(-50%);
 }
 
 .hero {
@@ -203,6 +272,9 @@ body {
 }
 
 .hero-panel {
+  --density-frame: rgb(82 191 216 / 10%);
+  --density-accent: rgb(111 109 200 / 8%);
+  --density-label: "VECTOR FIELD // OBSERVATION GRID";
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -210,6 +282,58 @@ body {
   transform-origin: center;
   transform-style: preserve-3d;
   pointer-events: none;
+}
+
+.hero-panel::before,
+.hero-panel::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-panel::before {
+  content: "";
+  inset: 5% 4% 7%;
+  background:
+    radial-gradient(circle at 42% 49%, transparent 0 28%, var(--density-frame) 28.15% 28.35%, transparent 28.5% 37%, var(--density-accent) 37.15% 37.35%, transparent 37.5%),
+    repeating-conic-gradient(from 2deg at 42% 49%, var(--density-frame) 0deg .35deg, transparent .35deg 9deg);
+  opacity: .72;
+  -webkit-mask-image: radial-gradient(circle at 42% 49%, transparent 0 31%, #000 31.5% 43%, transparent 43.5%);
+  mask-image: radial-gradient(circle at 42% 49%, transparent 0 31%, #000 31.5% 43%, transparent 43.5%);
+}
+
+.hero-panel::after {
+  content: var(--density-label);
+  right: 5.5%;
+  top: 7%;
+  padding: 4px 8px 3px;
+  border-top: 1px solid var(--density-frame);
+  border-right: 1px solid var(--density-frame);
+  color: rgb(130 203 218 / 32%);
+  font: 9px/1 Consolas, monospace;
+  letter-spacing: .13em;
+}
+
+.hero-panel--weather {
+  --density-label: "VECTOR FIELD // TYO 35.68N 139.69E";
+}
+
+.hero-panel--astro {
+  --density-frame: rgb(103 181 217 / 10%);
+  --density-accent: rgb(126 111 201 / 9%);
+  --density-label: "ORBITAL CHANNEL // LOCAL ESTIMATE";
+}
+
+.hero-panel--system {
+  --density-frame: rgb(76 192 218 / 10%);
+  --density-accent: rgb(221 172 97 / 7%);
+  --density-label: "CALIBRATION GRID // SIMULATED";
+}
+
+.hero-panel--app {
+  --density-frame: rgb(99 185 211 / 9%);
+  --density-accent: rgb(122 111 199 / 9%);
+  --density-label: "WORKFLOW PLANE // SYNTHETIC";
 }
 
 .hero-panel.is-active {
@@ -246,6 +370,20 @@ body {
 
 .hero-panel--app.is-hero-entering .app-field__node {
   animation: app-node-entry 1500ms ease-out 1 both;
+}
+
+.hero-panel.is-hero-exiting .active-city,
+.hero-panel.is-hero-exiting .astro-readout,
+.hero-panel.is-hero-exiting .system-readout,
+.hero-panel.is-hero-exiting .app-readout {
+  animation: hero-readout-exit 1700ms ease-out 1 both;
+}
+
+.hero-panel.is-hero-entering .active-city,
+.hero-panel.is-hero-entering .astro-readout,
+.hero-panel.is-hero-entering .system-readout,
+.hero-panel.is-hero-entering .app-readout {
+  animation: hero-readout-enter 3000ms ease-out 1 both;
 }
 
 .hero-bracket {
@@ -431,13 +569,15 @@ body {
   place-items: center;
   overflow: hidden;
   transform: translateX(-3%);
+  z-index: 1;
+  z-index: 1;
 }
 
 .astro-dial {
-  width: min(29vw, 48vh);
+  width: min(30.2vw, 49vh);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 18px rgb(55 189 223 / 18%));
+  filter: drop-shadow(0 0 16px rgb(55 189 223 / 16%));
 }
 
 .astro-dial__outer,
@@ -483,21 +623,19 @@ body {
 }
 
 .astro-moon__halo {
-  fill: rgb(87 215 243 / 8%);
-  stroke: rgb(87 215 243 / 20%);
+  fill: rgb(87 215 243 / 7%);
+  stroke: rgb(87 215 243 / 18%);
 }
 
 .astro-moon__disc {
-  fill: rgb(203 241 249 / var(--moon-light, .5));
-  stroke: rgb(216 248 255 / 66%);
+  fill: rgb(var(--moon-disc-color, 176 222 233) / 92%);
+  stroke: rgb(216 248 255 / 59%);
   stroke-width: 1.5;
 }
 
 .astro-moon__meridian {
-  fill: none;
-  stroke: rgb(4 18 32 / 72%);
-  stroke-width: 34;
-  stroke-linecap: round;
+  fill: rgb(3 14 27 / 92%);
+  stroke: none;
   opacity: var(--moon-shadow, .5);
 }
 
@@ -518,7 +656,7 @@ body {
 .astro-readout__eyebrow,
 .astro-readout span,
 .astro-readout small {
-  color: rgb(137 207 221 / 62%);
+  color: rgb(151 218 231 / 66%);
   font: 10px/1.2 Consolas, monospace;
   letter-spacing: .12em;
 }
@@ -536,8 +674,8 @@ body {
 }
 
 .astro-readout small {
-  color: rgb(119 182 195 / 42%);
-  font-size: 8px;
+  color: rgb(132 195 207 / 56%);
+  font-size: 10px;
 }
 
 .system-stage {
@@ -547,10 +685,11 @@ body {
   place-items: center;
   overflow: hidden;
   transform: translateX(-3%);
+  z-index: 1;
 }
 
 .system-core {
-  width: min(29vw, 48vh);
+  width: min(30.2vw, 49vh);
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 0 18px rgb(55 189 223 / 16%));
@@ -610,21 +749,21 @@ body {
 }
 
 .system-ring-label {
-  font: 8px/1 Consolas, monospace;
+  font: 10px/1 Consolas, monospace;
   letter-spacing: .12em;
   text-anchor: middle;
 }
 
 .system-ring-label--cpu {
-  fill: rgb(87 215 243 / 62%);
+  fill: rgb(101 225 247 / 72%);
 }
 
 .system-ring-label--memory {
-  fill: rgb(69 142 207 / 62%);
+  fill: rgb(91 166 226 / 70%);
 }
 
 .system-ring-label--battery {
-  fill: rgb(242 194 118 / 58%);
+  fill: rgb(242 194 118 / 68%);
 }
 
 .system-core__halo {
@@ -693,8 +832,8 @@ body {
 }
 
 .system-metrics dt {
-  color: rgb(137 207 221 / 58%);
-  font: 9px/1 Consolas, monospace;
+  color: rgb(151 218 231 / 66%);
+  font: 10px/1 Consolas, monospace;
   letter-spacing: .13em;
 }
 
@@ -718,12 +857,12 @@ body {
 }
 
 .system-readout__fixture {
-  color: rgb(242 194 118 / 68%);
+  color: rgb(242 202 136 / 74%);
 }
 
 .system-readout small {
-  color: rgb(119 182 195 / 42%);
-  font-size: 8px;
+  color: rgb(132 195 207 / 56%);
+  font-size: 10px;
 }
 
 .system-readout__unavailable {
@@ -747,10 +886,11 @@ body {
   place-items: center;
   overflow: hidden;
   transform: translateX(-3%);
+  z-index: 1;
 }
 
 .app-field {
-  width: min(29vw, 48vh);
+  width: min(30.2vw, 49vh);
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 0 16px rgb(55 189 223 / 13%));
@@ -776,8 +916,8 @@ body {
 }
 
 .app-field__edge {
-  stroke: rgb(81 171 199 / 34%);
-  stroke-width: 1.1;
+  stroke: rgb(91 187 213 / 46%);
+  stroke-width: 1.3;
   stroke-dasharray: 4 7;
 }
 
@@ -802,21 +942,21 @@ body {
 }
 
 .app-field__node-label {
-  fill: rgb(137 207 221 / 58%);
-  font: 8px/1 Consolas, monospace;
+  fill: rgb(151 218 231 / 68%);
+  font: 10px/1 Consolas, monospace;
   letter-spacing: .1em;
   text-anchor: middle;
 }
 
 .app-field__node.is-active .app-field__node-halo {
-  fill: rgb(87 215 243 / 9%);
-  stroke: rgb(87 215 243 / 26%);
+  fill: rgb(87 215 243 / 12%);
+  stroke: rgb(101 225 247 / 36%);
   stroke-width: 12;
 }
 
 .app-field__node.is-active .app-field__node-core {
-  fill: rgb(25 82 103 / 94%);
-  stroke: rgb(202 247 255 / 86%);
+  fill: rgb(25 82 103 / 96%);
+  stroke: rgb(218 250 255 / 94%);
   stroke-width: 2;
 }
 
@@ -863,12 +1003,12 @@ body {
 
 .app-readout__fixture,
 .app-readout__links {
-  color: rgb(242 194 118 / 66%);
+  color: rgb(242 202 136 / 72%);
 }
 
 .app-readout small {
-  color: rgb(119 182 195 / 42%);
-  font-size: 8px;
+  color: rgb(132 195 207 / 56%);
+  font-size: 10px;
 }
 
 .app-readout__unavailable {
@@ -899,14 +1039,63 @@ body {
   gap: 9%;
   padding-left: 7%;
   border-left: 1px solid rgb(83 190 214 / 23%);
-  color: rgb(143 207 220 / 65%);
+  color: rgb(137 200 213 / 58%);
+}
+
+.support-rail::before {
+  content: "";
+  position: absolute;
+  inset: -1.5% 0 -1.5% 3.5%;
+  border-top: 1px solid rgb(83 190 214 / 13%);
+  border-bottom: 1px solid rgb(83 190 214 / 9%);
+  background:
+    linear-gradient(90deg, rgb(17 54 68 / 16%), transparent 64%),
+    repeating-linear-gradient(180deg, transparent 0 31.7%, rgb(83 190 214 / 5%) 32% 32.25%, transparent 32.55% 64%);
+  pointer-events: none;
+}
+
+.support-rail::after {
+  content: "R-03 // TRACE LOCK";
+  position: absolute;
+  right: 1%;
+  bottom: -3.2%;
+  color: rgb(111 189 205 / 30%);
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .16em;
+  pointer-events: none;
 }
 
 .rail-module {
+  position: relative;
   min-height: 0;
   padding: 8% 7%;
-  border-top: 1px solid rgb(79 186 211 / 16%);
-  background: linear-gradient(110deg, rgb(7 29 45 / 42%), transparent 76%);
+  border-top: 1px solid rgb(79 186 211 / 17%);
+  border-right: 1px solid rgb(79 186 211 / 6%);
+  background:
+    linear-gradient(90deg, rgb(67 174 198 / 5%) 0 1px, transparent 1px),
+    linear-gradient(110deg, rgb(5 22 35 / 38%), transparent 76%);
+}
+
+.rail-module::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 20px;
+  height: 7px;
+  border-top: 1px solid rgb(87 215 243 / 39%);
+  border-left: 1px solid rgb(87 215 243 / 24%);
+}
+
+.rail-module::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  right: 4%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(87 215 243 / 40%);
 }
 
 .rail-module header {
@@ -917,6 +1106,14 @@ body {
   color: rgb(101 186 204 / 42%);
   font: 10px/1 Consolas, monospace;
   letter-spacing: .13em;
+}
+
+.rail-module header span {
+  min-width: 25px;
+  padding: 2px 4px;
+  border-left: 1px solid rgb(87 215 243 / 25%);
+  border-right: 1px solid rgb(87 215 243 / 13%);
+  text-align: center;
 }
 
 .rail-module h2 {
@@ -995,10 +1192,10 @@ body {
 
 .signal-trace__accent {
   stroke: var(--violet);
-  stroke-width: 2;
+  stroke-width: 2.2;
   stroke-dasharray: 42 320;
   stroke-dashoffset: 0;
-  opacity: .45;
+  opacity: .62;
 }
 
 .signal-module p {
@@ -1015,13 +1212,13 @@ body {
 }
 
 .observatory.is-non-weather-active .city-index-module {
-  opacity: .62;
+  opacity: .54;
 }
 
 .observatory.is-non-weather-active .top-status__state,
 .observatory.is-non-weather-active .snapshot-module,
 .observatory.is-non-weather-active .snapshot-inline {
-  opacity: .66;
+  opacity: .58;
 }
 
 .snapshot-module strong,
@@ -1061,11 +1258,57 @@ body {
   letter-spacing: .13em;
 }
 
+.information-flow::before,
+.information-flow::after {
+  position: absolute;
+  top: -15px;
+  color: rgb(110 185 201 / 30%);
+  font: 8px/1 Consolas, monospace;
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+
+.information-flow::before {
+  content: "SECTOR H-04 // LOCAL VIEW";
+  left: 0;
+}
+
+.information-flow::after {
+  content: "OBSERVATION CHANNEL // FLOW SYNC";
+  right: 0;
+}
+
+#field-label {
+  position: relative;
+  padding: 0 15px;
+}
+
+#field-label::before,
+#field-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 5px;
+  border-top: 1px solid rgb(87 215 243 / 31%);
+  border-bottom: 1px solid rgb(87 215 243 / 10%);
+  transform: translateY(-50%);
+}
+
+#field-label::before {
+  left: 0;
+}
+
+#field-label::after {
+  right: 0;
+}
+
 .information-flow p {
   margin: 0;
-  color: rgb(133 201 213 / 44%);
+  color: rgb(165 226 237 / 64%);
   white-space: nowrap;
   opacity: 0;
+  transform: translateY(-2px);
 }
 
 .flow-trace {
@@ -1107,17 +1350,17 @@ body {
 
 .neural-route__light {
   opacity: 0;
-  stroke: rgb(123 211 224 / 68%) !important;
-  stroke-width: 1.7 !important;
-  stroke-dasharray: 42 480;
+  stroke: rgb(164 239 249 / 92%) !important;
+  stroke-width: 2.4 !important;
+  stroke-dasharray: 58 464;
 }
 
 .neural-route-label {
   position: absolute;
   right: 0;
   bottom: 2px;
-  color: rgb(107 179 194 / 28%);
-  font: 8px/1 Consolas, monospace;
+  color: rgb(127 195 208 / 55%);
+  font: 10px/1 Consolas, monospace;
   letter-spacing: .11em;
   pointer-events: none;
 }
@@ -1151,15 +1394,15 @@ body {
 
 .observatory.is-transitioning .signal-trace__accent,
 .observatory.is-signal-accent .signal-trace__accent {
-  animation: trace-sweep 2000ms ease-out 1 both;
+  animation: trace-sweep 2800ms ease-out 1 both;
 }
 
-.observatory.is-message-materializing .information-flow p { animation: message-materialize 800ms ease-out 1 both; }
+.observatory.is-message-materializing .information-flow p { animation: message-materialize 700ms ease-out 1 both; }
 .observatory.is-message-materializing .flow-trace__accent { animation: trace-sweep 1600ms ease-out 1 both; }
 .observatory.is-message-present .information-flow p { opacity: 1; }
-.observatory.is-message-dissolving .information-flow p { animation: message-dissolve 800ms ease-out 1 both; }
+.observatory.is-message-dissolving .information-flow p { animation: message-dissolve 900ms ease-out 1 both; }
 .observatory.is-neural-active .neural-route.is-active .neural-route__light {
-  animation: neural-light-pass 1800ms ease-out 1 both;
+  animation: neural-light-pass 2600ms ease-out 1 both;
 }
 
 @keyframes materialize-globe {
@@ -1180,6 +1423,16 @@ body {
   100% { opacity: 1; transform: translateX(0) scale(1) rotateY(0); }
 }
 
+@keyframes hero-readout-exit {
+  0% { opacity: 1; }
+  62%, 100% { opacity: 0; }
+}
+
+@keyframes hero-readout-enter {
+  0%, 52% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 @keyframes system-arc-entry {
   from { stroke-dashoffset: 100; opacity: .08; }
   to { stroke-dashoffset: 0; opacity: 1; }
@@ -1196,8 +1449,8 @@ body {
 }
 
 @keyframes app-node-entry {
-  from { opacity: 0; transform: scale(.78); transform-origin: center; }
-  to { opacity: 1; transform: scale(1); transform-origin: center; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes materialize-ui {
@@ -1238,7 +1491,8 @@ body {
 
 @keyframes neural-light-pass {
   0% { opacity: 0; stroke-dashoffset: 92; }
-  20% { opacity: .8; }
+  18% { opacity: .92; }
+  72% { opacity: .86; }
   100% { opacity: 0; stroke-dashoffset: -360; }
 }
 
@@ -1267,15 +1521,15 @@ body {
   }
 
   .astro-dial {
-    width: min(25vw, 46vh);
+    width: min(26vw, 47.2vh);
   }
 
   .system-core {
-    width: min(25vw, 46vh);
+    width: min(26vw, 47.2vh);
   }
 
   .app-field {
-    width: min(25vw, 46vh);
+    width: min(26vw, 47.2vh);
   }
 
   .support-rail {
@@ -1301,8 +1555,8 @@ body {
 }
 
 @keyframes message-materialize {
-  from { opacity: 0; filter: blur(3px); transform: translateY(3px); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  from { opacity: 0; filter: blur(3px); transform: translateY(2px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(-2px); }
 }
 
 @keyframes message-dissolve {

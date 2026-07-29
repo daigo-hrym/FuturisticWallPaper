@@ -52,6 +52,16 @@ Installed-Lively review accepted the Phase 8 behavior while noting that Holo may
 
 No target values are approved by this note. Codex must compare evidence and return any material cadence or motion-value proposal to the project owner before changing implementation.
 
+The Phase 9 Design Gate comparison is recorded in [MVP Integration Finish Audit v1](integration-finish-audit-v1.md). The project owner approved and Codex implemented its Recommended profile. Normal Holo/Neural/Signal cadence is 5/8/10 minutes; Neural/Signal motion is 2.6/2.8 seconds; Normal Holo timing is 0.7/8.0/0.9 seconds. Validation Holo uses 0.5/6.5/0.5 seconds and retains margin before the next 15-second slot. Hero schedules remain unchanged.
+
+## Phase 9 implementation boundary
+
+The one Integration Finish changes only existing style, position, opacity, and finite timing. Weather form and size, Safe Zones, DOM/SVG inventory, timer ownership, data, providers, fixtures, and schedules remain fixed. Phase 9 may improve Astro/System/App parity, semantic fine text, App workflow readability, System simulated disclosure, Support Rail hierarchy, existing-overlay background fit, and responsive behavior. Installed-Lively lifecycle and performance evidence must be completed in Extended 10 Acceptance.
+
+The approved refinement preserves that boundary. App node entry must never animate `transform` on the placement `<g>`; Astro uses its existing path for phase-specific filled shadows; Neural strengthens only its finite moving segment; readout overlap is reduced with CSS timing inside the existing handoff. Do not reinterpret these fixes as permission to add elements, timers, cadence changes, or new scene behavior.
+
+The approved Visual Density Pass remains inside the same boundary. It may use CSS pseudo-elements and existing overlays for low-alpha Hero calibration frames, ambient linework, Rail module details, header/footer ticks, and clearly decorative pseudo-data. It must not add factual readouts, DOM/SVG elements, timers, animations, sources, properties, or Safe Zone changes. Motion cadence and finite event behavior remain exactly as approved before this pass.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.
