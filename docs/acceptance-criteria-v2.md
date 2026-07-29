@@ -75,6 +75,10 @@ Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, compar
 - Support Rail structure remains unchanged and visually secondary to the active Hero; existing overlays attenuate the right-side background without modifying PNG assets.
 - DOM, SVG, and timer inventories do not increase. Safe Zones, Hero schedules, Weather/provider/cache contracts, fixtures, and data contracts remain unchanged.
 - Headless evidence covers all four Heroes and support-event contexts at 1920×1200 and 1920×1080. Installed-Lively lifecycle and CPU/GPU/memory checks remain required for Acceptance.
+- App handoff entry never replaces a node group's SVG placement transform; all three fixture profiles enter without an isolated origin node.
+- Astro's existing shadow path distinguishes all eight phases: New is dark, Full has no terminator, quarters show half illumination, and waxing/waning illuminate opposite sides.
+- Only the finite Neural light pass receives the refined 92%/2.4 visibility; route base state and 2.6-second duration remain unchanged.
+- Outgoing readouts settle before incoming readouts become readable during the existing four-second handoff, with no new timer or panel-state change.
 
 ## Phase 8.5
 

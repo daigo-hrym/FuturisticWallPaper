@@ -58,6 +58,8 @@ The Phase 9 Design Gate comparison is recorded in [MVP Integration Finish Audit 
 
 The one Integration Finish changes only existing style, position, opacity, and finite timing. Weather form and size, Safe Zones, DOM/SVG inventory, timer ownership, data, providers, fixtures, and schedules remain fixed. Phase 9 may improve Astro/System/App parity, semantic fine text, App workflow readability, System simulated disclosure, Support Rail hierarchy, existing-overlay background fit, and responsive behavior. Installed-Lively lifecycle and performance evidence must be completed in Extended 10 Acceptance.
 
+The approved refinement preserves that boundary. App node entry must never animate `transform` on the placement `<g>`; Astro uses its existing path for phase-specific filled shadows; Neural strengthens only its finite moving segment; readout overlap is reduced with CSS timing inside the existing handoff. Do not reinterpret these fixes as permission to add elements, timers, cadence changes, or new scene behavior.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

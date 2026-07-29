@@ -40,3 +40,16 @@ Validation retains its 15-second Hero slots and five-second support-event offset
 ## Implementation result
 
 The approved finish uses existing DOM/SVG and timer ownership. It improves Astro/System/App parity, semantic fine-text readability, App edges and focus, System ring labels and simulated disclosure, Support Rail hierarchy, the existing background overlay, and support-event visibility. Weather size and form, schedules, Safe Zones, providers, fixtures, and contracts remain unchanged.
+
+## Approved refinement
+
+Installed validation identified bounded presentation defects rather than new scope. The project owner approved a refinement that:
+
+- removes CSS scale from App node groups so it cannot override their SVG placement transform;
+- uses the existing Astro shadow path as eight phase-specific filled terminator shapes, with opposite waxing/waning sides and no visible Full Moon terminator;
+- strengthens only the finite Neural light pass to approximately 92% alpha and 2.4 stroke width while retaining its 2.6-second duration;
+- staggers existing readout opacity within the four-second handoff without adding timers;
+- reduces Astro disc/halo peak brightness modestly;
+- shifts Holo materialization upward by two pixels without changing cadence or timing.
+
+This refinement adds no DOM/SVG elements or timers and does not change schedules, Safe Zones, data, providers, fixtures, lifecycle, Reduced Motion, or no-replay behavior.
