@@ -23,3 +23,5 @@ Performance checks occur after each Hero, after Carousel completion, and during 
 **Current phase:** Extended 9 Integration Finish. Extended 8.5 feasibility and its adoption decision are complete: System and App remain fixture-based, and no Local Provider Integration Phase is scheduled before MVP Baseline Freeze.
 
 Phase 9 must assess Normal event cadence, Neural/Signal finite duration, Holo dwell, and opacity/brightness/readability independently before judging their combined balance against low-load and static-by-default constraints. This roadmap sets no replacement values.
+
+**Phase 9 Design Gate:** analysis and baseline evidence are complete in [MVP Integration Finish Audit v1](integration-finish-audit-v1.md). Runtime implementation remains blocked until the project owner approves or revises the Draft proposal and its concrete values.

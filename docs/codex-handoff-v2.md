@@ -52,6 +52,8 @@ Installed-Lively review accepted the Phase 8 behavior while noting that Holo may
 
 No target values are approved by this note. Codex must compare evidence and return any material cadence or motion-value proposal to the project owner before changing implementation.
 
+The Phase 9 Design Gate comparison is recorded in [MVP Integration Finish Audit v1](integration-finish-audit-v1.md). Its Conservative, Recommended, and Prominent profiles are proposals only. Do not change runtime timing, opacity, layout, or schedule until the project owner explicitly selects or revises a profile and approves implementation.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.
