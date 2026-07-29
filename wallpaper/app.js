@@ -887,16 +887,32 @@
     };
   }
 
+  function moonPhasePresentation(phaseKey) {
+    const profiles = {
+      new: { d: "M260 192A68 68 0 1 0 260 328A68 68 0 1 0 260 192Z", shadow: .96, color: "99 145 158" },
+      "waxing-crescent": { d: "M260 192A68 68 0 0 0 260 328C310 302 310 218 260 192Z", shadow: .94, color: "151 204 216" },
+      "first-quarter": { d: "M260 192A68 68 0 0 0 260 328Z", shadow: .92, color: "165 216 227" },
+      "waxing-gibbous": { d: "M260 192A68 68 0 0 0 260 328C220 302 220 218 260 192Z", shadow: .86, color: "178 225 234" },
+      full: { d: "M260 192Z", shadow: 0, color: "188 230 239" },
+      "waning-gibbous": { d: "M260 192A68 68 0 0 1 260 328C300 302 300 218 260 192Z", shadow: .86, color: "178 225 234" },
+      "last-quarter": { d: "M260 192A68 68 0 0 1 260 328Z", shadow: .92, color: "165 216 227" },
+      "waning-crescent": { d: "M260 192A68 68 0 0 1 260 328C210 302 210 218 260 192Z", shadow: .94, color: "151 204 216" }
+    };
+    return profiles[phaseKey] || profiles.new;
+  }
+
   function renderAstro(now) {
     try {
       const model = calculateAstroViewModel(now);
+      const moonPresentation = moonPhasePresentation(model.moonPhaseKey);
       elements.astroTime.textContent = model.localTimeLabel;
       elements.astroTime.dateTime = model.generatedAt;
       elements.astroDate.textContent = model.localDateLabel;
       elements.astroPhase.textContent = model.moonPhaseLabel;
       elements.astroIllumination.textContent = `ILLUMINATION ${model.illuminationPct}%`;
-      elements.astroPanel.style.setProperty("--moon-light", String(.18 + (model.illuminationPct / 100) * .72));
-      elements.astroPanel.style.setProperty("--moon-shadow", String(1 - (model.illuminationPct / 100) * .72));
+      elements.astroPanel.style.setProperty("--moon-disc-color", moonPresentation.color);
+      elements.astroPanel.style.setProperty("--moon-shadow", String(moonPresentation.shadow));
+      elements.astroMeridian.setAttribute("d", moonPresentation.d);
       elements.astroPanel.dataset.phase = model.moonPhaseKey;
       const activePhaseIndex = [
         "new",
@@ -917,6 +933,8 @@
       elements.astroDate.textContent = "";
       elements.astroPhase.textContent = "";
       elements.astroIllumination.textContent = "";
+      elements.astroPanel.style.removeProperty("--moon-disc-color");
+      elements.astroPanel.style.removeProperty("--moon-shadow");
       elements.astroPhaseMarkers.forEach((marker) => marker.classList.remove("is-active"));
       console.warn("[LHO] Astro local calculation unavailable.", error.message);
     }
@@ -1768,6 +1786,7 @@
     elements.astroDate = byId("astro-date");
     elements.astroPhase = byId("astro-phase");
     elements.astroIllumination = byId("astro-illumination");
+    elements.astroMeridian = document.querySelector(".astro-moon__meridian");
     elements.astroPhaseMarkers = Array.from(document.querySelectorAll("#astro-phase-markers circle"));
     elements.systemPanel = byId("system-panel");
     elements.systemReadout = byId("system-readout");

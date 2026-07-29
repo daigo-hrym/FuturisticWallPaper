@@ -249,6 +249,20 @@ body {
   animation: app-node-entry 1500ms ease-out 1 both;
 }
 
+.hero-panel.is-hero-exiting .active-city,
+.hero-panel.is-hero-exiting .astro-readout,
+.hero-panel.is-hero-exiting .system-readout,
+.hero-panel.is-hero-exiting .app-readout {
+  animation: hero-readout-exit 1700ms ease-out 1 both;
+}
+
+.hero-panel.is-hero-entering .active-city,
+.hero-panel.is-hero-entering .astro-readout,
+.hero-panel.is-hero-entering .system-readout,
+.hero-panel.is-hero-entering .app-readout {
+  animation: hero-readout-enter 3000ms ease-out 1 both;
+}
+
 .hero-bracket {
   position: absolute;
   left: 3%;
@@ -438,7 +452,7 @@ body {
   width: min(30.2vw, 49vh);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 18px rgb(55 189 223 / 18%));
+  filter: drop-shadow(0 0 16px rgb(55 189 223 / 16%));
 }
 
 .astro-dial__outer,
@@ -484,21 +498,19 @@ body {
 }
 
 .astro-moon__halo {
-  fill: rgb(87 215 243 / 8%);
-  stroke: rgb(87 215 243 / 20%);
+  fill: rgb(87 215 243 / 7%);
+  stroke: rgb(87 215 243 / 18%);
 }
 
 .astro-moon__disc {
-  fill: rgb(203 241 249 / var(--moon-light, .5));
-  stroke: rgb(216 248 255 / 66%);
+  fill: rgb(var(--moon-disc-color, 176 222 233) / 92%);
+  stroke: rgb(216 248 255 / 59%);
   stroke-width: 1.5;
 }
 
 .astro-moon__meridian {
-  fill: none;
-  stroke: rgb(4 18 32 / 72%);
-  stroke-width: 34;
-  stroke-linecap: round;
+  fill: rgb(3 14 27 / 92%);
+  stroke: none;
   opacity: var(--moon-shadow, .5);
 }
 
@@ -1067,6 +1079,7 @@ body {
   color: rgb(165 226 237 / 64%);
   white-space: nowrap;
   opacity: 0;
+  transform: translateY(-2px);
 }
 
 .flow-trace {
@@ -1108,9 +1121,9 @@ body {
 
 .neural-route__light {
   opacity: 0;
-  stroke: rgb(146 226 238 / 80%) !important;
-  stroke-width: 2.1 !important;
-  stroke-dasharray: 42 480;
+  stroke: rgb(164 239 249 / 92%) !important;
+  stroke-width: 2.4 !important;
+  stroke-dasharray: 58 464;
 }
 
 .neural-route-label {
@@ -1181,6 +1194,16 @@ body {
   100% { opacity: 1; transform: translateX(0) scale(1) rotateY(0); }
 }
 
+@keyframes hero-readout-exit {
+  0% { opacity: 1; }
+  62%, 100% { opacity: 0; }
+}
+
+@keyframes hero-readout-enter {
+  0%, 52% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 @keyframes system-arc-entry {
   from { stroke-dashoffset: 100; opacity: .08; }
   to { stroke-dashoffset: 0; opacity: 1; }
@@ -1197,8 +1220,8 @@ body {
 }
 
 @keyframes app-node-entry {
-  from { opacity: 0; transform: scale(.78); transform-origin: center; }
-  to { opacity: 1; transform: scale(1); transform-origin: center; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes materialize-ui {
@@ -1239,7 +1262,8 @@ body {
 
 @keyframes neural-light-pass {
   0% { opacity: 0; stroke-dashoffset: 92; }
-  20% { opacity: .8; }
+  18% { opacity: .92; }
+  72% { opacity: .86; }
   100% { opacity: 0; stroke-dashoffset: -360; }
 }
 
@@ -1302,8 +1326,8 @@ body {
 }
 
 @keyframes message-materialize {
-  from { opacity: 0; filter: blur(3px); transform: translateY(3px); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  from { opacity: 0; filter: blur(3px); transform: translateY(2px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(-2px); }
 }
 
 @keyframes message-dissolve {
