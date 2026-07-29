@@ -46,15 +46,17 @@
   const KNOWN_NEW_MOON_MS = Date.parse("2000-01-06T18:14:00Z");
   const TRANSITION_RENDER_DELAY_MS = 720;
   const TRANSITION_SETTLE_MS = 3700;
-  const SIGNAL_INTERVAL_MS = 12 * 60 * 1000;
-  const SIGNAL_DURATION_MS = 2000;
-  const NEURAL_INTERVAL_MS = 11 * 60 * 1000;
-  const NEURAL_DURATION_MS = 1800;
-  const MESSAGE_INTERVAL_MS = 7 * 60 * 1000;
-  const MESSAGE_MATERIALIZE_MS = 800;
-  const MESSAGE_DWELL_MS = 6000;
-  const MESSAGE_DISSOLVE_MS = 800;
-  const VALIDATION_MESSAGE_DWELL_MS = 4000;
+  const SIGNAL_INTERVAL_MS = 10 * 60 * 1000;
+  const SIGNAL_DURATION_MS = 2800;
+  const NEURAL_INTERVAL_MS = 8 * 60 * 1000;
+  const NEURAL_DURATION_MS = 2600;
+  const MESSAGE_INTERVAL_MS = 5 * 60 * 1000;
+  const MESSAGE_MATERIALIZE_MS = 700;
+  const MESSAGE_DWELL_MS = 8000;
+  const MESSAGE_DISSOLVE_MS = 900;
+  const VALIDATION_MESSAGE_MATERIALIZE_MS = 500;
+  const VALIDATION_MESSAGE_DWELL_MS = 6500;
+  const VALIDATION_MESSAGE_DISSOLVE_MS = 500;
   const VALIDATION_SUPPORT_OFFSET_MS = 5000;
   const WEATHER_CACHE_KEY = "lho.weather.snapshot.v1";
   const WEATHER_REFRESH_MS = 30 * 60 * 1000;
@@ -1331,12 +1333,16 @@
     const context = forcedContext || state.holoContextOverride || state.activeHeroId;
     elements.holoMessage.textContent = selectHoloMessage(context);
     elements.holoMessage.setAttribute("aria-hidden", "false");
-    const dwellMs = state.heroCadence === "validation" ?
-      VALIDATION_MESSAGE_DWELL_MS : MESSAGE_DWELL_MS;
+    const validationTiming = state.heroCadence === "validation";
+    const materializeMs = validationTiming ?
+      VALIDATION_MESSAGE_MATERIALIZE_MS : MESSAGE_MATERIALIZE_MS;
+    const dwellMs = validationTiming ? VALIDATION_MESSAGE_DWELL_MS : MESSAGE_DWELL_MS;
+    const dissolveMs = validationTiming ?
+      VALIDATION_MESSAGE_DISSOLVE_MS : MESSAGE_DISSOLVE_MS;
 
     if (state.effectiveReduced) {
       elements.observatory.classList.add("is-message-present");
-      state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, Math.min(3000, dwellMs)));
+      state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, dwellMs));
       return;
     }
 
@@ -1344,12 +1350,12 @@
     state.transitionTimerIds.push(window.setTimeout(() => {
       elements.observatory.classList.remove("is-message-materializing");
       elements.observatory.classList.add("is-message-present");
-    }, MESSAGE_MATERIALIZE_MS));
+    }, materializeMs));
     state.transitionTimerIds.push(window.setTimeout(() => {
       elements.observatory.classList.remove("is-message-present");
       elements.observatory.classList.add("is-message-dissolving");
-    }, MESSAGE_MATERIALIZE_MS + dwellMs));
-    state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, MESSAGE_MATERIALIZE_MS + dwellMs + MESSAGE_DISSOLVE_MS));
+    }, materializeMs + dwellMs));
+    state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, materializeMs + dwellMs + dissolveMs));
   }
 
   function runValidationSupportEvent() {
