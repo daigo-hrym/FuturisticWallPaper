@@ -68,6 +68,8 @@ The project owner approved a new visual phase after Integration Finish. Recompos
 
 This authorization permits bounded HTML/CSS scene-layer changes, CSS perspective, per-resolution positioning, existing-background overlays, and small static ambient structures. It does not authorize new data, a new Hero, provider integration, schedule/cadence changes, Safe Zone changes, continuous animation, Canvas/WebGL/video, dependencies, or replacement of runtime contracts. Non-active panels must stay `aria-hidden`, inert, pointer-disabled, and timer-free.
 
+The implementation is complete on the Scene Recomposition branch. Preserve its three-area layout and render-once ambient model through review. Any subsequent change that makes ambient panels readable, adds ambient timers, changes Safe Zones, or changes schedules requires explicit project-owner approval.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

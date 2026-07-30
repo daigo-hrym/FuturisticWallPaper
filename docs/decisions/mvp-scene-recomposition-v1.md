@@ -1,6 +1,6 @@
 # MVP Scene Recomposition v1
 
-**Status:** Project-owner approved / 2026-07-30  
+**Status:** Project-owner approved and implemented / 2026-07-30
 **Decision ID:** PO-MVP-11
 
 ## Decision
@@ -40,3 +40,9 @@ The active Hero remains the only readable Hero and Weather remains primary/defau
 - All three scene areas remain inside approved non-Safe-Zone space at both target resolutions.
 - Validation cadence, Reduced Motion, and direct lifecycle recovery remain intact.
 - The Lively ZIP contains only wallpaper runtime files with `LivelyInfo.json` and `index.html` at its root.
+
+## Implementation result
+
+The runtime retains the existing four-Hero registry and renders each module once after its approved source is loaded. CSS positions Weather/Astro in the World plane, System/App in the angled Operations plane, and Signal/Neural/Holo on the foreground projection. Only the active panel exposes readout text; ambient panels remain low-alpha, `aria-hidden`, inert, pointer-disabled, and timer-free.
+
+Five small static architecture elements and existing-layer pseudo-elements provide the stage arc, distant columns, floating silhouettes, and floor rings. They add no data and no animation. The existing 16:10/16:9 PNG pair, Safe Zones, runtime schedules, and lifecycle contracts remain unchanged.

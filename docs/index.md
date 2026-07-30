@@ -20,7 +20,7 @@
 16. [Local Provider Feasibility v1](local-provider-feasibility-v1.md) — Prototype contracts, performance, privacy, failure paths, and retained post-MVP direction. **Status:** Decision complete / 2026-07-28
 17. [Integration Finish Phase 9 Decision](decisions/mvp-extended-integration-finish-v1.md) — Approved hierarchy, timing, schedule, and implementation boundary. **Status:** Project-owner approved and implemented / 2026-07-29
 18. [MVP Integration Finish Audit v1](integration-finish-audit-v1.md) — Baseline/after visual audit, responsive measurements, support-event timing, and performance checkpoint. **Status:** Implementation evidence complete / 2026-07-29
-19. [MVP Scene Recomposition v1](decisions/mvp-scene-recomposition-v1.md) — Three-area 2.5D scene, ambient non-active instruments, and preserved runtime/Safe-Zone contracts. **Status:** Project-owner approved / 2026-07-30
+19. [MVP Scene Recomposition v1](decisions/mvp-scene-recomposition-v1.md) — Three-area 2.5D scene, ambient non-active instruments, and preserved runtime/Safe-Zone contracts. **Status:** Project-owner approved and implemented / 2026-07-30
 
 ## Historical v1 baseline
 

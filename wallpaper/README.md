@@ -106,6 +106,17 @@ The Phase 9 Visual Density Pass raises the static observatory density without ad
 - Header and footer gain short calibration ticks and eight low-priority pseudo-data labels. These labels are decorative/synthetic context, not telemetry, warnings, or additional factual values.
 - The pass is CSS-only. It adds no DOM/SVG element, timer, animation, source, persistence, or data contract.
 
+## Scene recomposition
+
+The scene is organized as a lightweight 2.5D observatory rather than a set of equal dashboard panels:
+
+- **World Observation** places Weather in the central midground and Astro on a slightly higher/deeper observation plane.
+- **Digital Operations** places System and App on a restrained, receding right-side plane.
+- **Information Flow** combines Signal, Neural, and Holo on a shallow lower foreground projection.
+- Static stage rings, distant columns, structural arcs, and small floating silhouettes establish foreground/midground/background separation without changing the background PNGs.
+
+The scheduled active Hero remains the only readable Hero. Other panels are rendered once as low-alpha ambient instruments, remain `aria-hidden` and inert, own no visual timer, and never become additional data surfaces. Weather remains primary/default. Safe Zones, schedules, Weather rotation, providers, fixtures, support cadence, lifecycle, Reduced Motion, and no-replay behavior are unchanged.
+
 Installed-Lively lifecycle, process performance, 60-minute memory observation, and soak tests remain `NOT RUN` until manually executed.
 
 ## Failure behavior
