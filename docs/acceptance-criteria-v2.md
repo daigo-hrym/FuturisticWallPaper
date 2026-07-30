@@ -6,12 +6,25 @@ This document extends v1 acceptance from Weather-only Core to Personal Observato
 
 ## Global
 
-- All eight lightweight components are identifiable and reviewable.
-- Weather is primary/default and exactly one Hero is readable.
+- All approved components and six Living Scene modules are identifiable and reviewable.
+- Weather is the primary/default Focus; all six modules retain readable compact state.
 - Safe Zones pass coordinate/DOM/SVG/screenshot-mask checks at 1920×1200 and 1920×1080.
 - No continuous render loop, repeating visual interval, infinite CSS animation, WebGL, video, external library, or unapproved dependency.
 - Hidden/pause/resume paths directly reconcile current semantic state without replay.
 - Reduced Motion directly settles within 500 ms.
+
+## Living Scene V2 preview
+
+- Six modules are simultaneously visible with compact readouts at both target resolutions.
+- Exactly one module is Focused; Focus changes do not hide, inert, or accessibility-hide other modules.
+- Normal Focus delay is 20–40 seconds and Normal micro-motion delay is 5–10 seconds.
+- Validation completes a six-module Focus cycle in 48 seconds and requests events every two seconds.
+- One finite event runs at a time; module/event history and cooldown prevent noisy repetition.
+- Hidden/pause clears Focus, micro-motion, and finite-event timers/classes. Resume schedules future events without replay.
+- Reduced Motion suppresses micro-motion while preserving six compact readouts.
+- Orbital/Terrain invalid fixtures show unavailable without fabrication.
+- Native tooltips are absent.
+- Preview and PR disclose `VISUAL PREVIEW — ASSET PENDING`.
 
 ## Phase 4
 

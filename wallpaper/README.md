@@ -163,3 +163,16 @@ If the System fixture cannot load or validate, the System shell remains visible,
 ## Remaining acceptance work
 
 Lively lifecycle checks, blank-wallpaper performance comparison, final Safe Zone evidence, 60-minute memory observation, and 12-hour soak remain required before MVP Baseline Freeze.
+# Living Scene V2 Preview
+
+> **VISUAL PREVIEW — ASSET PENDING**
+
+Six observation modules remain visible from startup: Weather Globe, Astro Clock, System Pulse, App Constellation, Orbital Traffic, and Holo Terrain. One is Focused while the others retain compact readable state.
+
+Normal changes Focus after a seeded 20–40 second delay and requests one finite micro-motion after a seeded 5–10 second delay. Validation uses eight-second Focus steps and two-second motion requests; the six-module Focus sequence completes in 48 seconds.
+
+In Lively Properties, select `Normal — Living Scene` or `Validation — Fast Living Scene`. Test-only queries include `?hero=orbital`, `?hero=terrain`, `?sceneMode=validation`, and `?sceneSeed=1234`. They are non-persistent.
+
+Reduced Motion keeps all compact information visible, suppresses micro-motion, and directly settles Focus. Pause/hidden clears Focus, motion, and finite-event timers; resume schedules only future activity.
+
+Weather and Moon retain code-native fallbacks. Orbital and Terrain use code-native fallback shells. Production transparent assets described in `docs/asset-requests/living-scene-v2-art-assets.md` are required before final visual completion.

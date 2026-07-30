@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "source": "fixture",
+  "generatedAt": "2026-07-30T00:00:00Z",
+  "profileInterval": "tokyo-local-hour",
+  "profiles": [
+    {
+      "profileKey": "relay",
+      "routeCount": 4,
+      "craftCount": 6,
+      "activeRoute": "ARC-04",
+      "status": "RELAY COHERENT"
+    },
+    {
+      "profileKey": "survey",
+      "routeCount": 5,
+      "craftCount": 7,
+      "activeRoute": "ARC-12",
+      "status": "SURVEY PATTERN"
+    },
+    {
+      "profileKey": "docking",
+      "routeCount": 3,
+      "craftCount": 5,
+      "activeRoute": "ARC-07",
+      "status": "DOCKING WINDOW"
+    }
+  ]
+}

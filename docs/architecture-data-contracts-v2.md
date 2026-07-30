@@ -8,6 +8,14 @@ This document extends `architecture-data-contracts-v1.md`. It does not break or 
 
 One authoritative scheduler resolves current Hero, Weather city, and event priority. Panels implement identity, activation render, direct reconciliation, suspension, and accessibility state. Panels do not own dispersed repeating timers.
 
+## Living Scene V2 architecture
+
+The former Hero resolver becomes a six-module Focus resolver. All modules render compact state at initialization. One Focus scheduler owns visual emphasis; one micro-motion scheduler owns bounded scene events. Modules do not own repeating visual timers.
+
+Orbital Snapshot v1 and Terrain Snapshot v1 are independent fixture boundaries. Both validate complete payloads before rendering, show explicit simulated disclosure, and preserve unavailable shells without fabricated values. They do not modify Weather, Astro, System, or App contracts.
+
+Production art slots are optional presentation inputs. Missing Weather/Moon/Orbital/Terrain art uses a code-native fallback and reports `ASSET PENDING`; it does not affect data validity.
+
 ## Astro view model
 
 ```json

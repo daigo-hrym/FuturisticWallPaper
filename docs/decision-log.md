@@ -1,5 +1,8 @@
 # Decision Log
 
+- **PO-LSV2-01 / 2026-07-30 / Approved:** Replace the single-readable-Hero schedule with Living Scene V2: six persistent compact modules, one Focus, bounded micro-motion, relaxed finite-motion resource policy, simulated Orbital/Terrain modules, and an explicit production-art asset gate. See [Living Scene V2 — Full Observatory](decisions/living-scene-v2-full-observatory.md).
+- **PO-LSV2-02 / 2026-07-30 / Implemented preview:** Six-module persistence, Focus/micro-motion orchestration, validated Orbital/Terrain fixtures, accessibility updates, and asset slots are implemented. Final art remains pending.
+
 | Date | ID | Decision | Status | Record |
 | --- | --- | --- | --- | --- |
 | 2026-07-24 | WD-MVP-01 | Controlled Phase 1 start before Design Freeze | Historical approved decision | [Record](decisions/mvp-phase-1-early-start-v1.md) |

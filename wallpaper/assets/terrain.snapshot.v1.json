@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "source": "fixture",
+  "generatedAt": "2026-07-30T00:00:00Z",
+  "profileInterval": "tokyo-local-hour",
+  "profiles": [
+    {
+      "profileKey": "garden",
+      "terrainZone": "VERDANT-03",
+      "energyRoute": "FLOW-A",
+      "beaconCount": 5,
+      "scanState": "CONTOUR STABLE"
+    },
+    {
+      "profileKey": "delta",
+      "terrainZone": "DELTA-08",
+      "energyRoute": "FLOW-C",
+      "beaconCount": 7,
+      "scanState": "CHANNEL MAPPED"
+    },
+    {
+      "profileKey": "mesa",
+      "terrainZone": "MESA-02",
+      "energyRoute": "FLOW-F",
+      "beaconCount": 4,
+      "scanState": "ELEVATION LOCK"
+    }
+  ]
+}

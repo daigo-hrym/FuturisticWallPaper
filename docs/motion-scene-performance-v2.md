@@ -2,6 +2,8 @@
 
 **Status:** Project-owner approved / 2026-07-25
 
+> **Living Scene V2 supersession (2026-07-30):** the 10-minute Hero display schedule and static-first single-readable-Hero rules below are historical runtime contracts. Normal now keeps six modules visible, changes Focus every 20–40 seconds, and requests one bounded micro-motion every 5–10 seconds. Validation uses eight-second Focus steps and two-second event requests. Continuous-animation prohibitions and lifecycle/no-replay rules remain authoritative.
+
 This document supersedes the single-Hero scene schedule in `motion-scene-performance-v1.md`. Its static-by-default, finite-motion, lifecycle, no-replay, and performance rules remain in force.
 
 ## Final lightweight MVP schedule

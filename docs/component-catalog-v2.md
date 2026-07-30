@@ -17,6 +17,10 @@ This document supersedes the MVP inclusion and Hero-count decisions in `componen
 
 Environmental Atmosphere remains the approved static background layer and is not a ninth MVP concept component.
 
+## Living Scene V2 supersession
+
+The project-owner-approved [Living Scene V2 decision](decisions/living-scene-v2-full-observatory.md) supersedes the single-readable-Hero and hidden non-active contracts above. Weather, Astro, System, and App now expose persistent compact readouts. Orbital Traffic and Holo Terrain are approved simulated modules. Neural, Signal, and Holo Message remain the Information Flow support system. Exactly one module is Focused, but no module is removed from the readable scene.
+
 ## Current Phase 4 subset
 
 Phase 4 implements C06 and only the two-panel resolver foundation needed for C08. It does not implement System Pulse, App Constellation, Neural Stream, or the complete Carousel.
