@@ -1598,7 +1598,9 @@
     state.activeCityId = slot.cityId;
     state.heroSlot = heroSlot.absoluteSlot;
     renderCity(slot.cityId);
-    applyHeroState(heroSlot.heroId);
+    const sceneNow = new Date(nowMs);
+    heroRegistry.forEach((entry) => entry.render(sceneNow));
+    applyHeroState(heroSlot.heroId, false);
     scheduleRotation(slot.nextAt);
     scheduleHero(heroSlot.nextAt);
     scheduleAmbientEvents();
