@@ -22,6 +22,9 @@
 18. [MVP Integration Finish Audit v1](integration-finish-audit-v1.md) — Baseline/after visual audit, responsive measurements, support-event timing, and performance checkpoint. **Status:** Implementation evidence complete / 2026-07-29
 19. [MVP Scene Recomposition v1](decisions/mvp-scene-recomposition-v1.md) — Three-area 2.5D scene, ambient non-active instruments, and preserved runtime/Safe-Zone contracts. **Status:** Project-owner approved and implemented / 2026-07-30
 
+20. [Living Scene V2 — Full Observatory](decisions/living-scene-v2-full-observatory.md) — Persistent six-module scene, Focus and micro-motion orchestration, simulated Orbital/Terrain modules, and asset gate. **Status:** Project-owner approved / 2026-07-30
+21. [Living Scene V2 Art Asset Request](asset-requests/living-scene-v2-art-assets.md) — Production-art requirements and fallback behavior. **Status:** Asset handoff pending
+
 ## Historical v1 baseline
 
 1. [Concept Document v1](concept-document-v1.md) — Project concept, design intent, and former narrow MVP scope. **Status:** Historical approved Wave 1 baseline; MVP boundary partially superseded by v2

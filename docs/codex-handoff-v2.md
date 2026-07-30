@@ -16,6 +16,12 @@ Implement Extended Phases 4–8, conduct Provider feasibility, perform one Integ
 
 Repository-wide implementation rules are in `/AGENTS.md`.
 
+## Living Scene V2 boundary
+
+The project owner explicitly superseded the former single-readable-Hero/static-first schedule. Implement six persistent compact modules, one Focus state, a seeded bounded micro-motion orchestrator, Orbital/Terrain fixture seams, and the production-art asset gate. Preserve Safe Zones, providers, cache, Weather rotation, Astro calculation, existing fixture truthfulness, lifecycle, and no-replay.
+
+Do not treat fallback Globe, Moon, Orbital, or Terrain shells as final art. Package and PR must state `VISUAL PREVIEW — ASSET PENDING`. Do not add continuous animation, render loops, Canvas/WebGL/video, dependencies, or unapproved data.
+
 ## Phase 5 implementation boundary
 
 Implement only the fixture System Pulse, three-Hero resolver, semantic field state, test-only query override, validation evidence, and package. Phase 5 introduced the `Hero cadence` Lively property; its former 1-minute Validation behavior is superseded by the Phase 6 boundary below. Do not add real system telemetry, App Constellation, Neural Stream, full Carousel, provider processes, other Lively properties, or new dependencies. Preserve the Weather, Astro, Safe Zone, provider/cache, lifecycle, and finite-motion contracts.
