@@ -70,6 +70,20 @@ This authorization permits bounded HTML/CSS scene-layer changes, CSS perspective
 
 The implementation is complete on the Scene Recomposition branch. Preserve its three-area layout and render-once ambient model through review. Any subsequent change that makes ambient panels readable, adds ambient timers, changes Safe Zones, or changes schedules requires explicit project-owner approval.
 
+## Static Observatory Environment boundary
+
+The project owner approved a substantial static scene rebuild using `docs/references/lho-depth-floating-observatory-mock-v1.png` as the composition source of truth. The mock itself must not be shipped as a background. Build separate lightweight 16:10 and 16:9 Far Field, Midground, and Foreground assets without baked UI or readable data.
+
+The finished composition must visibly contain a large central Weather projection stage, suspended upper Astro instrument, differently angled System and App instruments on right-side platforms, a broad foreground Information Flow console, distant architecture/city/floating terrain, and restrained cyan/violet/amber spatial light. Preserve the approved left and taskbar Safe Zones.
+
+Exactly one Hero remains readable. Ambient modules may be clearly present but must have no readout, timers, animation, pointer handling, or accessibility exposure. Preserve every provider, fixture, cadence, lifecycle, Reduced Motion, no-replay, and event-arbitration contract. Do not introduce continuous motion, runtime dependencies, or heavy rendering.
+
+The implementation is complete on `feature/mvp-static-observatory-environment-v1`. It uses six static SVG assets and three fixed scene layers. Preserve the rebuilt depth composition through Lively review: do not flatten the modules back into equal panels, reduce the foreground console to a footer, or restore the previous PNG as the displayed scene without project-owner direction.
+
+The approved Scene Art Integration supersedes the displayed six-SVG composition. Five owner-supplied sources remain in `docs/parts/`, and runtime derivatives are in `wallpaper/assets/scene-art/`. Do not regenerate or replace them. The SVG assets remain historical but must not be loaded alongside the raster scene. Preserve the split foreground-console contract: base projection behind runtime modules, front lip ahead, and Information Flow above both.
+
+The approved direction refinement preserves those five parts and aligns runtime projections to them. Preserve the per-Hero ambient hierarchy (Weather 22%, Astro 29%, System 38%, App 40%), pointer-disabled non-interactive Heroes, accessible SVG descriptions without native `<title>` tooltips, reduced pseudo-data, and the foreground console projection contrast. Do not reintroduce equal ambient opacity or decorative label density.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

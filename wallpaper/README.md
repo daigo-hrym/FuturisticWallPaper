@@ -119,6 +119,43 @@ The scheduled active Hero remains the only readable Hero. Other panels are rende
 
 Installed-Lively lifecycle, process performance, 60-minute memory observation, and soak tests remain `NOT RUN` until manually executed.
 
+## Static observatory environment
+
+The Scene Recomposition layout is presented inside a rebuilt three-layer environment:
+
+- Separate 16:10 and 16:9 **Far Field** SVGs provide the dark observatory dome, ceiling arcs, distant city, columns, stars, and restrained floating terrain.
+- Separate **Midground** SVGs provide the large Weather projection pedestal, suspended Astro support, connecting walkway, and differently elevated System/App platforms.
+- Separate **Foreground** SVGs provide the broad perspective Information Flow console and its static cyan/violet/amber projection paths.
+
+The SVG assets are local, static, text-free, and contain no animation or external references. The previous approved background PNGs remain packaged history but are no longer displayed by this scene.
+
+Weather remains the largest, primary instrument. Astro is suspended above and behind it; System and App occupy separate angled right-side planes; Signal, Neural, and Holo share the foreground console. A non-active module remains recognizable as an ambient instrument but its readout is hidden, it is `aria-hidden`, inert, pointer-disabled, animation-free, and timer-free.
+
+The left 17.8% remains a dark Desktop Icon Safe Zone. Foreground geometry ends above the approved Taskbar Safe Zone. The 16:9 media contract selects its own three assets and adjusts vertical placement rather than uniformly scaling the 16:10 scene.
+
+### Scene Art Integration
+
+The displayed environment now uses the five project-owner supplied raster parts copied into `assets/scene-art/`:
+
+- `background.png` supplies the full observatory/city scene.
+- `ambient-floating-worlds.png` connects the far scene to the runtime instruments.
+- `midground-structures.png` supplies the upper Astro support, central projection stage, and right-side instrument platforms.
+- `atmosphere-light-overlay.png` supplies a restrained masked light/fog layer. Its runtime derivative removes only the source filename strip; the source art is retained unchanged in repository documentation.
+- `foreground-console.png` is rendered twice from the same asset: a base plane below Hero content and a clipped front lip above it. Signal, Neural, and Holo remain above the projection plane.
+
+The previous `assets/environment/` SVG files remain retained but are not referenced by runtime CSS or included in the Scene Art package. At 16:9, art positions, foreground depth, Hero height, and Information Flow height are adjusted independently rather than uniformly scaled. No runtime timer, animation, source, schedule, fixture, or provider behavior was added or changed.
+
+#### Direction refinement
+
+- Weather is slightly smaller/lower with richer static surface depth and a stage contact glow; its ambient state is 22%.
+- Astro is larger and centered in the upper support with a static light column; its ambient state is 29%.
+- System and App use separate foreground projection positions and local radial contrast rather than rectangular dashboard plates; their ambient states are 38% and 40%.
+- Signal/Neural base paths remain static but visible on the console, and Holo uses a local dark gradient for legibility.
+- Decorative Hero pseudo-labels and the redundant Rail trace label are removed.
+- Runtime Hero SVGs use `aria-label` and descriptions without SVG `<title>` elements. Hero surfaces are non-interactive and pointer-disabled, so installed Lively does not show native hover tooltips.
+
+The 16:9 contract independently lowers/compresses the projections to avoid Header, Rail, and Taskbar conflicts. Scene Art files, schedules, support-event timing, lifecycle, data, and Safe Zones remain unchanged.
+
 ## Failure behavior
 
 If the System fixture cannot load or validate, the System shell remains visible, no percentage values are fabricated, and `SYSTEM SNAPSHOT UNAVAILABLE` is shown. If the App fixture cannot load or validate, the App shell remains visible, no nodes or edges are fabricated, and `APP FIELD UNAVAILABLE` is shown. Other Heroes continue to operate.
