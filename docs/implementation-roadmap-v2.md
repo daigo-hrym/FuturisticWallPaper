@@ -22,7 +22,7 @@ This roadmap supersedes the v1 sequence that closed MVP after Weather-only imple
 
 Performance checks occur after each Hero, after Carousel completion, and during Acceptance. Lively checks occur at every implementation phase and final Acceptance.
 
-**Current phase:** Static Observatory Environment Build and Scene Art Integration implemented; proceed to project-owner/Lively visual review, then Extended 10 Acceptance. These changes replaced the scene presentation, not its data or scheduling contracts. Extended 8.5 remains complete: System and App remain fixture-based, and no Local Provider Integration Phase is scheduled before MVP Baseline Freeze.
+**Current phase:** Static Observatory Environment Build, Scene Art Integration, and Scene Art Direction Refinement implemented; proceed to project-owner/Lively visual review, then Extended 10 Acceptance. These changes replaced and aligned the scene presentation, not its data or scheduling contracts. Extended 8.5 remains complete: System and App remain fixture-based, and no Local Provider Integration Phase is scheduled before MVP Baseline Freeze.
 
 Phase 9 independently assessed Normal event cadence, Neural/Signal finite duration, Holo dwell, and opacity/brightness/readability. The project owner approved the Recommended profile: 5/8/10-minute Holo/Neural/Signal cadence, 2.6/2.8-second Neural/Signal motion, and 0.7/8.0/0.9-second Normal Holo timing.
 

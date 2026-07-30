@@ -43,3 +43,16 @@ The project owner supplied five completed Scene Art Parts under `docs/parts/`. T
 Runtime derivatives live under `wallpaper/assets/scene-art/`. Background, ambient worlds, midground structures, and foreground console retain the supplied pixels. The atmosphere source contained a filename label in its disposable bottom margin; only its runtime derivative clears that bottom region to transparency. The source remains unchanged.
 
 The z-order is Background, Ambient Floating Worlds, Midground Structures, runtime Heroes, Atmosphere, split Foreground Console base/front lip, Information Flow runtime, then Header/Support Rail. The split console keeps its projection surface behind Hero content while its front lip remains physically forward. All scheduling, data, lifecycle, accessibility, Safe Zone, and finite-event contracts remain unchanged.
+
+## Approved Scene Art direction refinement
+
+The installed scene keeps the same five art parts while refining runtime projection alignment and hierarchy:
+
+- Weather is reduced and lowered onto the central stage; its ambient state is approximately 22%.
+- Astro is enlarged and centered inside the upper support, with approximately 29% ambient presence.
+- System and App move onto separate right-side projection faces, avoid the Support Rail, and use approximately 38% and 40% ambient presence.
+- Signal and Neural base routes gain restrained static visibility on the foreground console while Holo receives a local contrast plate.
+- Four per-Hero pseudo-data labels and one Rail trace label are removed.
+- SVG `<title>` nodes are replaced with `aria-label`/`aria-describedby`, and non-interactive Hero surfaces do not accept pointer events, preventing native hover tooltips.
+
+No Scene Art pixels, runtime data, cadence, timer, lifecycle, Safe Zone, or finite-event duration changed.

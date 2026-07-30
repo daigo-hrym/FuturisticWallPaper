@@ -145,6 +145,17 @@ The displayed environment now uses the five project-owner supplied raster parts 
 
 The previous `assets/environment/` SVG files remain retained but are not referenced by runtime CSS or included in the Scene Art package. At 16:9, art positions, foreground depth, Hero height, and Information Flow height are adjusted independently rather than uniformly scaled. No runtime timer, animation, source, schedule, fixture, or provider behavior was added or changed.
 
+#### Direction refinement
+
+- Weather is slightly smaller/lower with richer static surface depth and a stage contact glow; its ambient state is 22%.
+- Astro is larger and centered in the upper support with a static light column; its ambient state is 29%.
+- System and App use separate foreground projection positions and local radial contrast rather than rectangular dashboard plates; their ambient states are 38% and 40%.
+- Signal/Neural base paths remain static but visible on the console, and Holo uses a local dark gradient for legibility.
+- Decorative Hero pseudo-labels and the redundant Rail trace label are removed.
+- Runtime Hero SVGs use `aria-label` and descriptions without SVG `<title>` elements. Hero surfaces are non-interactive and pointer-disabled, so installed Lively does not show native hover tooltips.
+
+The 16:9 contract independently lowers/compresses the projections to avoid Header, Rail, and Taskbar conflicts. Scene Art files, schedules, support-event timing, lifecycle, data, and Safe Zones remain unchanged.
+
 ## Failure behavior
 
 If the System fixture cannot load or validate, the System shell remains visible, no percentage values are fabricated, and `SYSTEM SNAPSHOT UNAVAILABLE` is shown. If the App fixture cannot load or validate, the App shell remains visible, no nodes or edges are fabricated, and `APP FIELD UNAVAILABLE` is shown. Other Heroes continue to operate.
