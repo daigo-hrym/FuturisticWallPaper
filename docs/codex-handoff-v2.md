@@ -78,6 +78,8 @@ The finished composition must visibly contain a large central Weather projection
 
 Exactly one Hero remains readable. Ambient modules may be clearly present but must have no readout, timers, animation, pointer handling, or accessibility exposure. Preserve every provider, fixture, cadence, lifecycle, Reduced Motion, no-replay, and event-arbitration contract. Do not introduce continuous motion, runtime dependencies, or heavy rendering.
 
+The implementation is complete on `feature/mvp-static-observatory-environment-v1`. It uses six static SVG assets and three fixed scene layers. Preserve the rebuilt depth composition through Lively review: do not flatten the modules back into equal panels, reduce the foreground console to a footer, or restore the previous PNG as the displayed scene without project-owner direction.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

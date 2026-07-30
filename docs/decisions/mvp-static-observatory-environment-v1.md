@@ -1,6 +1,6 @@
 # MVP Static Observatory Environment Build v1
 
-**Status:** Project-owner approved / 2026-07-30  
+**Status:** Project-owner approved and implemented / 2026-07-30
 **Decision ID:** PO-MVP-12
 
 ## Decision
@@ -30,3 +30,8 @@ No continuous animation, `requestAnimationFrame`, `setInterval`, Canvas, WebGL, 
 
 The result must read immediately as a rebuilt three-layer observatory: a large central projection stage, an upper suspended Astro instrument, angled System/App instruments at different right-side depths, a foreground console, and visible distant architecture. Cyan/blue remains dominant with restrained violet and amber accents. The left icon region remains dark and functional.
 
+## Implementation record
+
+Implemented as six local static SVG assets under `wallpaper/assets/environment/`, with independent 16:10 and 16:9 Far, Mid, and Foreground compositions. Three fixed HTML scene layers select these assets through CSS. The previous background PNG files remain retained but are not displayed.
+
+The existing four panels were repositioned without changing their data or lifecycle logic. Weather uses the largest central stage; Astro occupies the suspended upper instrument; System and App occupy separate angled right planes; Signal, Neural, and Holo share the foreground console. Browser initialization and direct Hero views passed at 1920×1200 and 1920×1080.
