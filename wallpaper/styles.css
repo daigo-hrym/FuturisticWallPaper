@@ -2084,3 +2084,351 @@ body {
     height: 12.4%;
   }
 }
+
+/* Static Observatory Environment: dedicated far, mid, and foreground planes. */
+.observatory {
+  --environment-far: url("./assets/environment/observatory-far-field-16x10.svg");
+  --environment-mid: url("./assets/environment/observatory-mid-stage-16x10.svg");
+  --environment-foreground: url("./assets/environment/observatory-foreground-16x10.svg");
+  background:
+    radial-gradient(ellipse at 52% 53%, rgb(24 81 116 / 12%), transparent 43%),
+    linear-gradient(118deg, #01040a 0 18%, #030a16 41%, #09091b 74%, #050713);
+}
+
+.observatory::before {
+  z-index: 8;
+  background:
+    linear-gradient(90deg, rgb(1 4 10 / 73%) 0 17.8%, transparent 24%),
+    radial-gradient(ellipse at 83% 46%, rgb(20 8 42 / 14%), transparent 34%),
+    linear-gradient(180deg, rgb(1 5 12 / 18%), transparent 31%, transparent 74%, rgb(1 4 9 / 50%));
+}
+
+.observatory::after {
+  display: none;
+}
+
+.ambient-field {
+  z-index: 4;
+  opacity: .42;
+}
+
+.environment-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.environment-layer--far {
+  z-index: 2;
+  background-image: var(--environment-far);
+}
+
+.environment-layer--mid {
+  z-index: 12;
+  background-image: var(--environment-mid);
+}
+
+.environment-layer--foreground {
+  z-index: 32;
+  background-image: var(--environment-foreground);
+}
+
+.icon-calm-zone {
+  z-index: 40;
+  width: 17.8%;
+  background: linear-gradient(90deg, rgb(1 4 10 / 78%), rgb(1 5 12 / 54%) 72%, transparent);
+}
+
+.taskbar-calm-zone {
+  z-index: 48;
+}
+
+.top-status {
+  z-index: 52;
+}
+
+.scene-architecture {
+  display: none;
+}
+
+.hero {
+  z-index: 25;
+  top: 7.4%;
+  left: 18%;
+  width: 80%;
+  height: 72.8%;
+  perspective: 1380px;
+}
+
+.hero::before,
+.hero::after {
+  display: none;
+}
+
+.scene-zone-label {
+  z-index: 12;
+  color: rgb(146 224 238 / 45%);
+  text-shadow: 0 0 8px rgb(57 196 224 / 20%);
+}
+
+.scene-zone-label--world {
+  left: 13%;
+  top: 15%;
+}
+
+.scene-zone-label--operations {
+  right: 3%;
+  top: 8%;
+  color: rgb(178 148 236 / 47%);
+}
+
+.hero-panel {
+  opacity: .38;
+  filter: saturate(.72) brightness(.75);
+  transition:
+    opacity 620ms ease,
+    filter 620ms ease;
+}
+
+.hero-panel.is-active,
+.hero-panel.is-hero-entering,
+.hero-panel.is-hero-exiting {
+  filter: none;
+}
+
+.hero-panel.is-active {
+  opacity: 1;
+}
+
+.hero-panel--weather {
+  left: 13%;
+  top: 18%;
+  width: 56%;
+  height: 76%;
+  opacity: .44;
+}
+
+.hero-panel--weather.is-active,
+.hero-panel--weather.is-hero-entering,
+.hero-panel--weather.is-hero-exiting {
+  left: 8%;
+  top: 13%;
+  width: 62%;
+  height: 82%;
+}
+
+.globe-stage {
+  transform: translate(-1%, 1%);
+}
+
+.weather-globe {
+  width: min(38vw, 58vh);
+  filter: drop-shadow(0 10px 24px rgb(38 182 217 / 16%));
+}
+
+.hero-panel--astro {
+  left: 28%;
+  top: -1%;
+  width: 31%;
+  height: 42%;
+  opacity: .43;
+  transform: perspective(950px) translateZ(-18px) rotateX(-3deg);
+}
+
+.hero-panel--astro.is-active,
+.hero-panel--astro.is-hero-entering,
+.hero-panel--astro.is-hero-exiting {
+  left: 17%;
+  top: 0;
+  width: 46%;
+  height: 57%;
+}
+
+.astro-dial {
+  width: min(69%, 39vh);
+  filter: drop-shadow(0 0 20px rgb(137 104 219 / 18%));
+}
+
+.hero-panel--system {
+  --scene-panel-angle: -10deg;
+  left: 67%;
+  top: 8%;
+  width: 27%;
+  height: 35%;
+  opacity: .46;
+  transform: perspective(920px) rotateY(-10deg) rotateX(3deg);
+  transform-origin: right center;
+}
+
+.hero-panel--system.is-active,
+.hero-panel--system.is-hero-entering,
+.hero-panel--system.is-hero-exiting {
+  left: 53%;
+  top: 3%;
+  width: 41%;
+  height: 52%;
+}
+
+.system-core {
+  filter: drop-shadow(0 0 17px rgb(240 183 98 / 9%));
+}
+
+.hero-panel--app {
+  --scene-panel-angle: -5deg;
+  left: 65%;
+  top: 44%;
+  width: 29%;
+  height: 39%;
+  opacity: .48;
+  transform: perspective(980px) rotateY(-5deg) rotateX(1.5deg) rotateZ(-.35deg);
+  transform-origin: right center;
+}
+
+.hero-panel--app.is-active,
+.hero-panel--app.is-hero-entering,
+.hero-panel--app.is-hero-exiting {
+  left: 50%;
+  top: 35%;
+  width: 44%;
+  height: 54%;
+}
+
+.app-field {
+  filter: drop-shadow(0 0 15px rgb(131 104 215 / 12%));
+}
+
+.hero-panel--weather:not(.is-active):not(.is-hero-entering):not(.is-hero-exiting) .weather-globe {
+  opacity: .72;
+}
+
+.hero-panel--astro:not(.is-active):not(.is-hero-entering):not(.is-hero-exiting) .astro-dial,
+.hero-panel--system:not(.is-active):not(.is-hero-entering):not(.is-hero-exiting) .system-core,
+.hero-panel--app:not(.is-active):not(.is-hero-entering):not(.is-hero-exiting) .app-field {
+  opacity: .88;
+}
+
+.support-rail {
+  z-index: 38;
+  top: 16%;
+  left: 89%;
+  width: 8.3%;
+  height: 53%;
+  opacity: .76;
+  transform: perspective(850px) rotateY(-8deg);
+}
+
+.support-rail > .city-index-module,
+.support-rail > .snapshot-module {
+  opacity: .5;
+  background: linear-gradient(105deg, rgb(7 23 39 / 62%), rgb(16 17 42 / 26%));
+  border-color: rgb(92 199 221 / 15%);
+}
+
+.observatory[data-active-hero="weather"] .support-rail > .city-index-module,
+.observatory[data-active-hero="weather"] .support-rail > .snapshot-module {
+  opacity: .66;
+}
+
+.information-flow {
+  z-index: 36;
+  top: 76%;
+  left: 20%;
+  right: 2.5%;
+  height: 15.5%;
+  padding: 1.4% 1.5% .8%;
+  border: 1px solid rgb(88 211 234 / 24%);
+  border-bottom-color: rgb(150 116 224 / 22%);
+  background:
+    linear-gradient(90deg, rgb(5 22 36 / 66%), rgb(8 38 55 / 38%) 46%, rgb(31 19 57 / 38%)),
+    repeating-linear-gradient(90deg, transparent 0 7.8%, rgb(92 212 233 / 5%) 8% 8.2%, transparent 8.4% 16%);
+  box-shadow:
+    inset 0 1px rgb(132 233 248 / 8%),
+    0 -12px 40px rgb(43 174 207 / 7%);
+  clip-path: polygon(2.8% 0, 96.8% 0, 100% 100%, 0 100%);
+  transform: perspective(820px) rotateX(11deg);
+  transform-origin: bottom;
+}
+
+.signal-module {
+  left: 2%;
+  top: 15%;
+  width: 24%;
+  height: 70%;
+  opacity: .82;
+  background: linear-gradient(110deg, rgb(7 27 43 / 68%), rgb(19 19 49 / 28%) 82%, transparent);
+  border-color: rgb(88 211 234 / 17%);
+}
+
+.flow-trace {
+  left: 34%;
+  top: 14%;
+  width: 62%;
+  height: 72%;
+  opacity: .78;
+}
+
+.information-flow p {
+  left: 30%;
+  top: 36%;
+}
+
+#field-label {
+  top: -19px;
+}
+
+@media (min-aspect-ratio: 17/10) {
+  .observatory {
+    --environment-far: url("./assets/environment/observatory-far-field-16x9.svg");
+    --environment-mid: url("./assets/environment/observatory-mid-stage-16x9.svg");
+    --environment-foreground: url("./assets/environment/observatory-foreground-16x9.svg");
+  }
+
+  .hero {
+    top: 7.6%;
+    height: 70.5%;
+  }
+
+  .hero-panel--weather {
+    top: 18%;
+    height: 75%;
+  }
+
+  .hero-panel--weather.is-active,
+  .hero-panel--weather.is-hero-entering,
+  .hero-panel--weather.is-hero-exiting {
+    top: 13%;
+    height: 80%;
+  }
+
+  .weather-globe {
+    width: min(36vw, 57vh);
+  }
+
+  .hero-panel--astro {
+    top: -2%;
+    height: 41%;
+  }
+
+  .hero-panel--system {
+    top: 7%;
+    height: 35%;
+  }
+
+  .hero-panel--app {
+    top: 43%;
+    height: 39%;
+  }
+
+  .support-rail {
+    top: 15%;
+    height: 54%;
+  }
+
+  .information-flow {
+    top: 73.5%;
+    height: 14.5%;
+  }
+}

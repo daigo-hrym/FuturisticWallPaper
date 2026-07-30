@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#01050d"/><stop offset=".48" stop-color="#071329"/><stop offset="1" stop-color="#120d28"/></linearGradient>
+    <radialGradient id="dome"><stop stop-color="#184a70" stop-opacity=".27"/><stop offset=".5" stop-color="#101b3b" stop-opacity=".08"/><stop offset="1" stop-color="#02050c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="city" x2="0" y2="1"><stop stop-color="#183a55"/><stop offset="1" stop-color="#030912"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/><rect width="350" height="1080" fill="#01040b" fill-opacity=".73"/>
+  <ellipse cx="1120" cy="390" rx="870" ry="450" fill="url(#dome)"/>
+  <g fill="none" stroke="#70dff3" stroke-opacity=".12"><path d="M260 510Q985-300 1850 350" stroke-width="5"/><path d="M350 560Q1020-160 1810 400" stroke-width="2"/><path d="M420 95L770 690M1770 75l-340 620" stroke-opacity=".07"/></g>
+  <g stroke="#9e7fe1" stroke-opacity=".15" fill="none"><path d="M1080 0q400 280 660 650" stroke-width="3"/><path d="M1300 0q250 260 400 610"/></g>
+  <g fill="url(#city)" stroke="#65cce3" stroke-opacity=".09"><path d="M350 670v-72h32v-50h30v122h24V520h44v150h28V570h35v100h31V490h51v180h29V555h39v115h25V515h58v155h36V586h46v84h31V535h32v135z"/><path d="M1330 670v-82h40v-70h45v152h34V558h54v112h24V490h44v180h30V540h66v130h29v-64h47v64h34V510h51v160z"/></g>
+  <g fill="#91eaff"><circle cx="425" cy="578" r="2"/><circle cx="594" cy="548" r="2"/><circle cx="1386" cy="568" r="2"/><circle cx="1570" cy="522" r="2"/></g><g fill="#ffc76d"><circle cx="470" cy="610" r="2"/><circle cx="1452" cy="615" r="2"/><circle cx="1698" cy="606" r="2"/></g>
+  <g fill="#07101d" stroke="#8b74d2" stroke-opacity=".25"><path d="M1510 365l150-26 102 39-55 34-36 66-39-51-89-14z"/><path d="M430 345l93-20 70 27-34 24-25 46-27-37-62-11z" opacity=".65"/></g>
+  <g stroke="#67d7ef" stroke-opacity=".1"><path d="M370 675h1450"/><path d="M1150 170v500M1780 250v420M520 245v425"/></g>
+  <g fill="#a9efff" fill-opacity=".65"><circle cx="500" cy="150" r="1.5"/><circle cx="710" cy="250" r="1"/><circle cx="930" cy="90" r="1.5"/><circle cx="1180" cy="210" r="1"/><circle cx="1460" cy="120" r="1.5"/><circle cx="1710" cy="220" r="1"/></g>
+</svg>

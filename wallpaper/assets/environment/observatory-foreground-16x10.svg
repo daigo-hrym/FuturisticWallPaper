@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200">
+  <defs><linearGradient id="deck" x2="1"><stop stop-color="#071321" stop-opacity=".8"/><stop offset=".55" stop-color="#09283c" stop-opacity=".58"/><stop offset="1" stop-color="#201636" stop-opacity=".6"/></linearGradient></defs>
+  <path d="M335 900L1718 820 1915 1088 430 1098z" fill="url(#deck)" stroke="#5bdaf2" stroke-opacity=".28" stroke-width="3"/>
+  <g fill="none" stroke="#5dd9ee" stroke-opacity=".11"><path d="M420 914l1250-70M450 955l1265-72M480 1000l1270-73M510 1047l1272-71"/><path d="M520 890l85 200M720 880l62 205M930 868l38 214M1150 856l14 220M1380 844l-14 226M1600 832l-44 233"/></g>
+  <path d="M520 1010c170-120 290 65 430-35s270-68 382 2 202-55 350-78" fill="none" stroke="#8b71d6" stroke-opacity=".31" stroke-width="4"/>
+  <path d="M505 958c130-43 220 28 336-6s240-41 358 10 260-13 440-34" fill="none" stroke="#5ce8fb" stroke-opacity=".22" stroke-width="3"/>
+  <g fill="#ffc878" fill-opacity=".55"><circle cx="682" cy="951" r="4"/><circle cx="1188" cy="960" r="4"/><circle cx="1530" cy="924" r="4"/></g>
+  <g fill="#08111d" stroke="#67dbef" stroke-opacity=".25"><path d="M250 1000l165-48 75 129-177 27z"/><path d="M1710 915l155-28 48 150-146 24z"/></g>
+</svg>
