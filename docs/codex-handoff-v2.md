@@ -70,6 +70,14 @@ This authorization permits bounded HTML/CSS scene-layer changes, CSS perspective
 
 The implementation is complete on the Scene Recomposition branch. Preserve its three-area layout and render-once ambient model through review. Any subsequent change that makes ambient panels readable, adds ambient timers, changes Safe Zones, or changes schedules requires explicit project-owner approval.
 
+## Static Observatory Environment boundary
+
+The project owner approved a substantial static scene rebuild using `docs/references/lho-depth-floating-observatory-mock-v1.png` as the composition source of truth. The mock itself must not be shipped as a background. Build separate lightweight 16:10 and 16:9 Far Field, Midground, and Foreground assets without baked UI or readable data.
+
+The finished composition must visibly contain a large central Weather projection stage, suspended upper Astro instrument, differently angled System and App instruments on right-side platforms, a broad foreground Information Flow console, distant architecture/city/floating terrain, and restrained cyan/violet/amber spatial light. Preserve the approved left and taskbar Safe Zones.
+
+Exactly one Hero remains readable. Ambient modules may be clearly present but must have no readout, timers, animation, pointer handling, or accessibility exposure. Preserve every provider, fixture, cadence, lifecycle, Reduced Motion, no-replay, and event-arbitration contract. Do not introduce continuous motion, runtime dependencies, or heavy rendering.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

@@ -16,12 +16,13 @@ This roadmap supersedes the v1 sequence that closed MVP after Weather-only imple
 | Extended 8.5 | Local Provider feasibility | Completed: one-shot PowerShell System/App prototypes, atomic validation, performance/privacy evidence, and owner decision to retain both fixtures for MVP |
 | Extended 9 | One Integration Finish | Implemented: visual balance, density, spacing, background fit, responsive fit, and approved support-event cadence/motion/dwell/readability profile; no features |
 | Scene Recomposition | Reframe the completed MVP as a 2.5D Personal Observatory | Implemented: three spatial areas, ambient non-active instruments, foreground/midground/background separation, unchanged runtime contracts |
+| Static Observatory Environment | Rebuild the spatial presentation against the approved depth mock | In progress: dedicated 16:10/16:9 Far/Mid/Foreground assets, large projection stage, suspended/angled ambient modules, and foreground Information Flow console |
 | Extended 10 | Acceptance | Lively, two resolutions, lifecycle, failure paths, 60-minute memory, 12-hour soak, idle/event performance |
 | Baseline Freeze | Establish final MVP reference | Commit, ZIP/SHA, evidence, screenshots, constraints, tag |
 
 Performance checks occur after each Hero, after Carousel completion, and during Acceptance. Lively checks occur at every implementation phase and final Acceptance.
 
-**Current phase:** Scene Recomposition implementation complete; proceed to project-owner/Lively review, then Extended 10 Acceptance. Extended 8.5 feasibility and its adoption decision remain complete: System and App remain fixture-based, and no Local Provider Integration Phase is scheduled before MVP Baseline Freeze.
+**Current phase:** Static Observatory Environment Build in progress from the Scene Recomposition baseline. This phase replaces the scene presentation, not its data or scheduling contracts. Extended 10 Acceptance follows project-owner/Lively visual review. Extended 8.5 remains complete: System and App remain fixture-based, and no Local Provider Integration Phase is scheduled before MVP Baseline Freeze.
 
 Phase 9 independently assessed Normal event cadence, Neural/Signal finite duration, Holo dwell, and opacity/brightness/readability. The project owner approved the Recommended profile: 5/8/10-minute Holo/Neural/Signal cadence, 2.6/2.8-second Neural/Signal motion, and 0.7/8.0/0.9-second Normal Holo timing.
 
