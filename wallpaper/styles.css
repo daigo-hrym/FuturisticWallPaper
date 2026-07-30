@@ -2133,7 +2133,9 @@ body {
   background-image: url("./assets/scene-art/midground-structures.png");
   background-size: cover;
   background-position: 52% 49%;
-  opacity: .82;
+  opacity: .79;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 69%, rgb(0 0 0 / 78%) 78% 100%);
+  mask-image: linear-gradient(90deg, #000 0 69%, rgb(0 0 0 / 78%) 78% 100%);
 }
 
 .scene-art--atmosphere {
@@ -2213,7 +2215,7 @@ body {
 }
 
 .hero-panel {
-  opacity: .46;
+  opacity: .36;
   filter: saturate(.72) brightness(.75);
   transition:
     opacity 620ms ease,
@@ -2228,6 +2230,13 @@ body {
 
 .hero-panel.is-active {
   opacity: 1;
+  pointer-events: none;
+}
+
+.hero-panel::after,
+.support-rail::after,
+.information-flow::before {
+  display: none;
 }
 
 .hero-panel.is-active .active-city,
@@ -2240,61 +2249,115 @@ body {
 }
 
 .hero-panel--weather {
-  left: 13%;
-  top: 18%;
-  width: 56%;
-  height: 76%;
-  opacity: .52;
+  left: 18%;
+  top: 24%;
+  width: 48%;
+  height: 67%;
+  opacity: .22;
 }
 
 .hero-panel--weather.is-active,
 .hero-panel--weather.is-hero-entering,
 .hero-panel--weather.is-hero-exiting {
-  left: 8%;
-  top: 13%;
-  width: 62%;
-  height: 82%;
+  left: 11%;
+  top: 17%;
+  width: 57%;
+  height: 78%;
 }
 
 .globe-stage {
-  transform: translate(-1%, 1%);
+  transform: translate(-1%, 4%);
+}
+
+.globe-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 19%;
+  right: 19%;
+  bottom: 5%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(91 226 247 / 24%), rgb(35 142 183 / 9%) 38%, transparent 72%);
+  box-shadow: 0 0 24px rgb(63 202 231 / 11%);
+  pointer-events: none;
 }
 
 .weather-globe {
-  width: min(38vw, 58vh);
-  filter: drop-shadow(0 10px 24px rgb(38 182 217 / 16%));
+  width: min(34.2vw, 52.2vh);
+  filter:
+    drop-shadow(0 10px 24px rgb(38 182 217 / 20%))
+    drop-shadow(0 0 8px rgb(105 225 245 / 13%));
+}
+
+.globe-disc {
+  stroke: rgb(123 232 249 / 18%);
+  stroke-width: 2;
+}
+
+.globe-terminator {
+  opacity: .9;
+}
+
+.world-map path {
+  fill: rgb(52 161 190 / 18%);
 }
 
 .hero-panel--astro {
-  left: 28%;
-  top: -1%;
-  width: 31%;
-  height: 42%;
-  opacity: .5;
+  left: 30%;
+  top: -5%;
+  width: 33%;
+  height: 43%;
+  opacity: .29;
   transform: perspective(950px) translateZ(-18px) rotateX(-3deg);
 }
 
 .hero-panel--astro.is-active,
 .hero-panel--astro.is-hero-entering,
 .hero-panel--astro.is-hero-exiting {
-  left: 17%;
-  top: 0;
-  width: 46%;
-  height: 57%;
+  left: 21%;
+  top: -8%;
+  width: 45%;
+  height: 54%;
 }
 
 .astro-dial {
-  width: min(69%, 39vh);
-  filter: drop-shadow(0 0 20px rgb(137 104 219 / 18%));
+  width: min(84%, 47vh);
+  filter:
+    drop-shadow(0 0 20px rgb(137 104 219 / 22%))
+    drop-shadow(0 0 7px rgb(94 208 237 / 15%));
+}
+
+.astro-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 35%;
+  top: 9%;
+  width: 28%;
+  height: 68%;
+  background: linear-gradient(180deg, rgb(125 104 216 / 7%), rgb(74 207 234 / 9%) 56%, transparent);
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.astro-moon__halo {
+  stroke: rgb(139 118 226 / 27%);
+  fill: rgb(93 207 236 / 9%);
+}
+
+.astro-readout {
+  left: 57%;
+  bottom: 7%;
 }
 
 .hero-panel--system {
   --scene-panel-angle: -10deg;
-  left: 67%;
-  top: 8%;
-  width: 27%;
-  height: 35%;
-  opacity: .52;
+  left: 69%;
+  top: 10%;
+  width: 22%;
+  height: 32%;
+  opacity: .38;
   transform: perspective(920px) rotateY(-10deg) rotateX(3deg);
   transform-origin: right center;
 }
@@ -2303,22 +2366,40 @@ body {
 .hero-panel--system.is-hero-entering,
 .hero-panel--system.is-hero-exiting {
   left: 53%;
-  top: 3%;
-  width: 41%;
-  height: 52%;
+  top: 7%;
+  width: 34%;
+  height: 47%;
 }
 
 .system-core {
-  filter: drop-shadow(0 0 17px rgb(240 183 98 / 9%));
+  filter:
+    drop-shadow(0 0 17px rgb(240 183 98 / 11%))
+    drop-shadow(0 0 8px rgb(69 204 232 / 14%));
+}
+
+.system-stage::before,
+.app-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12% 5% 9% 9%;
+  background: radial-gradient(ellipse at 50% 48%, rgb(3 13 26 / 67%), rgb(2 9 19 / 35%) 48%, transparent 75%);
+  pointer-events: none;
+}
+
+.system-readout,
+.app-readout {
+  left: 54%;
+  width: 43%;
 }
 
 .hero-panel--app {
   --scene-panel-angle: -5deg;
-  left: 65%;
-  top: 44%;
-  width: 29%;
-  height: 39%;
-  opacity: .54;
+  left: 68%;
+  top: 46%;
+  width: 23%;
+  height: 35%;
+  opacity: .4;
   transform: perspective(980px) rotateY(-5deg) rotateX(1.5deg) rotateZ(-.35deg);
   transform-origin: right center;
 }
@@ -2326,10 +2407,10 @@ body {
 .hero-panel--app.is-active,
 .hero-panel--app.is-hero-entering,
 .hero-panel--app.is-hero-exiting {
-  left: 50%;
-  top: 35%;
-  width: 44%;
-  height: 54%;
+  left: 51%;
+  top: 38%;
+  width: 35%;
+  height: 48%;
 }
 
 .app-field {
@@ -2337,7 +2418,7 @@ body {
 }
 
 .hero-panel--weather:not(.is-active):not(.is-hero-entering):not(.is-hero-exiting) .weather-globe {
-  opacity: .72;
+  opacity: .96;
 }
 
 .hero-panel--astro:not(.is-active):not(.is-hero-entering):not(.is-hero-exiting) .astro-dial,
@@ -2352,7 +2433,7 @@ body {
   left: 89%;
   width: 8.3%;
   height: 53%;
-  opacity: .76;
+  opacity: .7;
   transform: perspective(850px) rotateY(-8deg);
 }
 
@@ -2375,10 +2456,10 @@ body {
   right: 2.5%;
   height: 15.5%;
   padding: 1.4% 1.5% .8%;
-  border: 1px solid rgb(88 211 234 / 24%);
+  border: 1px solid rgb(88 211 234 / 29%);
   border-bottom-color: rgb(150 116 224 / 22%);
   background:
-    linear-gradient(90deg, rgb(5 22 36 / 49%), rgb(8 38 55 / 27%) 46%, rgb(31 19 57 / 28%)),
+    linear-gradient(90deg, rgb(3 16 29 / 63%), rgb(7 30 48 / 39%) 46%, rgb(25 16 48 / 42%)),
     repeating-linear-gradient(90deg, transparent 0 7.8%, rgb(92 212 233 / 5%) 8% 8.2%, transparent 8.4% 16%);
   box-shadow:
     inset 0 1px rgb(132 233 248 / 8%),
@@ -2393,7 +2474,7 @@ body {
   top: 15%;
   width: 24%;
   height: 70%;
-  opacity: .82;
+  opacity: .9;
   background: linear-gradient(110deg, rgb(7 27 43 / 68%), rgb(19 19 49 / 28%) 82%, transparent);
   border-color: rgb(88 211 234 / 17%);
 }
@@ -2403,12 +2484,38 @@ body {
   top: 14%;
   width: 62%;
   height: 72%;
-  opacity: .78;
+  opacity: .88;
 }
 
 .information-flow p {
-  left: 30%;
-  top: 36%;
+  left: 39%;
+  top: 31%;
+  padding: 5px 11px;
+  background: linear-gradient(90deg, rgb(2 11 22 / 78%), rgb(8 25 43 / 52%), transparent);
+  text-shadow: 0 1px 9px rgb(1 6 14 / 85%);
+}
+
+.signal-trace__base {
+  stroke: rgb(87 205 228 / 44%);
+  stroke-width: 1.6;
+}
+
+.flow-trace path {
+  stroke: rgb(79 192 216 / 30%);
+  stroke-width: 1.35;
+}
+
+.neural-route {
+  stroke: rgb(76 185 210 / 29%);
+  stroke-width: 1.15;
+}
+
+.neural-route circle {
+  fill: rgb(104 211 227 / 31%);
+}
+
+.top-status {
+  background: linear-gradient(90deg, rgb(1 7 15 / 40%), rgb(2 9 19 / 66%) 44% 68%, rgb(1 7 15 / 36%));
 }
 
 #field-label {
@@ -2445,34 +2552,61 @@ body {
   }
 
   .hero-panel--weather {
-    top: 18%;
-    height: 75%;
+    top: 25%;
+    height: 65%;
   }
 
   .hero-panel--weather.is-active,
   .hero-panel--weather.is-hero-entering,
   .hero-panel--weather.is-hero-exiting {
-    top: 13%;
-    height: 80%;
+    left: 13%;
+    top: 18%;
+    width: 55%;
+    height: 75%;
   }
 
   .weather-globe {
-    width: min(36vw, 57vh);
+    width: min(32vw, 49vh);
   }
 
   .hero-panel--astro {
-    top: -2%;
+    top: -3%;
     height: 41%;
   }
 
+  .hero-panel--astro.is-active,
+  .hero-panel--astro.is-hero-entering,
+  .hero-panel--astro.is-hero-exiting {
+    top: -5%;
+    height: 52%;
+  }
+
   .hero-panel--system {
-    top: 7%;
-    height: 35%;
+    top: 9%;
+    height: 32%;
+  }
+
+  .hero-panel--system.is-active,
+  .hero-panel--system.is-hero-entering,
+  .hero-panel--system.is-hero-exiting {
+    left: 54%;
+    top: 8%;
+    width: 33%;
+    height: 45%;
   }
 
   .hero-panel--app {
-    top: 43%;
-    height: 39%;
+    top: 45%;
+    height: 34%;
+  }
+
+  .hero-panel--app.is-active,
+  .hero-panel--app.is-hero-entering,
+  .hero-panel--app.is-hero-exiting {
+    left: 52%;
+    top: 39%;
+    width: 34%;
+    height: 46%;
   }
 
   .support-rail {
