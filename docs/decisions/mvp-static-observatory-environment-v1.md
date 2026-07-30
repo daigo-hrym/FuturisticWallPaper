@@ -35,3 +35,11 @@ The result must read immediately as a rebuilt three-layer observatory: a large c
 Implemented as six local static SVG assets under `wallpaper/assets/environment/`, with independent 16:10 and 16:9 Far, Mid, and Foreground compositions. Three fixed HTML scene layers select these assets through CSS. The previous background PNG files remain retained but are not displayed.
 
 The existing four panels were repositioned without changing their data or lifecycle logic. Weather uses the largest central stage; Astro occupies the suspended upper instrument; System and App occupy separate angled right planes; Signal, Neural, and Holo share the foreground console. Browser initialization and direct Hero views passed at 1920×1200 and 1920×1080.
+
+## Approved Scene Art integration
+
+The project owner supplied five completed Scene Art Parts under `docs/parts/`. They replace the displayed line-art environment with a raster-led observatory while the six SVG environment files remain retained history and are no longer referenced at runtime.
+
+Runtime derivatives live under `wallpaper/assets/scene-art/`. Background, ambient worlds, midground structures, and foreground console retain the supplied pixels. The atmosphere source contained a filename label in its disposable bottom margin; only its runtime derivative clears that bottom region to transparency. The source remains unchanged.
+
+The z-order is Background, Ambient Floating Worlds, Midground Structures, runtime Heroes, Atmosphere, split Foreground Console base/front lip, Information Flow runtime, then Header/Support Rail. The split console keeps its projection surface behind Hero content while its front lip remains physically forward. All scheduling, data, lifecycle, accessibility, Safe Zone, and finite-event contracts remain unchanged.

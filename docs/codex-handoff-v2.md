@@ -80,6 +80,8 @@ Exactly one Hero remains readable. Ambient modules may be clearly present but mu
 
 The implementation is complete on `feature/mvp-static-observatory-environment-v1`. It uses six static SVG assets and three fixed scene layers. Preserve the rebuilt depth composition through Lively review: do not flatten the modules back into equal panels, reduce the foreground console to a footer, or restore the previous PNG as the displayed scene without project-owner direction.
 
+The approved Scene Art Integration supersedes the displayed six-SVG composition. Five owner-supplied sources remain in `docs/parts/`, and runtime derivatives are in `wallpaper/assets/scene-art/`. Do not regenerate or replace them. The SVG assets remain historical but must not be loaded alongside the raster scene. Preserve the split foreground-console contract: base projection behind runtime modules, front lip ahead, and Information Flow above both.
+
 ## Phase 8.5 feasibility boundary
 
 Phase 8.5 and its adoption decision are complete. System Pulse and App Constellation remain fixture-based through MVP Baseline Freeze. Do not connect PowerShell output to Wallpaper Core, replace fixtures, add a Local Provider Integration Phase before Freeze, register a product Scheduled Task, or run a resident PowerShell provider.

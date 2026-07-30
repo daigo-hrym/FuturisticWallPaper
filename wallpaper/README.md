@@ -133,6 +133,18 @@ Weather remains the largest, primary instrument. Astro is suspended above and be
 
 The left 17.8% remains a dark Desktop Icon Safe Zone. Foreground geometry ends above the approved Taskbar Safe Zone. The 16:9 media contract selects its own three assets and adjusts vertical placement rather than uniformly scaling the 16:10 scene.
 
+### Scene Art Integration
+
+The displayed environment now uses the five project-owner supplied raster parts copied into `assets/scene-art/`:
+
+- `background.png` supplies the full observatory/city scene.
+- `ambient-floating-worlds.png` connects the far scene to the runtime instruments.
+- `midground-structures.png` supplies the upper Astro support, central projection stage, and right-side instrument platforms.
+- `atmosphere-light-overlay.png` supplies a restrained masked light/fog layer. Its runtime derivative removes only the source filename strip; the source art is retained unchanged in repository documentation.
+- `foreground-console.png` is rendered twice from the same asset: a base plane below Hero content and a clipped front lip above it. Signal, Neural, and Holo remain above the projection plane.
+
+The previous `assets/environment/` SVG files remain retained but are not referenced by runtime CSS or included in the Scene Art package. At 16:9, art positions, foreground depth, Hero height, and Information Flow height are adjusted independently rather than uniformly scaled. No runtime timer, animation, source, schedule, fixture, or provider behavior was added or changed.
+
 ## Failure behavior
 
 If the System fixture cannot load or validate, the System shell remains visible, no percentage values are fabricated, and `SYSTEM SNAPSHOT UNAVAILABLE` is shown. If the App fixture cannot load or validate, the App shell remains visible, no nodes or edges are fabricated, and `APP FIELD UNAVAILABLE` is shown. Other Heroes continue to operate.
