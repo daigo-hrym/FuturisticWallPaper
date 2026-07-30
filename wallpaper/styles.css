@@ -2085,22 +2085,17 @@ body {
   }
 }
 
-/* Static Observatory Environment: dedicated far, mid, and foreground planes. */
+/* Scene Art Integration: project-owner supplied raster layers. */
 .observatory {
-  --environment-far: url("./assets/environment/observatory-far-field-16x10.svg");
-  --environment-mid: url("./assets/environment/observatory-mid-stage-16x10.svg");
-  --environment-foreground: url("./assets/environment/observatory-foreground-16x10.svg");
-  background:
-    radial-gradient(ellipse at 52% 53%, rgb(24 81 116 / 12%), transparent 43%),
-    linear-gradient(118deg, #01040a 0 18%, #030a16 41%, #09091b 74%, #050713);
+  background: #01040a;
 }
 
 .observatory::before {
   z-index: 8;
   background:
-    linear-gradient(90deg, rgb(1 4 10 / 73%) 0 17.8%, transparent 24%),
-    radial-gradient(ellipse at 83% 46%, rgb(20 8 42 / 14%), transparent 34%),
-    linear-gradient(180deg, rgb(1 5 12 / 18%), transparent 31%, transparent 74%, rgb(1 4 9 / 50%));
+    linear-gradient(90deg, rgb(1 4 10 / 68%) 0 17.8%, rgb(1 5 12 / 18%) 23%, transparent 30%),
+    radial-gradient(ellipse at 82% 43%, rgb(10 5 31 / 11%), transparent 30%),
+    linear-gradient(180deg, rgb(1 4 10 / 12%), transparent 28%, transparent 78%, rgb(1 4 9 / 32%));
 }
 
 .observatory::after {
@@ -2112,28 +2107,63 @@ body {
   opacity: .42;
 }
 
-.environment-layer {
+.scene-art {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: cover;
 }
 
-.environment-layer--far {
+.scene-art--background {
   z-index: 2;
-  background-image: var(--environment-far);
+  background-image: url("./assets/scene-art/background.png");
+  background-size: cover;
+  background-position: 50% 50%;
 }
 
-.environment-layer--mid {
-  z-index: 12;
-  background-image: var(--environment-mid);
+.scene-art--ambient {
+  z-index: 10;
+  background-image: url("./assets/scene-art/ambient-floating-worlds.png");
+  background-size: cover;
+  background-position: 55% 47%;
+  opacity: .62;
+  mix-blend-mode: screen;
 }
 
-.environment-layer--foreground {
-  z-index: 32;
-  background-image: var(--environment-foreground);
+.scene-art--midground {
+  z-index: 18;
+  background-image: url("./assets/scene-art/midground-structures.png");
+  background-size: cover;
+  background-position: 52% 49%;
+  opacity: .82;
+}
+
+.scene-art--atmosphere {
+  z-index: 29;
+  background-image: url("./assets/scene-art/atmosphere-light-overlay.png");
+  background-size: cover;
+  background-position: 55% 42%;
+  opacity: .13;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0 15%, #000 28% 100%);
+  mask-image: linear-gradient(90deg, transparent 0 15%, #000 28% 100%);
+}
+
+.scene-art--foreground-base,
+.scene-art--foreground-lip {
+  background-image: url("./assets/scene-art/foreground-console.png");
+  background-size: 100% auto;
+  background-position: 50% calc(100% + 150px);
+}
+
+.scene-art--foreground-base {
+  z-index: 22;
+}
+
+.scene-art--foreground-lip {
+  z-index: 33;
+  clip-path: inset(73% 0 0);
 }
 
 .icon-calm-zone {
@@ -2186,7 +2216,7 @@ body {
 }
 
 .hero-panel {
-  opacity: .38;
+  opacity: .46;
   filter: saturate(.72) brightness(.75);
   transition:
     opacity 620ms ease,
@@ -2203,12 +2233,21 @@ body {
   opacity: 1;
 }
 
+.hero-panel.is-active .active-city,
+.hero-panel.is-active .astro-readout,
+.hero-panel.is-active .system-readout,
+.hero-panel.is-active .app-readout {
+  background: linear-gradient(90deg, rgb(2 10 20 / 68%), rgb(3 13 28 / 34%) 70%, transparent);
+  box-shadow: -14px 0 24px rgb(1 6 13 / 24%);
+  text-shadow: 0 1px 8px rgb(1 6 14 / 82%);
+}
+
 .hero-panel--weather {
   left: 13%;
   top: 18%;
   width: 56%;
   height: 76%;
-  opacity: .44;
+  opacity: .52;
 }
 
 .hero-panel--weather.is-active,
@@ -2234,7 +2273,7 @@ body {
   top: -1%;
   width: 31%;
   height: 42%;
-  opacity: .43;
+  opacity: .5;
   transform: perspective(950px) translateZ(-18px) rotateX(-3deg);
 }
 
@@ -2258,7 +2297,7 @@ body {
   top: 8%;
   width: 27%;
   height: 35%;
-  opacity: .46;
+  opacity: .52;
   transform: perspective(920px) rotateY(-10deg) rotateX(3deg);
   transform-origin: right center;
 }
@@ -2282,7 +2321,7 @@ body {
   top: 44%;
   width: 29%;
   height: 39%;
-  opacity: .48;
+  opacity: .54;
   transform: perspective(980px) rotateY(-5deg) rotateX(1.5deg) rotateZ(-.35deg);
   transform-origin: right center;
 }
@@ -2333,8 +2372,8 @@ body {
 }
 
 .information-flow {
-  z-index: 36;
-  top: 76%;
+  z-index: 37;
+  top: 68.5%;
   left: 20%;
   right: 2.5%;
   height: 15.5%;
@@ -2342,7 +2381,7 @@ body {
   border: 1px solid rgb(88 211 234 / 24%);
   border-bottom-color: rgb(150 116 224 / 22%);
   background:
-    linear-gradient(90deg, rgb(5 22 36 / 66%), rgb(8 38 55 / 38%) 46%, rgb(31 19 57 / 38%)),
+    linear-gradient(90deg, rgb(5 22 36 / 49%), rgb(8 38 55 / 27%) 46%, rgb(31 19 57 / 28%)),
     repeating-linear-gradient(90deg, transparent 0 7.8%, rgb(92 212 233 / 5%) 8% 8.2%, transparent 8.4% 16%);
   box-shadow:
     inset 0 1px rgb(132 233 248 / 8%),
@@ -2380,10 +2419,27 @@ body {
 }
 
 @media (min-aspect-ratio: 17/10) {
-  .observatory {
-    --environment-far: url("./assets/environment/observatory-far-field-16x9.svg");
-    --environment-mid: url("./assets/environment/observatory-mid-stage-16x9.svg");
-    --environment-foreground: url("./assets/environment/observatory-foreground-16x9.svg");
+  .scene-art--background {
+    background-position: 50% 44%;
+  }
+
+  .scene-art--ambient {
+    background-position: 56% 43%;
+  }
+
+  .scene-art--midground {
+    background-position: 53% 44%;
+  }
+
+  .scene-art--atmosphere {
+    background-position: 56% 37%;
+    opacity: .11;
+  }
+
+  .scene-art--foreground-base,
+  .scene-art--foreground-lip {
+    background-size: 100% auto;
+    background-position: 50% calc(100% + 126px);
   }
 
   .hero {
@@ -2428,7 +2484,7 @@ body {
   }
 
   .information-flow {
-    top: 73.5%;
-    height: 14.5%;
+    top: 67%;
+    height: 13.8%;
   }
 }
