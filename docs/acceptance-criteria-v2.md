@@ -84,6 +84,16 @@ Record Lively smoke tests, lifecycle tests, network/cache/fallback tests, compar
 - Header/footer calibration ticks and decorative pseudo-data remain low priority, do not imply telemetry or alerts, and do not compete with Holo Message readability.
 - The Visual Density Pass adds no DOM/SVG elements, timers, animation, data, source, property, or contract, and preserves both approved responsive layouts.
 
+## Scene Recomposition
+
+- The scene has recognizable foreground, midground, and background depth without Canvas, WebGL, video, or continuous animation.
+- World Observation is visually primary; Digital Operations is secondary on a receding right plane; Information Flow reads as a lower foreground projection.
+- Exactly one Hero is readable. Non-active panels may be visible only as low-contrast ambient instruments and remain `aria-hidden`, inert, pointer-disabled, and timer-free.
+- Weather remains primary/default. Existing Hero and Validation schedules, Weather city rotation, support cadence, providers, fixtures, cache, lifecycle, Reduced Motion, and no-replay remain unchanged.
+- Desktop Icon and Taskbar Safe Zone coordinates remain unchanged at 1920x1200 and 1920x1080.
+- Both target resolutions initialize without overlap that obscures the active Hero or places important information in a Safe Zone.
+- The package root and runtime-only content satisfy the existing Lively ZIP contract.
+
 ## Phase 8.5
 
 - System and App prototype writers run without elevation, network, external modules, packages, or product-runtime integration.
