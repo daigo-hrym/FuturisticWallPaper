@@ -1,6 +1,6 @@
 # Living Scene V2 — Full Observatory
 
-**Status:** Project-owner approved / 2026-07-30
+**Status:** Project-owner approved; preview implemented / 2026-07-30
 
 ## Decision
 
@@ -30,5 +30,11 @@ Finite CSS animation and recursive future `setTimeout` scheduling are approved. 
 ## Fixture and asset gates
 
 Orbital Traffic and Holo Terrain use independent validated fixture contracts with explicit `SIMULATED` disclosure. Invalid inputs preserve an unavailable shell and fabricate no values.
+
+## Preview implementation record
+
+The preview implements six persistent compact modules, one Focus class, seeded Focus selection, cooldown-aware micro-motion, lifecycle/no-replay handling, two independent fixture sources, test seed/mode overrides, and production-art slots. Normal uses 20–40 second Focus delays and 5–10 second motion delays. Validation uses an eight-second Focus step and a two-second motion request.
+
+The code-native Globe, Moon, Orbital instrument, and Terrain diorama remain fallbacks. Visual completion awaits the asset handoff documented in `docs/asset-requests/living-scene-v2-art-assets.md`.
 
 Transparent production art for Weather globes, Moon surface, Orbital instrument, and Holo Terrain diorama is not yet supplied. Runtime provides asset slots and code-native fallback shells only. The preview is therefore **VISUAL PREVIEW — ASSET PENDING**. Fallback shells are not final visual assets.

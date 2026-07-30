@@ -22,6 +22,8 @@ The project owner explicitly superseded the former single-readable-Hero/static-f
 
 Do not treat fallback Globe, Moon, Orbital, or Terrain shells as final art. Package and PR must state `VISUAL PREVIEW — ASSET PENDING`. Do not add continuous animation, render loops, Canvas/WebGL/video, dependencies, or unapproved data.
 
+The architecture preview is implemented on `feature/living-scene-v2-full-observatory`. Preserve the two authoritative schedulers (Focus and micro-motion), one-event arbitration, readable compact state, seeded test overrides, and separate Orbital/Terrain fixture boundaries. The next visual action is owner asset handoff, not replacement with improvised final SVG art.
+
 ## Phase 5 implementation boundary
 
 Implement only the fixture System Pulse, three-Hero resolver, semantic field state, test-only query override, validation evidence, and package. Phase 5 introduced the `Hero cadence` Lively property; its former 1-minute Validation behavior is superseded by the Phase 6 boundary below. Do not add real system telemetry, App Constellation, Neural Stream, full Carousel, provider processes, other Lively properties, or new dependencies. Preserve the Weather, Astro, Safe Zone, provider/cache, lifecycle, and finite-motion contracts.
