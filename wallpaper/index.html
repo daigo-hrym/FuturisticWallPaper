@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="observatory" class="observatory" aria-label="Living Holographic Observatory">
+  <main id="observatory" class="observatory is-living-scene-v2" aria-label="Living Holographic Observatory — six persistent observation modules">
     <div class="ambient-field" aria-hidden="true">
       <span class="star star-a"></span>
       <span class="star star-b"></span>
@@ -40,6 +40,7 @@
       <div class="hero-bracket hero-bracket--bottom" aria-hidden="true"></div>
 
       <div id="weather-panel" class="hero-panel hero-panel--weather is-active" data-hero-id="weather" aria-hidden="false">
+      <span class="production-art-slot production-art-slot--globe" data-asset-status="pending" aria-hidden="true"></span>
       <div id="globe-stage" class="globe-stage">
         <svg id="weather-globe" class="weather-globe" viewBox="0 0 640 640" role="img" aria-label="Global weather observation" aria-describedby="globe-description">
           <desc id="globe-description">A simplified holographic world globe with Tokyo, London, and New York pins.</desc>
@@ -126,6 +127,7 @@
       </div>
 
       <div id="astro-panel" class="hero-panel hero-panel--astro" data-hero-id="astro" aria-hidden="true">
+        <span class="production-art-slot production-art-slot--moon" data-asset-status="pending" aria-hidden="true"></span>
         <div class="astro-stage">
           <svg class="astro-dial" viewBox="0 0 520 520" role="img" aria-label="Tokyo astronomical clock" aria-describedby="astro-description">
             <desc id="astro-description">A presentation-oriented local clock with an approximate lunar phase.</desc>
@@ -225,6 +227,62 @@
             <small id="app-profile-label">FIXTURE PROFILE // PENDING</small>
             <span class="app-readout__links">WORKFLOW LINKS // SIMULATED</span>
             <span id="app-unavailable" class="app-readout__unavailable" hidden>APP FIELD UNAVAILABLE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="orbital-panel" class="hero-panel hero-panel--orbital" data-hero-id="orbital" aria-hidden="false" aria-label="Orbital Traffic, simulated fixture pending">
+        <span class="production-art-slot production-art-slot--orbital" data-asset-status="pending" aria-hidden="true"></span>
+        <div class="orbital-stage">
+          <svg id="orbital-instrument" class="orbital-instrument" viewBox="0 0 520 420" role="img" aria-label="Simulated orbital traffic instrument">
+            <defs>
+              <radialGradient id="orbital-core-fill" cx="45%" cy="40%" r="64%">
+                <stop offset="0%" stop-color="#6eeeff" stop-opacity=".24"></stop>
+                <stop offset="100%" stop-color="#071426" stop-opacity=".12"></stop>
+              </radialGradient>
+            </defs>
+            <ellipse class="orbital-instrument__field" cx="260" cy="210" rx="218" ry="148"></ellipse>
+            <g id="orbital-routes" class="orbital-instrument__routes" aria-hidden="true"></g>
+            <g id="orbital-craft" class="orbital-instrument__craft" aria-hidden="true"></g>
+            <circle class="orbital-instrument__core" cx="260" cy="210" r="38"></circle>
+            <path class="orbital-instrument__radar" d="M260 210L398 134"></path>
+          </svg>
+          <div class="orbital-readout">
+            <span>ORBITAL OBSERVATION</span>
+            <strong>ORBITAL TRAFFIC</strong>
+            <b id="orbital-route-label">ROUTE —</b>
+            <small id="orbital-craft-label">CRAFT —</small>
+            <em>TRAFFIC FIELD // SIMULATED</em>
+            <small id="orbital-profile-label" class="module-secondary">PROFILE // PENDING · ASSET PENDING</small>
+            <span id="orbital-unavailable" hidden>ORBITAL FIELD UNAVAILABLE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="terrain-panel" class="hero-panel hero-panel--terrain" data-hero-id="terrain" aria-hidden="false" aria-label="Holo Terrain, simulated fixture pending">
+        <span class="production-art-slot production-art-slot--terrain" data-asset-status="pending" aria-hidden="true"></span>
+        <div class="terrain-stage">
+          <svg id="terrain-instrument" class="terrain-instrument" viewBox="0 0 560 380" role="img" aria-label="Simulated holographic terrain">
+            <defs>
+              <linearGradient id="terrain-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#876cff" stop-opacity=".2"></stop>
+                <stop offset="55%" stop-color="#31cde9" stop-opacity=".13"></stop>
+                <stop offset="100%" stop-color="#ffb756" stop-opacity=".08"></stop>
+              </linearGradient>
+            </defs>
+            <path class="terrain-instrument__island" d="M76 265C118 221 139 182 191 177C229 137 283 121 329 151C377 149 419 181 445 224C424 269 371 294 309 303C228 320 136 303 76 265Z"></path>
+            <g id="terrain-contours" class="terrain-instrument__contours" aria-hidden="true"></g>
+            <g id="terrain-beacons" class="terrain-instrument__beacons" aria-hidden="true"></g>
+            <path class="terrain-instrument__scan" d="M101 251C180 214 326 204 430 239"></path>
+          </svg>
+          <div class="terrain-readout">
+            <span>TERRAIN OBSERVATION</span>
+            <strong>HOLO TERRAIN</strong>
+            <b id="terrain-zone-label">ZONE —</b>
+            <small id="terrain-beacon-label">BEACONS —</small>
+            <em>TERRAIN FIELD // SIMULATED</em>
+            <small id="terrain-profile-label" class="module-secondary">PROFILE // PENDING · ASSET PENDING</small>
+            <span id="terrain-unavailable" hidden>TERRAIN FIELD UNAVAILABLE</span>
           </div>
         </div>
       </div>

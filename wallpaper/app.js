@@ -24,21 +24,46 @@
     weather: Object.freeze({ fieldLabel: "LHO // WEATHER FIELD" }),
     astro: Object.freeze({ fieldLabel: "LHO // ASTRO FIELD" }),
     system: Object.freeze({ fieldLabel: "LHO // SYSTEM FIELD" }),
-    app: Object.freeze({ fieldLabel: "LHO // APP FIELD" })
+    app: Object.freeze({ fieldLabel: "LHO // APP FIELD" }),
+    orbital: Object.freeze({ fieldLabel: "LHO // ORBITAL FIELD" }),
+    terrain: Object.freeze({ fieldLabel: "LHO // TERRAIN FIELD" })
   });
   const HERO_IDS = Object.freeze(Object.keys(HERO_MANIFEST));
   const HERO_CADENCES = Object.freeze({
     normal: Object.freeze({
-      slotDurationMs: 10 * 60 * 1000,
-      sequence: Object.freeze(["weather", "astro", "weather", "system", "weather", "app"])
+      minFocusMs: 20 * 1000,
+      maxFocusMs: 40 * 1000,
+      minMotionMs: 5 * 1000,
+      maxMotionMs: 10 * 1000,
+      sequence: Object.freeze(["weather", "astro", "system", "app", "orbital", "terrain"])
     }),
     validation: Object.freeze({
-      slotDurationMs: 15 * 1000,
-      sequence: Object.freeze(["weather", "astro", "system", "app"])
+      slotDurationMs: 8 * 1000,
+      motionDurationMs: 2 * 1000,
+      sequence: Object.freeze(["weather", "astro", "system", "app", "orbital", "terrain"])
     })
   });
   const SYSTEM_PROFILE_ORDER = ["nominal", "focus", "reserve"];
   const APP_PROFILE_ORDER = ["build", "research", "organize"];
+  const ORBITAL_PROFILE_ORDER = ["relay", "survey", "docking"];
+  const TERRAIN_PROFILE_ORDER = ["garden", "delta", "mesa"];
+  const FOCUS_WEIGHTS = Object.freeze({
+    weather: 25,
+    astro: 15,
+    system: 15,
+    app: 15,
+    orbital: 15,
+    terrain: 15
+  });
+  const MICRO_EVENTS = Object.freeze({
+    weather: Object.freeze(["cloud-sweep", "city-beacon", "rim-brighten", "orbit-trace", "temperature-shimmer"]),
+    astro: Object.freeze(["phase-rim", "tick-light", "star-converge", "moon-sweep", "time-pulse"]),
+    system: Object.freeze(["cpu-ping", "memory-trace", "battery-pulse", "value-shimmer", "core-flash"]),
+    app: Object.freeze(["workflow-traverse", "active-node", "node-shimmer", "node-handoff", "focus-bracket"]),
+    orbital: Object.freeze(["craft-pass", "radar-sweep", "beacon-pulse", "route-handoff", "docking-flash"]),
+    terrain: Object.freeze(["terrain-scan", "district-light", "energy-shimmer", "beacon-sequence", "contour-pulse"]),
+    flow: Object.freeze(["neural", "signal", "holo", "route-pulse", "projection-flare"])
+  });
   const SVG_NS = "http://www.w3.org/2000/svg";
   const HERO_HANDOFF_SWAP_MS = 1200;
   const HERO_HANDOFF_SETTLE_MS = 4000;
@@ -55,7 +80,7 @@
   const MESSAGE_DWELL_MS = 8000;
   const MESSAGE_DISSOLVE_MS = 900;
   const VALIDATION_MESSAGE_MATERIALIZE_MS = 500;
-  const VALIDATION_MESSAGE_DWELL_MS = 6500;
+  const VALIDATION_MESSAGE_DWELL_MS = 4000;
   const VALIDATION_MESSAGE_DISSOLVE_MS = 500;
   const VALIDATION_SUPPORT_OFFSET_MS = 5000;
   const WEATHER_CACHE_KEY = "lho.weather.snapshot.v1";
@@ -77,12 +102,15 @@
     weather: "observation",
     astro: "observation",
     system: "system",
-    app: "workflow"
+    app: "workflow",
+    orbital: "observation",
+    terrain: "workflow"
   });
-  const HOLO_CONTEXTS = Object.freeze(["weather", "astro", "system", "app", "source"]);
+  const HOLO_CONTEXTS = Object.freeze(["weather", "astro", "system", "app", "orbital", "terrain", "source"]);
   const SCENE_EVENT_PRIORITY = Object.freeze({
     message: 1,
     signal: 2,
+    micro: 3,
     neural: 3,
     city: 4,
     hero: 5,
@@ -162,6 +190,12 @@
     appSnapshot: null,
     appSnapshotStatus: "pending",
     activeAppProfileKey: null,
+    orbitalSnapshot: null,
+    orbitalSnapshotStatus: "pending",
+    activeOrbitalProfileKey: null,
+    terrainSnapshot: null,
+    terrainSnapshotStatus: "pending",
+    activeTerrainProfileKey: null,
     activeCityId: null,
     slot: null,
     activeHeroId: "weather",
@@ -172,6 +206,7 @@
     hostPaused: false,
     rotationTimerId: null,
     heroTimerId: null,
+    microTimerId: null,
     astroTimerId: null,
     clockTimerId: null,
     transitionTimerIds: [],
@@ -193,6 +228,13 @@
     supportOverridePending: false,
     recentHoloMessages: [],
     carouselDiagnosticsEnabled: false
+    ,
+    sceneSeed: 0,
+    sceneRandomState: 0,
+    recentMicroEvents: [],
+    lastMicroModule: null,
+    moduleCooldownUntil: {},
+    focusSequenceIndex: 0
   };
 
   const elements = {};
@@ -205,6 +247,29 @@
 
   function deepClone(value) {
     return JSON.parse(JSON.stringify(value));
+  }
+
+  function hashSeed(value) {
+    const text = String(value || "living-scene-v2");
+    let hash = 2166136261;
+    for (let index = 0; index < text.length; index += 1) {
+      hash ^= text.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0 || 1;
+  }
+
+  function sceneRandom() {
+    let value = state.sceneRandomState >>> 0;
+    value ^= value << 13;
+    value ^= value >>> 17;
+    value ^= value << 5;
+    state.sceneRandomState = value >>> 0 || 1;
+    return state.sceneRandomState / 4294967296;
+  }
+
+  function randomBetween(minimum, maximum) {
+    return Math.round(minimum + sceneRandom() * (maximum - minimum));
   }
 
   function isIsoDate(value) {
@@ -650,6 +715,107 @@
     }
   }
 
+  function validateOrbitalSnapshot(snapshot) {
+    const errors = [];
+    if (!snapshot || snapshot.schemaVersion !== "1.0" || snapshot.source !== "fixture" ||
+        !isIsoDate(snapshot.generatedAt) || snapshot.profileInterval !== "tokyo-local-hour") {
+      return ["orbital snapshot header is invalid"];
+    }
+    if (!Array.isArray(snapshot.profiles) || snapshot.profiles.length !== ORBITAL_PROFILE_ORDER.length) {
+      return ["orbital snapshot must contain exactly three profiles"];
+    }
+    const keys = new Set();
+    snapshot.profiles.forEach((profile, index) => {
+      if (!profile || !ORBITAL_PROFILE_ORDER.includes(profile.profileKey) || keys.has(profile.profileKey)) {
+        errors.push(`orbital profiles[${index}].profileKey is invalid or duplicated`);
+        return;
+      }
+      keys.add(profile.profileKey);
+      if (!Number.isInteger(profile.routeCount) || profile.routeCount < 1 || profile.routeCount > 6) {
+        errors.push(`orbital profiles[${index}].routeCount is invalid`);
+      }
+      if (!Number.isInteger(profile.craftCount) || profile.craftCount < 1 || profile.craftCount > 8) {
+        errors.push(`orbital profiles[${index}].craftCount is invalid`);
+      }
+      if (typeof profile.activeRoute !== "string" || !/^ARC-[0-9]{2}$/.test(profile.activeRoute) ||
+          typeof profile.status !== "string" || profile.status.length < 1 || profile.status.length > 24) {
+        errors.push(`orbital profiles[${index}] labels are invalid`);
+      }
+    });
+    return errors;
+  }
+
+  function validateTerrainSnapshot(snapshot) {
+    const errors = [];
+    if (!snapshot || snapshot.schemaVersion !== "1.0" || snapshot.source !== "fixture" ||
+        !isIsoDate(snapshot.generatedAt) || snapshot.profileInterval !== "tokyo-local-hour") {
+      return ["terrain snapshot header is invalid"];
+    }
+    if (!Array.isArray(snapshot.profiles) || snapshot.profiles.length !== TERRAIN_PROFILE_ORDER.length) {
+      return ["terrain snapshot must contain exactly three profiles"];
+    }
+    const keys = new Set();
+    snapshot.profiles.forEach((profile, index) => {
+      if (!profile || !TERRAIN_PROFILE_ORDER.includes(profile.profileKey) || keys.has(profile.profileKey)) {
+        errors.push(`terrain profiles[${index}].profileKey is invalid or duplicated`);
+        return;
+      }
+      keys.add(profile.profileKey);
+      if (typeof profile.terrainZone !== "string" || profile.terrainZone.length > 16 ||
+          typeof profile.energyRoute !== "string" || profile.energyRoute.length > 16 ||
+          typeof profile.scanState !== "string" || profile.scanState.length > 24) {
+        errors.push(`terrain profiles[${index}] labels are invalid`);
+      }
+      if (!Number.isInteger(profile.beaconCount) || profile.beaconCount < 1 || profile.beaconCount > 8) {
+        errors.push(`terrain profiles[${index}].beaconCount is invalid`);
+      }
+    });
+    return errors;
+  }
+
+  async function loadLivingFixture(path, validator, label) {
+    const response = await fetch(path, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`${label} fixture response ${response.status}`);
+    }
+    const snapshot = await response.json();
+    const errors = validator(snapshot);
+    if (errors.length > 0) {
+      throw new Error(errors.join("; "));
+    }
+    return snapshot;
+  }
+
+  async function loadOrbitalSnapshot() {
+    try {
+      state.orbitalSnapshot = await loadLivingFixture(
+        "./assets/orbital.snapshot.v1.json",
+        validateOrbitalSnapshot,
+        "orbital"
+      );
+      state.orbitalSnapshotStatus = "available";
+    } catch (error) {
+      state.orbitalSnapshot = null;
+      state.orbitalSnapshotStatus = "unavailable";
+      console.warn("[LHO] Orbital fixture unavailable; no values will be displayed.", error.message);
+    }
+  }
+
+  async function loadTerrainSnapshot() {
+    try {
+      state.terrainSnapshot = await loadLivingFixture(
+        "./assets/terrain.snapshot.v1.json",
+        validateTerrainSnapshot,
+        "terrain"
+      );
+      state.terrainSnapshotStatus = "available";
+    } catch (error) {
+      state.terrainSnapshot = null;
+      state.terrainSnapshotStatus = "unavailable";
+      console.warn("[LHO] Terrain fixture unavailable; no values will be displayed.", error.message);
+    }
+  }
+
   function configureTestOverrides() {
     const parameters = new URLSearchParams(window.location.search);
     const requestedHero = parameters.get("hero");
@@ -657,6 +823,8 @@
     const requestedAppProfile = parameters.get("appProfile");
     const requestedSupportEvent = parameters.get("supportEvent");
     const requestedHoloContext = parameters.get("holoContext");
+    const requestedSeed = parameters.get("sceneSeed");
+    const requestedSceneMode = parameters.get("sceneMode");
     state.heroOverride = HERO_IDS.includes(requestedHero) ? requestedHero : null;
     state.systemProfileOverride = SYSTEM_PROFILE_ORDER.includes(requestedSystemProfile) ? requestedSystemProfile : null;
     state.appProfileOverride = APP_PROFILE_ORDER.includes(requestedAppProfile) ? requestedAppProfile : null;
@@ -664,6 +832,11 @@
     state.holoContextOverride = HOLO_CONTEXTS.includes(requestedHoloContext) ? requestedHoloContext : null;
     state.supportOverridePending = Boolean(state.supportEventOverride);
     state.carouselDiagnosticsEnabled = parameters.get("carouselDiagnostics") === "1";
+    state.sceneSeed = hashSeed(requestedSeed || `${Date.now()}-${window.location.pathname}`);
+    state.sceneRandomState = state.sceneSeed;
+    if (["normal", "validation"].includes(requestedSceneMode)) {
+      state.heroCadence = requestedSceneMode;
+    }
   }
 
   function tokyoLocalHour(now) {
@@ -712,6 +885,10 @@
     elements.systemMemory.textContent = `${profile.metrics.memoryPct}%`;
     elements.systemBattery.textContent = `${profile.metrics.batteryPct}%`;
     elements.systemProfileLabel.textContent = `FIXTURE PROFILE // ${profile.profileKey.toUpperCase()}`;
+    elements.systemPanel.setAttribute(
+      "aria-label",
+      `System Pulse simulated, CPU ${profile.metrics.cpuPct} percent, memory ${profile.metrics.memoryPct} percent, battery ${profile.metrics.batteryPct} percent`
+    );
     setSystemArcValue(elements.systemArcCpu, profile.metrics.cpuPct);
     setSystemArcValue(elements.systemArcMemory, profile.metrics.memoryPct);
     setSystemArcValue(elements.systemArcBattery, profile.metrics.batteryPct);
@@ -785,6 +962,104 @@
     const activeNode = nodes.get(profile.activeNodeId);
     elements.appActiveLabel.textContent = activeNode.label;
     elements.appProfileLabel.textContent = `FIXTURE PROFILE // ${profile.profileKey.toUpperCase()}`;
+    elements.appPanel.setAttribute(
+      "aria-label",
+      `App Constellation simulated, focus app ${activeNode.label}, ${profile.nodes.length} nodes`
+    );
+  }
+
+  function hourlyFixtureProfile(snapshot, order, validator, now) {
+    if (!snapshot || validator(snapshot).length > 0) {
+      return null;
+    }
+    const key = order[tokyoLocalHour(now) % order.length];
+    return snapshot.profiles.find((profile) => profile.profileKey === key) || null;
+  }
+
+  function renderOrbital(now) {
+    const profile = hourlyFixtureProfile(
+      state.orbitalSnapshot,
+      ORBITAL_PROFILE_ORDER,
+      validateOrbitalSnapshot,
+      now
+    );
+    elements.orbitalRoutes.replaceChildren();
+    elements.orbitalCraft.replaceChildren();
+    elements.orbitalUnavailable.hidden = Boolean(profile);
+    state.activeOrbitalProfileKey = profile ? profile.profileKey : null;
+    if (!profile) {
+      elements.orbitalRouteLabel.textContent = "ROUTE —";
+      elements.orbitalCraftLabel.textContent = "CRAFT —";
+      elements.orbitalPanel.setAttribute("aria-label", "Orbital Traffic unavailable, simulated fixture");
+      return;
+    }
+    const routePaths = [
+      "M62 236C128 83 392 77 462 214",
+      "M70 169C171 309 368 315 456 161",
+      "M111 299C181 174 337 132 429 94",
+      "M113 91C210 142 342 253 420 316",
+      "M52 210C165 212 353 207 469 210",
+      "M169 52C231 126 315 295 357 365"
+    ];
+    routePaths.slice(0, profile.routeCount).forEach((pathData, index) => {
+      elements.orbitalRoutes.append(createSvgElement("path", {
+        d: pathData,
+        class: index === 0 ? "is-active-route" : ""
+      }));
+    });
+    const craftPoints = [[94, 194], [148, 119], [207, 281], [274, 91], [329, 278], [387, 143], [431, 232], [347, 337]];
+    craftPoints.slice(0, profile.craftCount).forEach(([cx, cy], index) => {
+      elements.orbitalCraft.append(createSvgElement("circle", {
+        cx,
+        cy,
+        r: index === 0 ? 4.5 : 3
+      }));
+    });
+    elements.orbitalRouteLabel.textContent = `ACTIVE ${profile.activeRoute}`;
+    elements.orbitalCraftLabel.textContent = `${profile.craftCount} CRAFT · ${profile.status}`;
+    elements.orbitalProfileLabel.textContent = `PROFILE // ${profile.profileKey.toUpperCase()} · ASSET PENDING`;
+    elements.orbitalPanel.setAttribute(
+      "aria-label",
+      `Orbital Traffic simulated, ${profile.activeRoute}, ${profile.craftCount} craft`
+    );
+  }
+
+  function renderTerrain(now) {
+    const profile = hourlyFixtureProfile(
+      state.terrainSnapshot,
+      TERRAIN_PROFILE_ORDER,
+      validateTerrainSnapshot,
+      now
+    );
+    elements.terrainContours.replaceChildren();
+    elements.terrainBeacons.replaceChildren();
+    elements.terrainUnavailable.hidden = Boolean(profile);
+    state.activeTerrainProfileKey = profile ? profile.profileKey : null;
+    if (!profile) {
+      elements.terrainZoneLabel.textContent = "ZONE —";
+      elements.terrainBeaconLabel.textContent = "BEACONS —";
+      elements.terrainPanel.setAttribute("aria-label", "Holo Terrain unavailable, simulated fixture");
+      return;
+    }
+    [
+      "M115 262C180 229 352 225 415 254",
+      "M142 237C204 206 329 199 389 229",
+      "M177 211C228 184 307 181 359 208",
+      "M213 185C250 166 292 164 327 183"
+    ].forEach((pathData) => {
+      elements.terrainContours.append(createSvgElement("path", { d: pathData }));
+    });
+    const beacons = [[142, 247], [204, 205], [258, 179], [316, 202], [376, 238], [276, 257], [331, 267], [221, 273]];
+    beacons.slice(0, profile.beaconCount).forEach(([cx, cy]) => {
+      elements.terrainBeacons.append(createSvgElement("circle", { cx, cy, r: 3.2 }));
+    });
+    elements.terrainZoneLabel.textContent = `ZONE ${profile.terrainZone}`;
+    elements.terrainBeaconLabel.textContent = `${profile.beaconCount} BEACONS · ${profile.scanState}`;
+    elements.terrainProfileLabel.textContent = `PROFILE // ${profile.profileKey.toUpperCase()} · ${profile.energyRoute} · ASSET PENDING`;
+    elements.terrainPanel.setAttribute(
+      "aria-label",
+      `Holo Terrain simulated, ${profile.terrainZone}, ${profile.beaconCount} beacons`
+    );
   }
 
   function tokyoDayStartMs(now) {
@@ -822,8 +1097,16 @@
         overridden: true
       };
     }
+    if (state.heroCadence !== "validation") {
+      return {
+        absoluteSlot: state.focusSequenceIndex,
+        heroId: HERO_IDS.includes(state.activeHeroId) ? state.activeHeroId : "weather",
+        nextAt: null,
+        overridden: false
+      };
+    }
     const epochMs = tokyoDayStartMs(new Date(nowMs));
-    const cadence = HERO_CADENCES[state.heroCadence] || HERO_CADENCES.normal;
+    const cadence = HERO_CADENCES.validation;
     const absoluteSlot = Math.floor(Math.max(0, nowMs - epochMs) / cadence.slotDurationMs);
     return {
       absoluteSlot,
@@ -914,6 +1197,10 @@
       elements.astroPanel.style.setProperty("--moon-shadow", String(moonPresentation.shadow));
       elements.astroMeridian.setAttribute("d", moonPresentation.d);
       elements.astroPanel.dataset.phase = model.moonPhaseKey;
+      elements.astroPanel.setAttribute(
+        "aria-label",
+        `Astro Clock, ${model.localTimeLabel}, ${model.moonPhaseLabel}, illumination ${model.illuminationPct} percent`
+      );
       const activePhaseIndex = [
         "new",
         "waxing-crescent",
@@ -990,7 +1277,7 @@
 
   function scheduleAstroClock() {
     clearAstroTimer();
-    if (state.activeHeroId !== "astro" || document.hidden || state.hostPaused) {
+    if (document.hidden || state.hostPaused) {
       return;
     }
     renderAstro(new Date());
@@ -1122,6 +1409,10 @@
     elements.cityName.textContent = city.displayName;
     elements.temperature.textContent = `${city.weather.temperatureC}°C`;
     elements.condition.textContent = city.weather.conditionLabel;
+    elements.weatherPanel.setAttribute(
+      "aria-label",
+      `Weather Globe, ${city.displayName}, ${city.weather.temperatureC} degrees Celsius, ${city.weather.conditionLabel}`
+    );
 
     elements.pins.forEach((pin) => {
       pin.classList.toggle("is-active", pin.dataset.cityId === city.id);
@@ -1145,10 +1436,12 @@
     clearTimeout(state.neuralTimerId);
     clearTimeout(state.messageTimerId);
     clearTimeout(state.validationSupportTimerId);
+    clearTimeout(state.microTimerId);
     state.signalTimerId = null;
     state.neuralTimerId = null;
     state.messageTimerId = null;
     state.validationSupportTimerId = null;
+    state.microTimerId = null;
   }
 
   function hideHoloMessage() {
@@ -1161,8 +1454,15 @@
     state.eventActive = false;
     state.eventKind = null;
     elements.observatory.classList.remove("is-transitioning", "is-materializing", "is-neural-active", "is-signal-accent", "is-message-materializing", "is-message-present", "is-message-dissolving");
+    elements.observatory.classList.remove("is-micro-flow");
     heroRegistry.forEach((entry) => {
-      entry.panel.classList.remove("is-hero-entering", "is-hero-exiting");
+      entry.panel.classList.remove(
+        "is-hero-entering",
+        "is-hero-exiting",
+        "is-focus-entering",
+        "is-focus-leaving",
+        `is-micro-${entry.id}`
+      );
       setPanelSemanticState(entry, entry.id === state.activeHeroId);
     });
     hideHoloMessage();
@@ -1316,6 +1616,26 @@
         "APPLICATION OBSERVATION // FIXTURE ACTIVE"
       ];
     }
+    if (context === "orbital") {
+      const profile = (state.activeOrbitalProfileKey || "unavailable").toUpperCase();
+      return [
+        `ORBITAL PROFILE ${profile} // SIMULATED`,
+        "CRAFT ROUTES // SIMULATED FIELD",
+        "ORBITAL TRAFFIC // FIXTURE ACTIVE",
+        "ROUTE BEACON // SYNTHETIC",
+        "ORBITAL INSTRUMENT // ASSET PENDING"
+      ];
+    }
+    if (context === "terrain") {
+      const profile = (state.activeTerrainProfileKey || "unavailable").toUpperCase();
+      return [
+        `TERRAIN PROFILE ${profile} // SIMULATED`,
+        "HOLO TERRAIN // SIMULATED FIELD",
+        "CONTOUR ROUTE // SYNTHETIC",
+        "TERRAIN BEACONS // FIXTURE ACTIVE",
+        "TERRAIN DIORAMA // ASSET PENDING"
+      ];
+    }
     return [...weatherHoloCandidates(), ...sourceHoloCandidates()];
   }
 
@@ -1376,42 +1696,80 @@
     state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, materializeMs + dwellMs + dissolveMs));
   }
 
-  function runValidationSupportEvent() {
-    const event = state.activeHeroId === "weather" || state.activeHeroId === "system" ?
-      "holo" : "neural";
-    if (event === "neural") {
-      runNeuralStream();
-    } else {
-      runHoloMessage();
+  function chooseMicroMotion(nowMs) {
+    const chooseFlow = sceneRandom() < .25;
+    let moduleId = chooseFlow ? "flow" : null;
+    if (!moduleId) {
+      const eligible = HERO_IDS.filter((id) =>
+        id !== state.lastMicroModule && (state.moduleCooldownUntil[id] || 0) <= nowMs
+      );
+      const pool = eligible.length > 0 ? eligible : HERO_IDS.filter((id) => id !== state.lastMicroModule);
+      const weighted = [];
+      pool.forEach((id) => {
+        const weight = id === state.activeHeroId ? 3 : 2;
+        for (let index = 0; index < weight; index += 1) {
+          weighted.push(id);
+        }
+      });
+      moduleId = weighted[Math.floor(sceneRandom() * weighted.length)] || "weather";
     }
+    const options = MICRO_EVENTS[moduleId].filter((eventName) =>
+      !state.recentMicroEvents.includes(`${moduleId}:${eventName}`)
+    );
+    const eventPool = options.length > 0 ? options : MICRO_EVENTS[moduleId];
+    const eventName = eventPool[Math.floor(sceneRandom() * eventPool.length)];
+    return { moduleId, eventName };
   }
 
-  function scheduleValidationSupportEvent(nowMs) {
-    if (state.heroOverride) {
+  function runModuleMicroMotion() {
+    if (!sceneEventCanStart("micro") || state.effectiveReduced) {
+      scheduleAmbientEvents();
       return;
     }
-    const cadence = HERO_CADENCES.validation;
-    const epochMs = tokyoDayStartMs(new Date(nowMs));
-    const currentSlot = Math.floor(Math.max(0, nowMs - epochMs) / cadence.slotDurationMs);
-    const currentStart = epochMs + currentSlot * cadence.slotDurationMs;
-    const currentTarget = currentStart + VALIDATION_SUPPORT_OFFSET_MS;
-    const target = currentTarget > nowMs ? currentTarget :
-      currentStart + cadence.slotDurationMs + VALIDATION_SUPPORT_OFFSET_MS;
-    state.validationSupportTimerId = window.setTimeout(
-      runValidationSupportEvent,
-      Math.max(50, target - nowMs)
-    );
+    clearAmbientTimers();
+    const selection = chooseMicroMotion(Date.now());
+    const key = `${selection.moduleId}:${selection.eventName}`;
+    state.eventActive = true;
+    state.eventKind = "micro";
+    state.lastMicroModule = selection.moduleId;
+    state.recentMicroEvents.push(key);
+    state.recentMicroEvents = state.recentMicroEvents.slice(-3);
+    if (selection.moduleId === "flow") {
+      if (selection.eventName === "neural") {
+        state.eventActive = false;
+        state.eventKind = null;
+        runNeuralStream();
+        return;
+      }
+      if (selection.eventName === "signal") {
+        state.eventActive = false;
+        state.eventKind = null;
+        runSignalAccent();
+        return;
+      }
+      if (selection.eventName === "holo") {
+        state.eventActive = false;
+        state.eventKind = null;
+        runHoloMessage();
+        return;
+      }
+      elements.observatory.classList.add("is-micro-flow");
+    } else {
+      const entry = heroEntry(selection.moduleId);
+      entry.panel.classList.add(`is-micro-${selection.moduleId}`);
+      state.moduleCooldownUntil[selection.moduleId] = Date.now() + randomBetween(20000, 45000);
+    }
+    state.transitionTimerIds.push(window.setTimeout(finishSceneEvent, randomBetween(1600, 3000)));
   }
 
   function scheduleAmbientEvents() {
     clearAmbientTimers();
-    if (document.hidden || state.hostPaused || !state.snapshot || state.eventActive) {
+    if (document.hidden || state.hostPaused || !state.snapshot || state.eventActive || state.effectiveReduced) {
       return;
     }
-    const nowMs = Date.now();
     if (state.supportOverridePending) {
       state.supportOverridePending = false;
-      state.validationSupportTimerId = window.setTimeout(() => {
+      state.microTimerId = window.setTimeout(() => {
         if (state.supportEventOverride === "neural") {
           runNeuralStream();
         } else {
@@ -1420,13 +1778,10 @@
       }, 50);
       return;
     }
-    if (state.heroCadence === "validation") {
-      scheduleValidationSupportEvent(nowMs);
-      return;
-    }
-    state.neuralTimerId = window.setTimeout(runNeuralStream, Math.max(50, nextCadenceAt(NEURAL_INTERVAL_MS, nowMs) - nowMs));
-    state.signalTimerId = window.setTimeout(runSignalAccent, Math.max(50, nextCadenceAt(SIGNAL_INTERVAL_MS, nowMs) - nowMs));
-    state.messageTimerId = window.setTimeout(runHoloMessage, Math.max(50, nextCadenceAt(MESSAGE_INTERVAL_MS, nowMs) - nowMs));
+    const cadence = HERO_CADENCES[state.heroCadence] || HERO_CADENCES.normal;
+    const delay = state.heroCadence === "validation" ?
+      cadence.motionDurationMs : randomBetween(cadence.minMotionMs, cadence.maxMotionMs);
+    state.microTimerId = window.setTimeout(runModuleMicroMotion, delay);
   }
 
   function initializeHeroRegistry() {
@@ -1448,6 +1803,16 @@
       },
       app: {
         render(now) { renderApp(now); },
+        start() {},
+        stop() {}
+      },
+      orbital: {
+        render(now) { renderOrbital(now); },
+        start() {},
+        stop() {}
+      },
+      terrain: {
+        render(now) { renderTerrain(now); },
         start() {},
         stop() {}
       }
@@ -1477,13 +1842,14 @@
 
   function setPanelSemanticState(entry, active) {
     entry.panel.classList.toggle("is-active", active);
-    entry.panel.setAttribute("aria-hidden", active ? "false" : "true");
-    entry.panel.inert = !active;
+    entry.panel.classList.toggle("is-focused", active);
+    entry.panel.setAttribute("aria-hidden", "false");
+    entry.panel.inert = false;
   }
 
   function deactivateHero(entry) {
     entry.stop();
-    entry.panel.classList.remove("is-hero-entering", "is-hero-exiting");
+    entry.panel.classList.remove("is-hero-entering", "is-hero-exiting", "is-focus-entering", "is-focus-leaving");
     setPanelSemanticState(entry, false);
   }
 
@@ -1507,16 +1873,14 @@
   function applyHeroState(heroId, resolveFixtures = true) {
     const selected = heroEntry(heroId);
     heroRegistry.forEach((entry) => {
-      if (entry.id !== selected.id) {
-        deactivateHero(entry);
+      entry.panel.classList.remove("is-focus-entering", "is-focus-leaving");
+      if (resolveFixtures) {
+        entry.render(new Date());
       }
+      setPanelSemanticState(entry, entry.id === selected.id);
     });
     applyHeroContext(selected.id);
-    if (resolveFixtures) {
-      selected.render(new Date());
-    }
-    setPanelSemanticState(selected, true);
-    selected.start();
+    scheduleAstroClock();
   }
 
   function clearHeroTimer() {
@@ -1526,17 +1890,36 @@
 
   function scheduleHero(nextAt) {
     clearHeroTimer();
-    if (state.heroOverride || nextAt === null || document.hidden || state.hostPaused || !state.snapshot) {
+    if (state.heroOverride || document.hidden || state.hostPaused || !state.snapshot) {
       return;
     }
-    const delay = Math.max(50, nextAt - Date.now());
+    let delay;
+    if (state.heroCadence === "validation") {
+      delay = Math.max(50, (nextAt || calculateHeroSlot(Date.now()).nextAt) - Date.now());
+    } else {
+      delay = randomBetween(HERO_CADENCES.normal.minFocusMs, HERO_CADENCES.normal.maxFocusMs);
+    }
     state.heroTimerId = window.setTimeout(() => {
-      const targetSlot = calculateHeroSlot(Date.now());
-      if (targetSlot.heroId === state.activeHeroId || state.effectiveReduced || document.hidden || state.hostPaused) {
-        directReconcile("hero-boundary");
-        return;
+      let targetSlot;
+      if (state.heroCadence === "validation") {
+        targetSlot = calculateHeroSlot(Date.now());
+      } else {
+        const weighted = [];
+        HERO_IDS.filter((id) => id !== state.activeHeroId).forEach((id) => {
+          for (let index = 0; index < FOCUS_WEIGHTS[id]; index += 1) {
+            weighted.push(id);
+          }
+        });
+        const heroId = weighted[Math.floor(sceneRandom() * weighted.length)] || "weather";
+        state.focusSequenceIndex += 1;
+        targetSlot = { absoluteSlot: state.focusSequenceIndex, heroId, nextAt: null };
       }
-      runHeroHandoff(targetSlot);
+      if (targetSlot.heroId === state.activeHeroId || state.effectiveReduced) {
+        applyHeroState(targetSlot.heroId, true);
+        scheduleHero(targetSlot.nextAt);
+      } else {
+        runHeroHandoff(targetSlot);
+      }
     }, Math.min(2147483647, delay));
   }
 
@@ -1549,42 +1932,28 @@
     clearAmbientTimers();
     const outgoing = heroEntry(state.activeHeroId);
     const incoming = heroEntry(targetSlot.heroId);
-    outgoing.stop();
-    heroRegistry.forEach((entry) => {
-      if (entry.id !== outgoing.id && entry.id !== incoming.id) {
-        deactivateHero(entry);
-      }
-    });
-    incoming.stop();
-    setPanelSemanticState(incoming, false);
     incoming.render(new Date());
     state.eventActive = true;
     state.eventKind = "hero";
-    outgoing.panel.classList.add("is-hero-exiting");
-    incoming.panel.classList.add("is-hero-entering");
+    outgoing.panel.classList.add("is-focus-leaving");
+    incoming.panel.classList.add("is-focus-entering");
 
     state.transitionTimerIds.push(window.setTimeout(() => {
       state.heroSlot = targetSlot.absoluteSlot;
-      deactivateHero(outgoing);
       applyHeroContext(incoming.id);
+      setPanelSemanticState(outgoing, false);
       setPanelSemanticState(incoming, true);
-      incoming.start();
     }, HERO_HANDOFF_SWAP_MS));
 
     state.transitionTimerIds.push(window.setTimeout(() => {
-      const currentHeroSlot = calculateHeroSlot(Date.now());
-      if (currentHeroSlot.heroId !== targetSlot.heroId) {
-        directReconcile("stale-hero-handoff");
-        return;
-      }
       settleEvent();
-      applyHeroState(currentHeroSlot.heroId, false);
+      applyHeroState(targetSlot.heroId, false);
       const currentCitySlot = calculateSlot(Date.now());
       state.slot = currentCitySlot.absoluteSlot;
       state.activeCityId = currentCitySlot.cityId;
       renderCity(currentCitySlot.cityId);
       scheduleRotation(currentCitySlot.nextAt);
-      scheduleHero(currentHeroSlot.nextAt);
+      scheduleHero(state.heroCadence === "validation" ? calculateHeroSlot(Date.now()).nextAt : null);
       scheduleAmbientEvents();
     }, HERO_HANDOFF_SETTLE_MS));
   }
@@ -1600,9 +1969,10 @@
     renderCity(slot.cityId);
     const sceneNow = new Date(nowMs);
     heroRegistry.forEach((entry) => entry.render(sceneNow));
-    applyHeroState(heroSlot.heroId, false);
+    const focusId = state.heroOverride || (state.heroCadence === "validation" ? heroSlot.heroId : state.activeHeroId);
+    applyHeroState(focusId || "weather", false);
     scheduleRotation(slot.nextAt);
-    scheduleHero(heroSlot.nextAt);
+    scheduleHero(state.heroCadence === "validation" ? heroSlot.nextAt : null);
     scheduleAmbientEvents();
     console.info(`[LHO] reconciled ${reason}: ${heroSlot.heroId}/${slot.cityId}`);
   }
@@ -1743,12 +2113,15 @@
         exiting: entry.panel.classList.contains("is-hero-exiting")
       })),
       timers: {
-        heroBoundary: Number(state.heroTimerId !== null),
+        focusScheduler: Number(state.heroTimerId !== null),
+        microMotionScheduler: Number(state.microTimerId !== null),
         weatherCity: Number(state.rotationTimerId !== null),
         globalClock: Number(state.clockTimerId !== null),
         astroVisual: Number(state.astroTimerId !== null),
         systemVisual: 0,
         appVisual: 0,
+        orbitalVisual: 0,
+        terrainVisual: 0,
         signal: Number(state.signalTimerId !== null),
         neural: Number(state.neuralTimerId !== null),
         holoMessage: Number(state.messageTimerId !== null),
@@ -1757,6 +2130,9 @@
         finiteEvent: state.transitionTimerIds.length
       },
       neuralRoute: activeNeuralRoute(),
+      sceneSeed: state.sceneSeed,
+      recentMicroEvents: [...state.recentMicroEvents],
+      moduleCooldownUntil: { ...state.moduleCooldownUntil },
       recentHoloMessages: [...state.recentHoloMessages],
       holoMessage: elements.holoMessage.textContent
     };
@@ -1807,6 +2183,20 @@
     elements.appUnavailable = byId("app-unavailable");
     elements.appEdges = byId("app-edges");
     elements.appNodes = byId("app-nodes");
+    elements.orbitalPanel = byId("orbital-panel");
+    elements.orbitalRoutes = byId("orbital-routes");
+    elements.orbitalCraft = byId("orbital-craft");
+    elements.orbitalRouteLabel = byId("orbital-route-label");
+    elements.orbitalCraftLabel = byId("orbital-craft-label");
+    elements.orbitalProfileLabel = byId("orbital-profile-label");
+    elements.orbitalUnavailable = byId("orbital-unavailable");
+    elements.terrainPanel = byId("terrain-panel");
+    elements.terrainContours = byId("terrain-contours");
+    elements.terrainBeacons = byId("terrain-beacons");
+    elements.terrainZoneLabel = byId("terrain-zone-label");
+    elements.terrainBeaconLabel = byId("terrain-beacon-label");
+    elements.terrainProfileLabel = byId("terrain-profile-label");
+    elements.terrainUnavailable = byId("terrain-unavailable");
     elements.heroPanels = Array.from(document.querySelectorAll(".hero-panel"));
     elements.pins = Array.from(document.querySelectorAll(".city-pin"));
     elements.cityRows = Array.from(document.querySelectorAll(".city-index li"));
@@ -1839,7 +2229,13 @@
     wireLifecycle();
     resolveMotionPreference();
     updateClock();
-    await Promise.all([loadInitialSnapshot(), loadSystemSnapshot(), loadAppSnapshot()]);
+    await Promise.all([
+      loadInitialSnapshot(),
+      loadSystemSnapshot(),
+      loadAppSnapshot(),
+      loadOrbitalSnapshot(),
+      loadTerrainSnapshot()
+    ]);
     renderSnapshotState();
 
     const nowMs = Date.now();
@@ -1877,6 +2273,19 @@
             settleEvent();
           }
           runHoloMessage(HOLO_CONTEXTS.includes(context) ? context : null);
+          return carouselDiagnostics();
+        },
+        validateOrbital(snapshot) {
+          return validateOrbitalSnapshot(snapshot);
+        },
+        validateTerrain(snapshot) {
+          return validateTerrainSnapshot(snapshot);
+        },
+        focus(moduleId) {
+          if (HERO_IDS.includes(moduleId)) {
+            settleEvent();
+            applyHeroState(moduleId, true);
+          }
           return carouselDiagnostics();
         }
       };

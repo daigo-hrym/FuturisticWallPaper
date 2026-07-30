@@ -10,12 +10,12 @@
     ]
   },
   "heroCadence": {
-    "text": "Hero cadence",
+    "text": "Living Scene mode",
     "type": "dropdown",
     "value": 0,
     "items": [
-      "Normal — 10 minutes",
-      "Validation — 15 seconds"
+      "Normal — Living Scene",
+      "Validation — Fast Living Scene"
     ]
   }
 }
